@@ -9,18 +9,16 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from cryptoguard.data.validation import validate_strict_int64
+from cryptoguard.data.validation import (
+    LABEL_MAPPING,
+    MAX_TIME_STEP,
+    MIN_TIME_STEP,
+    NUM_TOTAL_FEATURES,
+    validate_strict_int64,
+)
 
-MIN_TIME_STEP = 1
-MAX_TIME_STEP = 49
-NUM_FEATURES = 165
+NUM_FEATURES = NUM_TOTAL_FEATURES
 EXPECTED_FEATURE_COLUMNS = NUM_FEATURES + 2  # txId, time_step, feature_1..feature_165
-
-LABEL_MAPPING = {
-    "1": 1,
-    "2": 0,
-    "unknown": -1,
-}
 
 
 @dataclass

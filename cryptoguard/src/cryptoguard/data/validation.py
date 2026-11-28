@@ -1,15 +1,37 @@
-"""Strict integer-validation utilities preventing silent/lossy coercions."""
+"""Canonical Elliptic dataset constants and strict integer-validation utilities.
+
+This module intentionally depends only on the Python standard library and NumPy
+at import time. Pandas objects are inspected lazily only if ``pandas`` is
+already loaded in ``sys.modules``, preserving lightweight ``.[dev]`` CI runs.
+"""
 
 from __future__ import annotations
 
 import datetime
 import math
 import re
+import sys
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
 import numpy as np
-import pandas as pd
+
+MIN_TIME_STEP = 1
+MAX_TIME_STEP = 49
+
+NUM_LOCAL_FEATURES = 93
+NUM_AGGREGATED_FEATURES = 72
+NUM_TOTAL_FEATURES = NUM_LOCAL_FEATURES + NUM_AGGREGATED_FEATURES  # 165
+
+UNKNOWN_LABEL = -1
+LICIT_LABEL = 0
+ILLICIT_LABEL = 1
+
+LABEL_MAPPING: dict[str, int] = {
+    "1": ILLICIT_LABEL,
+    "2": LICIT_LABEL,
+    "unknown": UNKNOWN_LABEL,
+}
 
 INT64_MIN = -(1 << 63)
 INT64_MAX = (1 << 63) - 1
@@ -20,6 +42,11 @@ _BASE10_INT_RE = re.compile(r"[+-]?[0-9]+")
 _BOOL_TOKENS = frozenset({"true", "false"})
 _MISSING_TOKENS = frozenset({"nan", "+nan", "-nan", "na", "n/a", "none", "null"})
 _INF_TOKENS = frozenset({"inf", "+inf", "-inf", "infinity", "+infinity", "-infinity"})
+
+
+def _loaded_pandas() -> Any | None:
+    """Return the already-imported ``pandas`` module if present, without importing it."""
+    return sys.modules.get("pandas")
 
 
 def _check_bounds_array(
@@ -155,9 +182,13 @@ def _parse_strict_int_scalar(
     *,
     name: str,
     allow_integral_floats: bool,
+    allow_strings: bool,
 ) -> int:
     """Validate and convert one scalar element to an exact int64-compatible Python int."""
-    if item is None or item is pd.NA or item is pd.NaT or item is np.ma.masked:
+    pd = _loaded_pandas()
+    if item is None or item is np.ma.masked:
+        raise ValueError(f"Invalid {name} values: found missing/masked value.")
+    if pd is not None and (item is pd.NA or item is pd.NaT):
         raise ValueError(f"Invalid {name} values: found missing/masked value.")
 
     if isinstance(item, (bool, np.bool_)):
@@ -170,18 +201,16 @@ def _parse_strict_int_scalar(
             f"Invalid {name} values: complex values are not permitted; found {item!r}."
         )
 
-    if isinstance(
-        item,
-        (
-            np.datetime64,
-            np.timedelta64,
-            pd.Timestamp,
-            pd.Timedelta,
-            datetime.date,
-            datetime.datetime,
-            datetime.timedelta,
-        ),
-    ):
+    datetime_types: tuple[type, ...] = (
+        np.datetime64,
+        np.timedelta64,
+        datetime.date,
+        datetime.datetime,
+        datetime.timedelta,
+    )
+    if pd is not None:
+        datetime_types = (*datetime_types, pd.Timestamp, pd.Timedelta)
+    if isinstance(item, datetime_types):
         raise ValueError(
             f"Invalid {name} values: datetime/timedelta values are not permitted; found {item!r}."
         )
@@ -222,13 +251,20 @@ def _parse_strict_int_scalar(
         )
 
     if isinstance(item, str):
+        if not allow_strings:
+            raise ValueError(
+                f"Invalid {name} values: string values are not permitted; found {item!r}."
+            )
         return _parse_strict_int_string(
             item,
             name=name,
             allow_integral_floats=allow_integral_floats,
         )
 
-    if isinstance(item, (list, tuple, np.ndarray, pd.Series, pd.Index)):
+    container_types: tuple[type, ...] = (list, tuple, np.ndarray)
+    if pd is not None:
+        container_types = (*container_types, pd.Series, pd.Index)
+    if isinstance(item, container_types):
         raise ValueError(f"Invalid {name} values: expected a 1D sequence, got nested sequence.")
 
     raise ValueError(
@@ -289,7 +325,7 @@ def _validate_float_array(
 
 
 def _validate_string_series(
-    series: pd.Series,
+    series: Any,
     *,
     name: str,
     min_value: int | None,
@@ -351,6 +387,7 @@ def _validate_numpy_array(
     min_value: int | None,
     max_value: int | None,
     allow_integral_floats: bool,
+    allow_strings: bool,
 ) -> np.ndarray:
     """Validate a NumPy array without silent lossy coercions."""
     if arr.ndim != 1:
@@ -396,17 +433,37 @@ def _validate_numpy_array(
         )
 
     if np.issubdtype(dtype, np.str_):
-        return _validate_string_series(
-            pd.Series(arr, dtype="string"),
-            name=name,
-            min_value=min_value,
-            max_value=max_value,
-            allow_integral_floats=allow_integral_floats,
-        )
+        if not allow_strings:
+            raise ValueError(f"Invalid {name} values: string values are not permitted.")
+        pd = _loaded_pandas()
+        if pd is not None:
+            return _validate_string_series(
+                pd.Series(arr, dtype="string"),
+                name=name,
+                min_value=min_value,
+                max_value=max_value,
+                allow_integral_floats=allow_integral_floats,
+            )
+        parsed_str = [
+            _parse_strict_int_string(
+                tok,
+                name=name,
+                allow_integral_floats=allow_integral_floats,
+            )
+            for tok in arr.tolist()
+        ]
+        out = np.array(parsed_str, dtype=np.int64, copy=True, order="C")
+        _check_bounds_array(out, name=name, min_value=min_value, max_value=max_value)
+        return out
 
     # Object or other structured dtypes: validate each scalar strictly.
     parsed = [
-        _parse_strict_int_scalar(item, name=name, allow_integral_floats=allow_integral_floats)
+        _parse_strict_int_scalar(
+            item,
+            name=name,
+            allow_integral_floats=allow_integral_floats,
+            allow_strings=allow_strings,
+        )
         for item in arr.tolist()
     ]
     out = np.array(parsed, dtype=np.int64, copy=True, order="C")
@@ -421,6 +478,7 @@ def validate_strict_int64(
     min_value: int | None = None,
     max_value: int | None = None,
     allow_integral_floats: bool = True,
+    allow_strings: bool = True,
 ) -> np.ndarray:
     """Strictly validate a 1D sequence and return an owned, writable ``int64`` array.
 
@@ -440,9 +498,11 @@ def validate_strict_int64(
             min_value=min_value,
             max_value=max_value,
             allow_integral_floats=allow_integral_floats,
+            allow_strings=allow_strings,
         )
 
-    if isinstance(values, (pd.Series, pd.Index)):
+    pd = _loaded_pandas()
+    if pd is not None and isinstance(values, (pd.Series, pd.Index)):
         series = values.to_series(index=None) if isinstance(values, pd.Index) else values
         dtype = series.dtype
 
@@ -476,6 +536,7 @@ def validate_strict_int64(
                 min_value=min_value,
                 max_value=max_value,
                 allow_integral_floats=allow_integral_floats,
+                allow_strings=allow_strings,
             )
 
         if pd.api.types.is_float_dtype(dtype):
@@ -489,6 +550,8 @@ def validate_strict_int64(
             )
 
         if isinstance(dtype, pd.StringDtype):
+            if not allow_strings:
+                raise ValueError(f"Invalid {name} values: string values are not permitted.")
             return _validate_string_series(
                 series,
                 name=name,
@@ -500,6 +563,8 @@ def validate_strict_int64(
         # Object / mixed extension Series: inspect every element directly.
         raw_items = series.tolist()
         if all(type(v) is str for v in raw_items):
+            if not allow_strings:
+                raise ValueError(f"Invalid {name} values: string values are not permitted.")
             return _validate_string_series(
                 series.astype("string"),
                 name=name,
@@ -509,7 +574,12 @@ def validate_strict_int64(
             )
 
         parsed = [
-            _parse_strict_int_scalar(item, name=name, allow_integral_floats=allow_integral_floats)
+            _parse_strict_int_scalar(
+                item,
+                name=name,
+                allow_integral_floats=allow_integral_floats,
+                allow_strings=allow_strings,
+            )
             for item in raw_items
         ]
         out = np.array(parsed, dtype=np.int64, copy=True, order="C")
@@ -528,7 +598,12 @@ def validate_strict_int64(
         return np.empty(0, dtype=np.int64)
 
     parsed = [
-        _parse_strict_int_scalar(item, name=name, allow_integral_floats=allow_integral_floats)
+        _parse_strict_int_scalar(
+            item,
+            name=name,
+            allow_integral_floats=allow_integral_floats,
+            allow_strings=allow_strings,
+        )
         for item in items
     ]
     out = np.array(parsed, dtype=np.int64, copy=True, order="C")
