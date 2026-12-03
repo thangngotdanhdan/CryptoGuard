@@ -55,8 +55,12 @@ def test_graph_storage_is_independent_of_numpy_inputs(transactions, read_only):
     from cryptoguard.graph.build_graph import build_graph
 
     sources = (
-        transactions.x, transactions.y, transactions.time_step, transactions.tx_ids,
-        transactions.src, transactions.dst,
+        transactions.x,
+        transactions.y,
+        transactions.time_step,
+        transactions.tx_ids,
+        transactions.src,
+        transactions.dst,
     )
     if read_only:
         for source in sources:

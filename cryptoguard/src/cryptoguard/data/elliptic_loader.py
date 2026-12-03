@@ -1,4 +1,7 @@
-"""Elliptic Bitcoin dataset loader with schema and temporal integrity checks."""
+"""Elliptic Bitcoin CSV loader with schema and temporal integrity checks.
+
+See docs/dataset.md for the input schema and validation contract.
+"""
 
 from __future__ import annotations
 
@@ -47,12 +50,7 @@ def validate_time_steps(
     min_step: int = MIN_TIME_STEP,
     max_step: int = MAX_TIME_STEP,
 ) -> np.ndarray:
-    """Validate Elliptic time steps before converting them to int64.
-
-    Rejects missing, boolean, complex, datetime/timedelta, non-numeric,
-    non-finite, fractional, and out-of-range values. Valid original Elliptic
-    time steps are integers in ``[min_step, max_step]`` (default ``1..49``).
-    """
+    """Validate Elliptic time steps in ``[min_step, max_step]`` before int64 conversion."""
     return validate_strict_int64(
         raw_steps,
         name="time_step",
@@ -70,13 +68,9 @@ def validate_edge_indices(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Strictly validate directed edge endpoint arrays against ``[0, num_nodes - 1]``."""
     if isinstance(src, np.ndarray) and src.ndim != 1:
-        raise ValueError(
-            f"Invalid edge arrays: src shape {src.shape} must be a 1D array."
-        )
+        raise ValueError(f"Invalid edge arrays: src shape {src.shape} must be a 1D array.")
     if isinstance(dst, np.ndarray) and dst.ndim != 1:
-        raise ValueError(
-            f"Invalid edge arrays: dst shape {dst.shape} must be a 1D array."
-        )
+        raise ValueError(f"Invalid edge arrays: dst shape {dst.shape} must be a 1D array.")
 
     src_validated = validate_strict_int64(
         src,
@@ -121,15 +115,10 @@ def validate_temporal_edges(
     tx_ids: np.ndarray | None = None,
 ) -> None:
     """Validate edge indices and reject edges crossing different time steps."""
-    # Check array dimensionality/length first for clear shape diagnostics.
     if isinstance(src, np.ndarray) and src.ndim != 1:
-        raise ValueError(
-            f"Invalid edge arrays: src shape {src.shape} must be a 1D array."
-        )
+        raise ValueError(f"Invalid edge arrays: src shape {src.shape} must be a 1D array.")
     if isinstance(dst, np.ndarray) and dst.ndim != 1:
-        raise ValueError(
-            f"Invalid edge arrays: dst shape {dst.shape} must be a 1D array."
-        )
+        raise ValueError(f"Invalid edge arrays: dst shape {dst.shape} must be a 1D array.")
 
     validated_time_step = validate_time_steps(time_step)
     src_arr, dst_arr = validate_edge_indices(
@@ -159,10 +148,7 @@ def validate_temporal_edges(
                 f"txId {int(tx_ids[dst_idx])} (node {dst_idx}, time_step={dst_t})"
             )
         else:
-            detail = (
-                f"node {src_idx} (time_step={src_t}) -> "
-                f"node {dst_idx} (time_step={dst_t})"
-            )
+            detail = f"node {src_idx} (time_step={src_t}) -> node {dst_idx} (time_step={dst_t})"
 
         raise ValueError(
             f"Cross-time-step edges are not permitted in the original Elliptic dataset: "
@@ -173,13 +159,12 @@ def validate_temporal_edges(
 def load_elliptic(data_dir: str | Path) -> EllipticData:
     """Load and validate the original Elliptic Bitcoin dataset from CSV files.
 
-    Transaction IDs and time steps are parsed as raw strings before strict
-    canonical int64 validation so values never pass through lossy float64
-    conversion (preserving IDs > 2^53 and rejecting tiny fractional tokens).
+    Parses ``txId`` and ``time_step`` as strings before int64 validation to avoid
+    lossy float64 conversion on large IDs (> 2^53) and tiny fractional tokens.
     """
     data_dir = Path(data_dir)
 
-    # 1. Load raw CSV files with string dtype on ID and time_step fields
+    # Parse IDs and time steps as raw strings to prevent float64 precision loss.
     features = pd.read_csv(
         data_dir / "elliptic_txs_features.csv",
         header=None,
@@ -196,24 +181,20 @@ def load_elliptic(data_dir: str | Path) -> EllipticData:
         dtype={"txId1": str, "txId2": str},
     )
 
-    # 2. Validate feature dimensions
     if features.shape[1] != EXPECTED_FEATURE_COLUMNS:
         raise ValueError("Invalid feature dimensions")
 
-    # 3. Name feature columns
     feature_cols = [f"feature_{i}" for i in range(1, NUM_FEATURES + 1)]
     features.columns = ["txId", "time_step", *feature_cols]
 
-    # 4. Strictly validate transaction IDs across all three CSVs before merging or mapping
     feature_tx_ids = validate_transaction_ids(features["txId"], name="features txId")
     class_tx_ids = validate_transaction_ids(classes["txId"], name="classes txId")
     edge_src_tx_ids = validate_transaction_ids(edges["txId1"], name="edgelist txId1")
     edge_dst_tx_ids = validate_transaction_ids(edges["txId2"], name="edgelist txId2")
 
-    # 5. Strictly validate time steps before merging or integer casting
     time_step = validate_time_steps(features["time_step"])
 
-    # 6. Merge canonical int64 transaction IDs with one-to-one uniqueness enforcement
+    # Merge on canonical int64 keys so duplicate representations (e.g., "70" vs "070") fail.
     features_keyed = pd.DataFrame({"txId": feature_tx_ids})
     classes_keyed = pd.DataFrame({"txId": class_tx_ids, "class": classes["class"]})
     merged_labels = features_keyed.merge(
@@ -226,16 +207,13 @@ def load_elliptic(data_dir: str | Path) -> EllipticData:
     if merged_labels["class"].isna().any():
         raise ValueError("Missing transaction labels")
 
-    # 7. Encode labels
     labels_mapped = merged_labels["class"].map(LABEL_MAPPING)
     if labels_mapped.isna().any():
         raise ValueError("Invalid class label")
 
-    # 8. Build transaction ID -> node index mapping (exact int64 keys)
     tx_ids = feature_tx_ids
     tx_to_idx = {int(tx_id): idx for idx, tx_id in enumerate(tx_ids)}
 
-    # 9. Map directed edge endpoints without float64 coercion
     src_list: list[int] = []
     dst_list: list[int] = []
     for src_tx, dst_tx in zip(edge_src_tx_ids.tolist(), edge_dst_tx_ids.tolist(), strict=True):
@@ -249,10 +227,8 @@ def load_elliptic(data_dir: str | Path) -> EllipticData:
     src = np.array(src_list, dtype=np.int64, copy=True, order="C")
     dst = np.array(dst_list, dtype=np.int64, copy=True, order="C")
 
-    # 10. Validate temporal edge integrity (preserves directed graph structure)
     validate_temporal_edges(src, dst, time_step, tx_ids=tx_ids)
 
-    # 11. Convert numerical features and labels to owned, writable NumPy arrays
     x = np.array(
         features[feature_cols].to_numpy(copy=True),
         dtype=np.float32,
@@ -261,11 +237,9 @@ def load_elliptic(data_dir: str | Path) -> EllipticData:
     )
     y = np.array(labels_mapped.to_numpy(copy=True), dtype=np.int64, copy=True, order="C")
 
-    # 12. Validate numerical features
     if not np.isfinite(x).all():
         raise ValueError("Non-finite feature values detected")
 
-    # 13. Return processed data
     return EllipticData(
         x=x,
         y=y,

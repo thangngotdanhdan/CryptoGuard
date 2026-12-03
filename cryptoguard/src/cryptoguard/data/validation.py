@@ -1,8 +1,7 @@
-"""Canonical Elliptic dataset constants and strict integer-validation utilities.
+"""Canonical Elliptic constants and strict array/integer validation utilities.
 
-This module intentionally depends only on the Python standard library and NumPy
-at import time. Pandas objects are inspected lazily only if ``pandas`` is
-already loaded in ``sys.modules``, preserving lightweight ``.[dev]`` CI runs.
+Depends only on stdlib and NumPy at import time; see docs/dataset.md and
+docs/architecture.md for the validation contract and lazy pandas handling.
 """
 
 from __future__ import annotations
@@ -11,6 +10,7 @@ import datetime
 import math
 import re
 import sys
+from collections.abc import Iterable
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -45,7 +45,6 @@ _INF_TOKENS = frozenset({"inf", "+inf", "-inf", "infinity", "+infinity", "-infin
 
 
 def _loaded_pandas() -> Any | None:
-    """Return the already-imported ``pandas`` module if present, without importing it."""
     return sys.modules.get("pandas")
 
 
@@ -56,7 +55,6 @@ def _check_bounds_array(
     min_value: int | None,
     max_value: int | None,
 ) -> None:
-    """Verify every element of ``values`` satisfies optional inclusive bounds."""
     if len(values) == 0:
         return
 
@@ -83,37 +81,26 @@ def _parse_strict_int_string(
     name: str,
     allow_integral_floats: bool,
 ) -> int:
-    """Parse a string token into an exact Python int without using float64."""
     stripped = token.strip()
     if stripped == "":
         raise ValueError(f"Invalid {name} values: found missing/empty value.")
 
     lowered = stripped.lower()
     if lowered in _BOOL_TOKENS:
-        raise ValueError(
-            f"Invalid {name} values: boolean value {token!r} is not permitted."
-        )
+        raise ValueError(f"Invalid {name} values: boolean value {token!r} is not permitted.")
     if lowered in _MISSING_TOKENS:
-        raise ValueError(
-            f"Invalid {name} values: missing value {token!r} detected."
-        )
+        raise ValueError(f"Invalid {name} values: missing value {token!r} detected.")
     if lowered in _INF_TOKENS:
-        raise ValueError(
-            f"Invalid {name} values: non-finite value {token!r} detected."
-        )
+        raise ValueError(f"Invalid {name} values: non-finite value {token!r} detected.")
 
     if _BASE10_INT_RE.fullmatch(stripped):
         parsed = int(stripped)
         if parsed < INT64_MIN or parsed > INT64_MAX:
-            raise ValueError(
-                f"Invalid {name} values: integer {parsed} is out-of-range for int64."
-            )
+            raise ValueError(f"Invalid {name} values: integer {parsed} is out-of-range for int64.")
         return parsed
 
     if "_" in stripped:
-        raise ValueError(
-            f"Invalid {name} values: non-numeric or unparseable value {token!r}."
-        )
+        raise ValueError(f"Invalid {name} values: non-numeric or unparseable value {token!r}.")
 
     try:
         dec = Decimal(stripped)
@@ -123,17 +110,13 @@ def _parse_strict_int_string(
         ) from exc
 
     if dec.is_nan():
-        raise ValueError(
-            f"Invalid {name} values: missing/non-finite value {token!r} detected."
-        )
+        raise ValueError(f"Invalid {name} values: missing/non-finite value {token!r} detected.")
     if not dec.is_finite():
-        raise ValueError(
-            f"Invalid {name} values: non-finite value {token!r} detected."
-        )
+        raise ValueError(f"Invalid {name} values: non-finite value {token!r} detected.")
 
     sign, digits, exponent = dec.as_tuple()
     if not isinstance(exponent, int):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004
             f"Invalid {name} values: non-finite value {token!r} detected."
         )
 
@@ -171,9 +154,7 @@ def _parse_strict_int_string(
             parsed = -magnitude if sign else magnitude
 
     if parsed < INT64_MIN or parsed > INT64_MAX:
-        raise ValueError(
-            f"Invalid {name} values: integer {parsed} is out-of-range for int64."
-        )
+        raise ValueError(f"Invalid {name} values: integer {parsed} is out-of-range for int64.")
     return parsed
 
 
@@ -184,7 +165,6 @@ def _parse_strict_int_scalar(
     allow_integral_floats: bool,
     allow_strings: bool,
 ) -> int:
-    """Validate and convert one scalar element to an exact int64-compatible Python int."""
     pd = _loaded_pandas()
     if item is None or item is np.ma.masked:
         raise ValueError(f"Invalid {name} values: found missing/masked value.")
@@ -192,12 +172,12 @@ def _parse_strict_int_scalar(
         raise ValueError(f"Invalid {name} values: found missing/masked value.")
 
     if isinstance(item, (bool, np.bool_)):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004
             f"Invalid {name} values: boolean values are not permitted; found {item!r}."
         )
 
     if isinstance(item, (complex, np.complexfloating)):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004
             f"Invalid {name} values: complex values are not permitted; found {item!r}."
         )
 
@@ -211,16 +191,14 @@ def _parse_strict_int_scalar(
     if pd is not None:
         datetime_types = (*datetime_types, pd.Timestamp, pd.Timedelta)
     if isinstance(item, datetime_types):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004
             f"Invalid {name} values: datetime/timedelta values are not permitted; found {item!r}."
         )
 
     if isinstance(item, (int, np.integer)):
         parsed = int(item)
         if parsed < INT64_MIN or parsed > INT64_MAX:
-            raise ValueError(
-                f"Invalid {name} values: integer {parsed} is out-of-range for int64."
-            )
+            raise ValueError(f"Invalid {name} values: integer {parsed} is out-of-range for int64.")
         return parsed
 
     if isinstance(item, (float, np.floating)):
@@ -238,9 +216,7 @@ def _parse_strict_int_scalar(
                 f"Invalid {name} values: floating-point value {item!r} is not permitted."
             )
         if fval < _INT64_MIN_FLOAT or fval >= _INT64_UPPER_BOUND_FLOAT:
-            raise ValueError(
-                f"Invalid {name} values: value {item!r} is out-of-range for int64."
-            )
+            raise ValueError(f"Invalid {name} values: value {item!r} is out-of-range for int64.")
         return int(fval)
 
     if isinstance(item, Decimal):
@@ -265,7 +241,9 @@ def _parse_strict_int_scalar(
     if pd is not None:
         container_types = (*container_types, pd.Series, pd.Index)
     if isinstance(item, container_types):
-        raise ValueError(f"Invalid {name} values: expected a 1D sequence, got nested sequence.")
+        raise ValueError(  # noqa: TRY004
+            f"Invalid {name} values: expected a 1D sequence, got nested sequence."
+        )
 
     raise ValueError(
         f"Invalid {name} values: unsupported or non-numeric value {item!r} "
@@ -281,7 +259,6 @@ def _validate_float_array(
     max_value: int | None,
     allow_integral_floats: bool,
 ) -> np.ndarray:
-    """Validate a 1D floating-point NumPy array before casting to int64."""
     if len(arr) == 0:
         return np.empty(0, dtype=np.int64)
 
@@ -332,15 +309,12 @@ def _validate_string_series(
     max_value: int | None,
     allow_integral_floats: bool,
 ) -> np.ndarray:
-    """Validate a Pandas string Series using exact base-10 / Decimal parsing (no float64)."""
     if len(series) == 0:
         return np.empty(0, dtype=np.int64)
 
     if series.isna().any():
         missing_count = int(series.isna().sum())
-        raise ValueError(
-            f"Invalid {name} values: found {missing_count} missing value(s)."
-        )
+        raise ValueError(f"Invalid {name} values: found {missing_count} missing value(s).")
 
     stripped = series.str.strip()
     int_mask = stripped.str.fullmatch(_BASE10_INT_RE)
@@ -389,11 +363,8 @@ def _validate_numpy_array(
     allow_integral_floats: bool,
     allow_strings: bool,
 ) -> np.ndarray:
-    """Validate a NumPy array without silent lossy coercions."""
     if arr.ndim != 1:
-        raise ValueError(
-            f"Invalid {name} values: expected a 1D sequence, got shape {arr.shape}."
-        )
+        raise ValueError(f"Invalid {name} values: expected a 1D sequence, got shape {arr.shape}.")
 
     if np.ma.isMaskedArray(arr):
         if np.ma.is_masked(arr):
@@ -416,9 +387,7 @@ def _validate_numpy_array(
 
     if np.issubdtype(dtype, np.integer):
         if np.issubdtype(dtype, np.unsignedinteger) and np.any(arr > np.uint64(INT64_MAX)):
-            raise ValueError(
-                f"Invalid {name} values: unsigned integer exceeds int64 maximum."
-            )
+            raise ValueError(f"Invalid {name} values: unsigned integer exceeds int64 maximum.")
         out = np.array(arr, dtype=np.int64, copy=True, order="C")
         _check_bounds_array(out, name=name, min_value=min_value, max_value=max_value)
         return out
@@ -487,7 +456,7 @@ def validate_strict_int64(
     ``float64`` parsing of high-precision integer/decimal strings).
     """
     if isinstance(values, (str, bytes)):
-        raise ValueError(
+        raise ValueError(  # noqa: TRY004
             f"Invalid {name} values: expected a 1D sequence, got scalar {type(values).__name__}."
         )
 
@@ -515,18 +484,14 @@ def validate_strict_int64(
             or pd.api.types.is_timedelta64_dtype(dtype)
             or isinstance(dtype, pd.PeriodDtype)
         ):
-            raise ValueError(
-                f"Invalid {name} values: datetime/timedelta values are not permitted."
-            )
+            raise ValueError(f"Invalid {name} values: datetime/timedelta values are not permitted.")
 
         if len(series) == 0:
             return np.empty(0, dtype=np.int64)
 
         if series.isna().any():
             missing_count = int(series.isna().sum())
-            raise ValueError(
-                f"Invalid {name} values: found {missing_count} missing value(s)."
-            )
+            raise ValueError(f"Invalid {name} values: found {missing_count} missing value(s).")
 
         if pd.api.types.is_integer_dtype(dtype):
             arr = series.to_numpy(copy=True)
@@ -609,3 +574,107 @@ def validate_strict_int64(
     out = np.array(parsed, dtype=np.int64, copy=True, order="C")
     _check_bounds_array(out, name=name, min_value=min_value, max_value=max_value)
     return out
+
+
+def _validate_unknown_label(unknown_label: int) -> int:
+    if isinstance(unknown_label, (bool, np.bool_)) or not isinstance(
+        unknown_label, (int, np.integer)
+    ):
+        raise ValueError(  # noqa: TRY004
+            f"unknown_label must be an integer, got {unknown_label!r} "
+            f"(type {type(unknown_label).__name__})."
+        )
+    sentinel = int(unknown_label)
+    if sentinel in (LICIT_LABEL, ILLICIT_LABEL):
+        raise ValueError(
+            f"unknown_label ({sentinel}) cannot collide with licit ({LICIT_LABEL}) "
+            f"or illicit ({ILLICIT_LABEL}) labels."
+        )
+    return sentinel
+
+
+def _as_valid_labels(y: Iterable[int], *, expected_len: int, unknown_label: int) -> np.ndarray:
+    sentinel = _validate_unknown_label(unknown_label)
+    labels = validate_strict_int64(
+        y,
+        name="y",
+        allow_integral_floats=False,
+        allow_strings=False,
+    )
+    if len(labels) != expected_len:
+        raise ValueError("y must be a 1D array with the same length as time_steps")
+
+    allowed = np.array([sentinel, LICIT_LABEL, ILLICIT_LABEL], dtype=np.int64)
+    if not np.all(np.isin(labels, allowed)):
+        raise ValueError(f"y contains unsupported label values; expected only {allowed.tolist()}")
+    return labels
+
+
+def _validate_feature_matrix(
+    x: np.ndarray,
+    *,
+    allow_empty_rows: bool = False,
+) -> np.ndarray:
+    if np.ma.isMaskedArray(x):
+        if np.ma.is_masked(x):
+            masked_count = int(np.sum(np.ma.getmaskarray(x)))
+            raise ValueError(f"x contains {masked_count} masked/missing value(s)")
+        arr = np.asarray(x.data)
+    else:
+        arr = np.asarray(x)
+
+    if arr.ndim != 2 or arr.shape[1] == 0 or (not allow_empty_rows and arr.shape[0] == 0):
+        raise ValueError("x must be a non-empty 2D numeric array")
+    if arr.dtype == np.bool_ or not (
+        np.issubdtype(arr.dtype, np.floating) or np.issubdtype(arr.dtype, np.integer)
+    ):
+        raise ValueError("x must contain numeric values")
+    if arr.size > 0 and not np.isfinite(arr).all():
+        raise ValueError("x contains NaN or infinite values")
+    return arr
+
+
+def _validate_bool_mask(mask: np.ndarray, *, expected_len: int, name: str) -> np.ndarray:
+    if np.ma.isMaskedArray(mask):
+        if np.ma.is_masked(mask):
+            masked_count = int(np.sum(np.ma.getmaskarray(mask)))
+            raise ValueError(f"{name} contains {masked_count} masked/missing value(s)")
+        arr = np.asarray(mask.data)
+    else:
+        arr = np.asarray(mask)
+
+    if arr.ndim != 1 or len(arr) != expected_len:
+        raise ValueError(f"{name} must be a 1D boolean array of length {expected_len}")
+    if arr.dtype != np.bool_:
+        raise ValueError(f"{name} must have boolean dtype")
+    return arr
+
+
+def _validate_edge_endpoints(
+    src: Iterable[int],
+    dst: Iterable[int],
+    *,
+    num_nodes: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    src_arr = validate_strict_int64(
+        src,
+        name="src",
+        allow_integral_floats=False,
+        allow_strings=False,
+    )
+    dst_arr = validate_strict_int64(
+        dst,
+        name="dst",
+        allow_integral_floats=False,
+        allow_strings=False,
+    )
+    if len(src_arr) != len(dst_arr):
+        raise ValueError("src and dst must be 1D arrays of equal length")
+    if len(src_arr) > 0:
+        if num_nodes <= 0:
+            raise ValueError("Edge indices are out of bounds for an empty node array")
+        if np.any((src_arr < 0) | (src_arr >= num_nodes)) or np.any(
+            (dst_arr < 0) | (dst_arr >= num_nodes)
+        ):
+            raise ValueError("Edge indices are out of bounds for the node array")
+    return src_arr, dst_arr

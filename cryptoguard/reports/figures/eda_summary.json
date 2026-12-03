@@ -1,0 +1,129 @@
+{
+  "dataset": {
+    "num_nodes": 203769,
+    "num_edges": 234355,
+    "num_features_total": 165,
+    "num_features_local": 93,
+    "num_features_aggregated": 72,
+    "num_time_steps": 49,
+    "min_time_step": 1,
+    "max_time_step": 49,
+    "unique_tx_ids": 203769,
+    "missing_or_nonfinite_features": 0,
+    "constant_features_full": 0,
+    "constant_features_train": 0,
+    "cross_timestep_edges": 0,
+    "duplicate_directed_edges": 0,
+    "self_loops": 0,
+    "mutual_reverse_edge_pairs": 0,
+    "isolated_nodes_full": 0
+  },
+  "labels_full": {
+    "illicit": 4545,
+    "licit": 42019,
+    "unknown": 157205,
+    "labeled": 46564,
+    "licit_to_illicit_ratio": 9.245104510451045
+  },
+  "splits": {
+    "train": {
+      "total": 120804,
+      "labeled": 26381,
+      "unknown": 94423,
+      "licit": 23510,
+      "illicit": 2871,
+      "illicit_rate": 0.10882832341457867
+    },
+    "val": {
+      "total": 15461,
+      "labeled": 3513,
+      "unknown": 11948,
+      "licit": 2922,
+      "illicit": 591,
+      "illicit_rate": 0.1682322801024765
+    },
+    "test": {
+      "total": 67504,
+      "labeled": 16670,
+      "unknown": 50834,
+      "licit": 15587,
+      "illicit": 1083,
+      "illicit_rate": 0.06496700659868027
+    }
+  },
+  "partition_edges": {
+    "train": 140223,
+    "val": 16620,
+    "test": 77512
+  },
+  "partition_isolated_nodes": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "degree_summary": {
+    "in_degree": {
+      "min": 0,
+      "median": 1.0,
+      "mean": 1.1501013402431184,
+      "p90": 1.0,
+      "p99": 9.0,
+      "max": 284,
+      "zero_count": 55322
+    },
+    "out_degree": {
+      "min": 0,
+      "median": 1.0,
+      "mean": 1.1501013402431184,
+      "p90": 2.0,
+      "p99": 5.0,
+      "max": 472,
+      "zero_count": 37424
+    }
+  },
+  "per_step_extrema": {
+    "min_nodes_step": {
+      "time_step": 27,
+      "count": 1089
+    },
+    "max_nodes_step": {
+      "time_step": 1,
+      "count": 7880
+    },
+    "min_edges_step": {
+      "time_step": 27,
+      "count": 1168
+    },
+    "max_edges_step": {
+      "time_step": 1,
+      "count": 9164
+    },
+    "min_illicit_rate_step": {
+      "time_step": 46,
+      "rate": 0.0028089887640449437
+    },
+    "max_illicit_rate_step": {
+      "time_step": 13,
+      "rate": 0.35970333745364647
+    }
+  },
+  "descriptive_feature_drift_train_only_scaled": {
+    "train_max_abs_mean": 3.181906884275123e-08,
+    "train_std_range": [
+      0.9999999615943422,
+      1.000000028590334
+    ],
+    "val_max_abs_mean": 2.2521319460328826,
+    "val_median_abs_mean": 0.06183457425578718,
+    "val_max_std": 3.3923511297173112,
+    "test_max_abs_mean": 3.3873039233640325,
+    "test_median_abs_mean": 0.060335977184023386,
+    "test_max_std": 10.647125499752873,
+    "val_ks_median_local": 0.06883716583251953,
+    "val_ks_median_aggregated": 0.054752856492996216,
+    "val_ks_max": 0.9961645603179932,
+    "test_ks_median_local": 0.07419511675834656,
+    "test_ks_median_aggregated": 0.07609355449676514,
+    "test_ks_max": 0.9978223443031311
+  }
+}

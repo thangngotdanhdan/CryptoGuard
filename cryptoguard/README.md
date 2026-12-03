@@ -1,35 +1,80 @@
-# =================================================
-# CryptoGuard++ Dataset
-# =================================================
+# CryptoGuard++
 
-# Download the Elliptic Bitcoin Dataset from:
-# https://www.kaggle.com/datasets/ellipticco/elliptic-data-set
+Reproducible Graph Machine Learning research platform for explainable illicit Bitcoin transaction screening on the Elliptic dataset.
 
-# Extract the following files into data/raw/elliptic/:
-# - elliptic_txs_features.csv
-# - elliptic_txs_edgelist.csv
-# - elliptic_txs_classes.csv
+> **Status:** Milestone 1 (Dataset, Graph Construction, Temporal Partitioning & Train-Only Preprocessing) complete. Model training (Milestones 2–4) has not started.
 
-# Raw and processed datasets
-data/raw/**
-data/processed/**
+## Documentation
 
-# Keep directory placeholders and documentation
-!data/raw/.gitkeep
-!data/raw/README.md
-!data/processed/.gitkeep
+| Document | Scope |
+|---|---|
+| [docs/dataset.md](docs/dataset.md) | Elliptic dataset schema, labels, feature sets (`local_only` / `local_plus_aggregated`), validation contract, and dataset limitations. |
+| [docs/data_leakage.md](docs/data_leakage.md) | Chronological splitting, partition-first graph isolation, train-only scaling, retrospective snapshot framing, and unresolved leakage caveats. |
+| [docs/methodology.md](docs/methodology.md) | Problem formulation, mathematical definitions, preprocessing pipeline, and planned modeling/evaluation methodology. |
+| [docs/architecture.md](docs/architecture.md) | Repository layout, module responsibilities, Mermaid data-flow diagram, dependency strategy, and key design trade-offs. |
+| [docs/experiments.md](docs/experiments.md) | Verified Milestone 1 split counts, configuration conventions, planned model comparisons, and verification commands. |
+| [docs/milestone_1_report.md](docs/milestone_1_report.md) | Final Milestone 1 completion report, verified dataset/EDA statistics, blocked checks, and Milestone 2 readiness. |
+| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Frozen v1.0 Milestone 1 evaluation and leakage-prevention protocol. |
+| [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) | Research hypotheses, planned ablations, and paper outline. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branch workflow, research integrity rules, and PR checklist. |
 
-# Python virtual environments
-.venv/
-venv/
+## Quickstart
 
-# Python cache
-__pycache__/
-*.pyc
+### 1. Dataset Setup
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
+Download the [Elliptic Bitcoin Dataset (Kaggle)](https://www.kaggle.com/datasets/ellipticco/elliptic-data-set) and extract `elliptic_txs_features.csv`, `elliptic_txs_edgelist.csv`, and `elliptic_txs_classes.csv` into `cryptoguard/data/raw/elliptic/` (gitignored).
 
-# Environment variables and credentials
-.env
-kaggle.json
+### 2. Installation
+
+Run commands from `cryptoguard/` (Python 3.10+ required):
+
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+
+# Lightweight dev/CI install (NumPy + pytest + ruff)
+python -m pip install -e ".[dev]"
+
+# Full ML install: install PyTorch for your CPU/CUDA platform first, then:
+python -m pip install -e ".[ml,dev]"
+```
+
+Verified local environment: Python `3.13.6`, `numpy 2.5.5`, `pandas 3.1.1`, `scikit-learn 1.9.1`, `torch 2.15.0+cpu`, `torch-geometric 2.8.1`, `pytest 9.2.0`. See [docs/architecture.md](docs/architecture.md) for the upstream PyG `torch.jit.script` `FutureWarning` note.
+
+### 3. Canonical Partition-First Pipeline
+
+```python
+from cryptoguard.data import (
+    load_elliptic,
+    partition_graph_by_time,
+    preprocess_graph_partitions,
+    select_feature_set,
+)
+from cryptoguard.graph.build_graph import build_graph
+
+dataset = load_elliptic("data/raw/elliptic")
+graph = build_graph(dataset)
+
+partitions = partition_graph_by_time(graph)
+scaled = preprocess_graph_partitions(
+    partitions,
+    feature_set="local_plus_aggregated",  # or "local_only" (93 features)
+    fit_on="train_time",                  # or "train_labeled"
+)
+
+# Unscaled copies for tree-based baselines (Random Forest / XGBoost)
+raw_local = select_feature_set(dataset.x, "local_only")
+```
+
+### 4. Verification
+
+```bash
+python -m pytest tests -v -W error::RuntimeWarning -W error::UserWarning
+python scripts/check_data.py
+python scripts/check_graph.py
+```
+
+## Responsible Use
+
+Predicted illicit probabilities are **risk-screening signals** for analyst triage on historical snapshots, not proof of wrongdoing or a production AML compliance system.

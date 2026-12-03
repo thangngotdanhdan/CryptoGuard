@@ -38,6 +38,11 @@ kaggle.json
 !/experiments/.gitkeep
 /reports/figures/**
 !/reports/figures/.gitkeep
+!/reports/figures/01_temporal_nodes_edges.png
+!/reports/figures/02_class_distribution_over_time.png
+!/reports/figures/03_degree_distributions.png
+!/reports/figures/04_temporal_feature_drift.png
+!/reports/figures/eda_summary.json
 
 # Jupyter
 .ipynb_checkpoints/

@@ -4,10 +4,11 @@ seed: 42
 dataset:
   name: elliptic-original
   path: data/raw/elliptic
+  feature_set: local_plus_aggregated  # or local_only (93 features)
   label_mapping:
     illicit: 1
     licit: 0
-    unknown: null
+    unknown: -1  # Excluded from supervised loss and evaluation metrics
 split:
   strategy: chronological
   train_steps: [1, 29]

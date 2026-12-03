@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 from dataclasses import replace
 
 import numpy as np
@@ -6,7 +6,6 @@ import pandas as pd
 import pytest
 
 from cryptoguard.data.elliptic_loader import load_elliptic, validate_temporal_edges
-
 
 TX_IDS = [2**53 + 3, 70, 9, 2**53 + 4]
 STEPS = [30, 1, 1, 49]
@@ -46,7 +45,14 @@ def test_loader_aligns_features_labels_times_and_directed_edges(elliptic_csv):
     assert dataset.x.dtype == np.float32
     for array in (dataset.y, dataset.time_step, dataset.tx_ids, dataset.src, dataset.dst):
         assert array.dtype == np.int64
-    for array in (dataset.x, dataset.y, dataset.time_step, dataset.tx_ids, dataset.src, dataset.dst):
+    for array in (
+        dataset.x,
+        dataset.y,
+        dataset.time_step,
+        dataset.tx_ids,
+        dataset.src,
+        dataset.dst,
+    ):
         assert array.flags.writeable
         assert array.flags.owndata
 
