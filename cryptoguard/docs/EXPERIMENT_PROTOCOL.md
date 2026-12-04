@@ -47,16 +47,22 @@ This protocol is **frozen at the close of Milestone 1** before baseline model tr
   - Never generate training embeddings using validation or test graph structure, features, or labels.
   - Compare hybrid models against raw-feature RF and XGBoost baselines on the exact same supervised `tx_id` sets, time windows, and metrics.
 
-## 7. Reproducibility and Reporting Standards
+## 7. Shared Evaluation, Thresholding, and Reporting Standards
 
-- Fix and log random seeds, package versions, feature configuration, scaler `fit_scope`, class weights/sampling, decision threshold (chosen on validation only), and Git commit hash.
-- Report multi-seed mean and variability rather than a single cherry-picked run.
+- **Positive class:** Always illicit (`1`); licit (`0`) is negative; unknown (`-1`) is strictly excluded from supervised evaluation via supervised masks or `filter_supervised_inputs()`.
+- **Primary model-selection metric:** Step-function **Average Precision (AP)** (distinct from trapezoidal PR-AUC).
+- **Validation-only threshold selection:** Classification thresholds are chosen strictly on validation labels and predictions (`cryptoguard.evaluation.select_threshold`, defaulting to maximum illicit F1 over exact prediction-score boundaries with ties broken toward the higher threshold). The chosen threshold is frozen for pooled and per-timestep test evaluation and is **never** re-optimized on test labels or individual test snapshots.
+- **Investigation-budget ranking metrics:** `Precision@K`, `Recall@K`, and `Lift@K` (`K ∈ {100, 500}` and top `1%`/`5%`, ceiling-rounded, deterministic `tx_id` tie-breaking) measure **labeled-population ranking quality only**, not operational triage across unlabeled transactions.
+- **Temporal reporting:** Report both pooled test metrics and unweighted macro-averages across valid test snapshots (alongside exact contributing snapshot counts); never present pooled and macro-average metrics as interchangeable.
+- Fix and log random seeds, package versions, feature configuration, scaler `fit_scope`, class weights/sampling, frozen validation threshold, and Git commit hash. Report multi-seed mean and variability rather than a single cherry-picked run.
 
-| Experiment | Feature set | Protocol | Val PR-AUC | Test PR-AUC | Test illicit F1 | Recall@K | Latency |
+| Experiment | Feature set | Protocol | Val AP | Test AP | Test illicit F1 | Recall@K | Latency |
 |---|---|---|---|---|---|---|---|
-| Logistic Regression | `local_only` / `local_plus_aggregated` | Retrospective snapshot (partition-first) | TBD | TBD | TBD | TBD | TBD |
-| Random Forest | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (partition-first) | TBD | TBD | TBD | TBD | TBD |
-| XGBoost | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (partition-first) | TBD | TBD | TBD | TBD | TBD |
+| Dummy Classifier (`prior`) | Shared reference | Retrospective snapshot (validation-only M2.2) | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
+| Logistic Regression | Scaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (train-only scaler) | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
+| Random Forest | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot | Pending (teammate-owned) | TBD (held out) | TBD | TBD | TBD |
+| XGBoost | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
+| MLP (non-graph control) | Scaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (no random early-stopping) | Pending (teammate-owned) | TBD (held out) | TBD | TBD | TBD |
 | GCN | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |
 | GraphSAGE | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |
 | GAT | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |

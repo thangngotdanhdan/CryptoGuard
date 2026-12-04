@@ -1,0 +1,92 @@
+# Milestone 2.2 — Tabular Baseline & Feature Ablation Configuration
+# Validation-only workflow: test split (time steps 35-49) is strictly held out.
+
+experiment:
+  name: milestone_2_2_tabular_baselines
+  seed: 42
+  data_dir: data/raw/elliptic
+  output_dir: experiments/tabular
+  fit_scope: train_time
+  feature_sets:
+    - local_only
+    - local_plus_aggregated
+
+split:
+  train_end: 29
+  val_end: 34
+  test_end: 49
+
+controlled_ablation:
+  models:
+    - dummy
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - mlp
+  hyperparams:
+    dummy:
+      strategy: prior
+    logistic_regression:
+      C: 1.0
+      solver: lbfgs
+      max_iter: 2000
+      class_weight: null
+    random_forest:
+      n_estimators: 300
+      max_depth: null
+      min_samples_leaf: 2
+      max_features: sqrt
+      class_weight: null
+      n_jobs: -1
+    xgboost:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+      objective: binary:logistic
+      eval_metric: logloss
+      tree_method: hist
+      scale_pos_weight: 1.0
+      n_jobs: -1
+    mlp:
+      hidden_layer_sizes: [128, 64]
+      activation: relu
+      solver: adam
+      learning_rate_init: 0.001
+      alpha: 0.0001
+      batch_size: 256
+      max_iter: 200
+      early_stopping: false
+
+# Modest validation-only tuning budgets selected strictly by validation Average Precision (AP).
+# "auto" for XGBoost scale_pos_weight resolves to n_licit / n_illicit on labeled training rows only.
+tuning:
+  selection_metric: average_precision
+  candidates:
+    logistic_regression:
+      - {C: 1.0, class_weight: null}
+      - {C: 1.0, class_weight: balanced}
+      - {C: 0.1, class_weight: null}
+      - {C: 0.1, class_weight: balanced}
+      - {C: 10.0, class_weight: null}
+      - {C: 10.0, class_weight: balanced}
+    random_forest:
+      - {max_depth: null, min_samples_leaf: 2, class_weight: null}
+      - {max_depth: null, min_samples_leaf: 2, class_weight: balanced}
+      - {max_depth: 20, min_samples_leaf: 2, class_weight: null}
+      - {max_depth: 20, min_samples_leaf: 2, class_weight: balanced}
+      - {max_depth: null, min_samples_leaf: 5, class_weight: null}
+      - {max_depth: 20, min_samples_leaf: 5, class_weight: balanced}
+    xgboost:
+      - {max_depth: 6, learning_rate: 0.1, scale_pos_weight: 1.0}
+      - {max_depth: 6, learning_rate: 0.1, scale_pos_weight: auto}
+      - {max_depth: 4, learning_rate: 0.1, scale_pos_weight: 1.0}
+      - {max_depth: 4, learning_rate: 0.05, scale_pos_weight: 1.0}
+      - {max_depth: 6, learning_rate: 0.05, scale_pos_weight: 1.0}
+      - {max_depth: 8, learning_rate: 0.05, scale_pos_weight: auto}
+    mlp:
+      - {hidden_layer_sizes: [128, 64], alpha: 0.0001, learning_rate_init: 0.001}
+      - {hidden_layer_sizes: [128, 64], alpha: 0.001, learning_rate_init: 0.001}
+      - {hidden_layer_sizes: [256, 128], alpha: 0.001, learning_rate_init: 0.001}
+      - {hidden_layer_sizes: [128, 64], alpha: 0.0001, learning_rate_init: 0.0005}

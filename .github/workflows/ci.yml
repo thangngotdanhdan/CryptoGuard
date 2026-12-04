@@ -1,7 +1,7 @@
 name: Python CI
 on:
   push:
-    branches: [main]
+    branches: [main, "milestone-*"]
   pull_request:
 
 jobs:
@@ -17,9 +17,11 @@ jobs:
           python-version: '3.11'
       - name: Install package and lightweight dev tools
         run: python -m pip install -e ".[dev]"
-      - name: Ruff
-        run: python -m ruff check src tests
-      - name: Lightweight tests
+      - name: Ruff lint and format checks
+        run: |
+          python -m ruff check src tests scripts notebooks/02_tabular_baselines.ipynb
+          python -m ruff format --check src tests scripts notebooks/02_tabular_baselines.ipynb
+      - name: Lightweight NumPy-only tests
         run: >-
           python -m pytest -q
           -W error::RuntimeWarning
@@ -28,3 +30,33 @@ jobs:
           tests/test_preprocessing.py
           tests/test_day4_graph_partitioning.py
           tests/test_data_modularization.py
+          tests/test_metrics.py
+          tests/test_thresholding.py
+          tests/test_temporal_evaluation.py
+          tests/test_evaluator.py
+          tests/test_tabular_models.py
+          tests/test_tabular_training.py
+
+  tabular-cpu-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cryptoguard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install package with CPU tabular dependencies
+        run: python -m pip install -e ".[dev,tabular]"
+      - name: Run CPU tabular, evaluation, artifact, and leakage tests
+        run: >-
+          python -m pytest -v
+          -W error::RuntimeWarning
+          -W error::UserWarning
+          tests/test_metrics.py
+          tests/test_thresholding.py
+          tests/test_temporal_evaluation.py
+          tests/test_evaluator.py
+          tests/test_tabular_models.py
+          tests/test_tabular_training.py

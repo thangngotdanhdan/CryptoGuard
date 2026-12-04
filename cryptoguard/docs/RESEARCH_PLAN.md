@@ -10,15 +10,15 @@ Under a strict chronological protocol, hybrid graph embeddings do not add measur
 
 ## Experimental design
 
-1. Logistic Regression, Random Forest, XGBoost on raw features.
-2. GCN, GraphSAGE, GAT as graph-based node classifiers.
-3. GraphSAGE→GAT node encoder with learned embeddings fed into XGBoost.
-4. Ablations: raw only; embeddings only; raw + embeddings; raw + structural statistics; raw local-only features if feasible.
+1. **Tabular baselines (Milestone 2.2 — in progress):** Dummy Classifier (no-skill prior reference), Logistic Regression (linear baseline, train-only scaled), and XGBoost (gradient-boosted trees, unscaled) are complete on validation; Random Forest (tree ensemble, unscaled) and MLP (non-graph neural control, train-only scaled; no random internal early-stopping split) are reserved for teammates. All models are evaluated across both `local_only` (93) and `local_plus_aggregated` (165) features. LightGBM is intentionally deferred because XGBoost provides the primary GBDT baseline.
+2. **Graph baselines (Milestone 3):** GCN, GraphSAGE, and GAT as inductive graph-based node classifiers on isolated temporal partitions (`partition_graph_by_time` → `preprocess_graph_partitions`), testing whether explicit graph message passing adds predictive value beyond strong tabular baselines (especially on `local_only` features) without pre-assuming superiority.
+3. **Hybrid model (Milestone 4):** GraphSAGE→GAT node encoder with learned embeddings fed into XGBoost.
+4. **Ablations:** Controlled fixed-hyperparameter 93 vs. 165 feature ablation (separate from independently tuned configurations); future hybrid ablations covering raw only, embeddings only, raw + embeddings, and raw + structural statistics.
 5. Optional Elliptic++ experiment with transaction and wallet/address node types, after establishing stable original-Elliptic results.
 
 ## Main metrics
 
-Illicit-class PR-AUC; F1, precision, recall with validation-chosen threshold; Recall@K and Precision@K; calibration where appropriate; p95 inference latency and resource use.
+Illicit-class Average Precision (AP, primary ranking metric); F1, precision, recall, and MCC with validation-chosen threshold (held-out test set untouched until candidate configurations are frozen); Recall@K, Precision@K, and Lift@K over the labeled evaluation population; Brier score / Log Loss calibration checks; temporal snapshot robustness; and training/inference compute cost.
 
 ## Result integrity
 
