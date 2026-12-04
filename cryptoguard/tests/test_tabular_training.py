@@ -570,3 +570,55 @@ def test_cli_model_selection_rejects_duplicates_unknown_and_protects_shared_arti
     bad_cfg.write_text("tuning:\n  selection_metric: roc_auc\n", encoding="utf-8")
     with pytest.raises(ValueError, match="Unsupported tuning.selection_metric"):
         load_tabular_config(bad_cfg)
+
+
+def test_cli_roc_and_ablation_plotting_smoke(tmp_path: Path) -> None:
+    """Verify CLI comparison bar, overlaid ROC-AUC, and temporal ROC-AUC plots render cleanly."""
+    import importlib.util
+
+    pytest.importorskip("sklearn")
+    pytest.importorskip("matplotlib")
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "train_tabular.py"
+    spec = importlib.util.spec_from_file_location("train_tabular_cli_plots", script_path)
+    assert spec is not None and spec.loader is not None
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=17)
+    runs = run_controlled_ablation(
+        x,
+        y,
+        steps,
+        tx_ids,
+        models=("dummy", "logistic_regression"),
+        model_params={"dummy": {"strategy": "prior"}, "logistic_regression": {"max_iter": 200}},
+        seed=42,
+        output_root=None,
+        save_figures=False,
+    )
+    y_val = prepare_tabular_train_val_data(
+        x, y, steps, tx_ids, feature_set="local_only", scale=False
+    ).y_val
+
+    bar_path = tmp_path / "ablation_comparison.png"
+    roc_path = tmp_path / "roc_comparison_local_only.png"
+    temp_roc_path = tmp_path / "temporal_roc_auc_local_only.png"
+
+    cli._plot_ablation_bar(runs, title="Synthetic Ablation", save_path=bar_path)
+    cli._plot_roc_comparison(
+        runs,
+        y_val=y_val,
+        feature_set="local_only",
+        title="Synthetic ROC Comparison",
+        save_path=roc_path,
+    )
+    cli._plot_temporal_comparison(
+        runs,
+        feature_set="local_only",
+        metric="roc_auc",
+        val_steps=[30, 31, 32, 33, 34],
+        save_path=temp_roc_path,
+    )
+
+    for p in (bar_path, roc_path, temp_roc_path):
+        assert p.exists() and p.stat().st_size > 0

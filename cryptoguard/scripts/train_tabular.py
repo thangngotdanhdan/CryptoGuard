@@ -32,6 +32,7 @@ from cryptoguard.data import (
     build_labeled_temporal_masks,
     summarize_split,
 )
+from cryptoguard.evaluation import plot_roc_curves
 from cryptoguard.models.tabular import (
     SUPPORTED_TABULAR_MODELS,
     TabularModelName,
@@ -179,6 +180,14 @@ def _plot_ablation_bar(
         or 0.0
         for m in model_order
     ]
+    roc_93 = [
+        by_key[(m, "local_only")].optimized_validation.metrics["roc_auc"] or 0.0
+        for m in model_order
+    ]
+    roc_165 = [
+        by_key[(m, "local_plus_aggregated")].optimized_validation.metrics["roc_auc"] or 0.0
+        for m in model_order
+    ]
     f1_93 = [
         by_key[(m, "local_only")].optimized_validation.metrics["f1"] or 0.0 for m in model_order
     ]
@@ -189,7 +198,7 @@ def _plot_ablation_bar(
 
     x = np.arange(len(labels))
     width = 0.35
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8))
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8))
 
     for ax, vals_93, vals_165, ylabel, subtitle in (
         (
@@ -199,7 +208,14 @@ def _plot_ablation_bar(
             "Validation Average Precision (AP)",
             "Average Precision (Primary)",
         ),
-        (axes[1], f1_93, f1_165, "Validation Illicit F1 (Opt. Threshold)", "Illicit F1-Score"),
+        (
+            axes[1],
+            roc_93,
+            roc_165,
+            "Validation ROC-AUC",
+            "ROC-AUC",
+        ),
+        (axes[2], f1_93, f1_165, "Validation Illicit F1 (Opt. Threshold)", "Illicit F1-Score"),
     ):
         b1 = ax.bar(x - width / 2, vals_93, width, label="local_only (93)", color="#2563eb")
         b2 = ax.bar(
@@ -209,13 +225,21 @@ def _plot_ablation_bar(
             label="local_plus_aggregated (165)",
             color="#0f766e",
         )
-        if dummy_ap is not None and "Precision" in ylabel:
+        if dummy_ap is not None and "Average Precision" in ylabel:
             ax.axhline(
                 dummy_ap,
                 color="#64748b",
                 linestyle="--",
                 linewidth=1.2,
                 label=f"Dummy prior ({dummy_ap:.3f})",
+            )
+        elif "ROC-AUC" in ylabel:
+            ax.axhline(
+                0.5,
+                color="#64748b",
+                linestyle="--",
+                linewidth=1.2,
+                label="Random (0.500)",
             )
         ax.set_xticks(x, labels)
         ax.set_ylim(0.0, 1.08)
@@ -240,6 +264,29 @@ def _plot_ablation_bar(
     save_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(save_path, dpi=200)
     plt.close(fig)
+
+
+def _plot_roc_comparison(
+    runs: Sequence[TabularExperimentRun],
+    *,
+    y_val: np.ndarray,
+    feature_set: FeatureSet,
+    title: str,
+    save_path: Path,
+) -> None:
+    curves: list[tuple[str, np.ndarray, np.ndarray]] = []
+    for run in runs:
+        if run.model_name == "dummy" or run.feature_set == feature_set:
+            lbl = _DISPLAY_LABELS.get(run.model_name, run.model_name)
+            curves.append((lbl, y_val, run.val_probabilities))
+    if not curves:
+        return
+    plot_roc_curves(
+        curves,
+        title=title,
+        save_path=save_path,
+        close=True,
+    )
 
 
 def _plot_temporal_comparison(
@@ -384,12 +431,26 @@ def main(argv: Sequence[str] | None = None) -> None:
                 save_path=fig_root / "ablation_comparison.png",
             )
             for fs in feature_sets:
+                _plot_roc_comparison(
+                    ablation_runs,
+                    y_val=dataset.y[masks.val_labeled],
+                    feature_set=fs,
+                    title=f"Validation ROC Curves — Controlled Ablation ({fs})",
+                    save_path=fig_root / f"roc_comparison_{fs}.png",
+                )
                 _plot_temporal_comparison(
                     ablation_runs,
                     feature_set=fs,
                     metric="average_precision",
                     val_steps=val_steps,
                     save_path=fig_root / f"temporal_ap_{fs}.png",
+                )
+                _plot_temporal_comparison(
+                    ablation_runs,
+                    feature_set=fs,
+                    metric="roc_auc",
+                    val_steps=val_steps,
+                    save_path=fig_root / f"temporal_roc_auc_{fs}.png",
                 )
 
     if args.mode in ("tune", "all"):
@@ -465,12 +526,26 @@ def main(argv: Sequence[str] | None = None) -> None:
                     save_path=fig_root / "tuned_comparison.png",
                 )
                 for fs in feature_sets:
+                    _plot_roc_comparison(
+                        tuned_runs,
+                        y_val=data_cache[(fs, False)].y_val,
+                        feature_set=fs,
+                        title=f"Validation ROC Curves — Tuned Models ({fs})",
+                        save_path=fig_root / f"roc_comparison_{fs}.png",
+                    )
                     _plot_temporal_comparison(
                         tuned_runs,
                         feature_set=fs,
                         metric="average_precision",
                         val_steps=val_steps,
                         save_path=fig_root / f"temporal_ap_{fs}.png",
+                    )
+                    _plot_temporal_comparison(
+                        tuned_runs,
+                        feature_set=fs,
+                        metric="roc_auc",
+                        val_steps=val_steps,
+                        save_path=fig_root / f"temporal_roc_auc_{fs}.png",
                     )
 
     output_root.mkdir(parents=True, exist_ok=True)

@@ -206,6 +206,7 @@ def test_plotting_utilities_and_undefined_handling(tmp_path: Path) -> None:
         plot_confusion_matrix,
         plot_pr_curve,
         plot_roc_curve,
+        plot_roc_curves,
         plot_temporal_metric,
         plot_threshold_curves,
     )
@@ -216,12 +217,19 @@ def test_plotting_utilities_and_undefined_handling(tmp_path: Path) -> None:
 
     pr_path = tmp_path / "pr.png"
     roc_path = tmp_path / "roc.png"
+    roc_cmp_path = tmp_path / "roc_cmp.png"
     cm_path = tmp_path / "cm.png"
     th_path = tmp_path / "th.png"
     temp_path = tmp_path / "temp.png"
+    temp_roc_path = tmp_path / "temp_roc.png"
 
     plot_pr_curve(y_true, y_prob, label="Model A", save_path=pr_path, close=True)
     plot_roc_curve(y_true, y_prob, label="Model A", save_path=roc_path, close=True)
+    plot_roc_curves(
+        [("Model A", y_true, y_prob), ("Model B", y_true, 1.0 - y_prob)],
+        save_path=roc_cmp_path,
+        close=True,
+    )
     plot_confusion_matrix({"tp": 3, "fp": 1, "tn": 4, "fn": 0}, save_path=cm_path, close=True)
     plot_threshold_curves(y_true, y_prob, selected_threshold=0.5, save_path=th_path, close=True)
     temporal_res = evaluate_by_timestep(y_true, y_prob, steps, threshold=0.5)
@@ -232,8 +240,15 @@ def test_plotting_utilities_and_undefined_handling(tmp_path: Path) -> None:
         save_path=temp_path,
         close=True,
     )
+    plot_temporal_metric(
+        temporal_res,
+        metric="roc_auc",
+        label="Model A",
+        save_path=temp_roc_path,
+        close=True,
+    )
 
-    for p in (pr_path, roc_path, cm_path, th_path, temp_path):
+    for p in (pr_path, roc_path, roc_cmp_path, cm_path, th_path, temp_path, temp_roc_path):
         assert p.exists() and p.stat().st_size > 0
 
     # Existing Matplotlib Axes reuse and single-class undefined handling
@@ -246,6 +261,14 @@ def test_plotting_utilities_and_undefined_handling(tmp_path: Path) -> None:
     ret_fig2 = plot_roc_curve([0, 0, 0], [0.1, 0.2, 0.3], ax=ax2)
     assert ret_fig2 is fig2
     plt.close(fig2)
+
+    fig3, ax3 = plt.subplots()
+    ret_fig3 = plot_roc_curves({"Single": ([0, 0, 0], [0.1, 0.2, 0.3])}, ax=ax3)
+    assert ret_fig3 is fig3
+    plt.close(fig3)
+
+    with pytest.raises(ValueError, match="at least one"):
+        plot_roc_curves([])
 
 
 @pytest.mark.parametrize(

@@ -46,6 +46,7 @@ _LAZY_PLOTTING_EXPORTS = frozenset(
         "plot_confusion_matrix",
         "plot_pr_curve",
         "plot_roc_curve",
+        "plot_roc_curves",
         "plot_temporal_metric",
         "plot_threshold_curves",
     }
@@ -83,6 +84,7 @@ __all__ = [
     "plot_confusion_matrix",
     "plot_pr_curve",
     "plot_roc_curve",
+    "plot_roc_curves",
     "plot_temporal_metric",
     "plot_threshold_curves",
     "select_threshold",

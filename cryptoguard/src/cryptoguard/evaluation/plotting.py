@@ -164,6 +164,71 @@ def plot_roc_curve(
     return _finalize_figure(fig, created=created, save_path=save_path, close=close)
 
 
+def plot_roc_curves(
+    curves: Mapping[str, tuple[ArrayLike, ArrayLike]] | Sequence[tuple[str, ArrayLike, ArrayLike]],
+    *,
+    ax: Axes | None = None,
+    show_diagonal: bool = True,
+    title: str | None = None,
+    save_path: str | Path | None = None,
+    close: bool = False,
+) -> Figure:
+    """Plot multiple overlaid ROC curves with per-model ROC-AUC scores."""
+    items: list[tuple[str, ArrayLike, ArrayLike]] = (
+        [(str(lbl), yt, yp) for lbl, (yt, yp) in curves.items()]
+        if isinstance(curves, Mapping)
+        else [(str(lbl), yt, yp) for lbl, yt, yp in curves]
+    )
+    if len(items) == 0:
+        raise ValueError("curves must contain at least one (label, y_true, y_prob) entry.")
+
+    fig, target_ax, created = _prepare_axes(ax, figsize=(7.0, 5.2))
+    has_defined_curve = False
+    for label, y_true, y_prob in items:
+        labels, probs, _, _ = validate_evaluation_inputs(y_true, y_prob)
+        summary = compute_metrics(labels, probs, include_ranking=False)
+        if summary["metrics"]["roc_auc"] is None:
+            continue
+        has_defined_curve = True
+        plot_roc_curve(
+            labels,
+            probs,
+            ax=target_ax,
+            label=label,
+            show_diagonal=False,
+            title=title or "ROC Curve Comparison",
+        )
+
+    if not has_defined_curve:
+        target_ax.text(
+            0.5,
+            0.5,
+            "ROC curves undefined\n(single-class evaluation population)",
+            ha="center",
+            va="center",
+            transform=target_ax.transAxes,
+        )
+    else:
+        if show_diagonal:
+            target_ax.plot(
+                [0.0, 1.0],
+                [0.0, 1.0],
+                color="#64748b",
+                linestyle="--",
+                linewidth=1.2,
+                label="Random classifier (0.5000)",
+            )
+        target_ax.legend(loc="lower right", fontsize=8.5)
+
+    target_ax.set_xlim(0.0, 1.0)
+    target_ax.set_ylim(0.0, 1.05)
+    target_ax.set_xlabel("False Positive Rate")
+    target_ax.set_ylabel("True Positive Rate (Illicit Recall)")
+    target_ax.set_title(title or "ROC Curve Comparison", fontsize=11, fontweight="bold")
+    target_ax.grid(alpha=0.25)
+    return _finalize_figure(fig, created=created, save_path=save_path, close=close)
+
+
 def plot_confusion_matrix(
     confusion_matrix: Mapping[str, int],
     *,
@@ -370,6 +435,7 @@ __all__ = [
     "plot_confusion_matrix",
     "plot_pr_curve",
     "plot_roc_curve",
+    "plot_roc_curves",
     "plot_temporal_metric",
     "plot_threshold_curves",
 ]
