@@ -17,6 +17,8 @@ from cryptoguard.models import (
     SUPPORTED_TABULAR_MODELS,
     build_dummy_model,
     build_logistic_regression_model,
+    build_mlp_model,
+    build_random_forest_model,
     build_tabular_model,
     build_xgboost_model,
     compute_train_scale_pos_weight,
@@ -46,8 +48,12 @@ def test_modular_package_structure_and_backward_compatible_imports() -> None:
         is build_logistic_regression_model
     )
     assert tab_pkg.build_xgboost_model is xgboost.build_xgboost_model is build_xgboost_model
-    assert random_forest is not None
-    assert mlp is not None
+    assert (
+        tab_pkg.build_random_forest_model
+        is random_forest.build_random_forest_model
+        is build_random_forest_model
+    )
+    assert tab_pkg.build_mlp_model is mlp.build_mlp_model is build_mlp_model
 
     assert SUPPORTED_TABULAR_MODELS == (
         "dummy",
@@ -56,16 +62,13 @@ def test_modular_package_structure_and_backward_compatible_imports() -> None:
         "xgboost",
         "mlp",
     )
-    assert IMPLEMENTED_TABULAR_MODELS == ("dummy", "logistic_regression", "xgboost")
-    assert RESERVED_TABULAR_MODELS == ("random_forest", "mlp")
-    assert is_tabular_model_implemented("dummy") is True
-    assert is_tabular_model_implemented("logistic_regression") is True
-    assert is_tabular_model_implemented("xgboost") is True
-    assert is_tabular_model_implemented("random_forest") is False
-    assert is_tabular_model_implemented("mlp") is False
+    assert IMPLEMENTED_TABULAR_MODELS == SUPPORTED_TABULAR_MODELS
+    assert RESERVED_TABULAR_MODELS == ()
+    for model_name in SUPPORTED_TABULAR_MODELS:
+        assert is_tabular_model_implemented(model_name) is True
 
 
-def test_reserved_models_raise_not_implemented_and_scaling_policy_preserved() -> None:
+def test_scaling_policy_and_default_copy_isolation_preserved() -> None:
     assert requires_scaling("dummy") is False
     assert requires_scaling("logistic_regression") is True
     assert requires_scaling("random_forest") is False
@@ -73,15 +76,17 @@ def test_reserved_models_raise_not_implemented_and_scaling_policy_preserved() ->
     assert requires_scaling("mlp") is True
     assert set(MODEL_REQUIRES_SCALING) == set(SUPPORTED_TABULAR_MODELS)
 
-    for reserved in RESERVED_TABULAR_MODELS:
-        with pytest.raises(NotImplementedError, match=reserved):
-            build_tabular_model(reserved)
-        with pytest.raises(NotImplementedError, match=reserved):
-            get_default_hyperparams(reserved)
-
     lr_defaults = get_default_hyperparams("logistic_regression")
     lr_defaults["C"] = 999.0
     assert get_default_hyperparams("logistic_regression")["C"] == 1.0
+
+    rf_defaults = get_default_hyperparams("random_forest")
+    rf_defaults["n_estimators"] = 999
+    assert get_default_hyperparams("random_forest")["n_estimators"] == 300
+
+    mlp_defaults = get_default_hyperparams("mlp")
+    mlp_defaults["max_iter"] = 999
+    assert get_default_hyperparams("mlp")["max_iter"] == 200
 
     with pytest.raises(ValueError, match="Unsupported tabular model"):
         requires_scaling("lightgbm")  # type: ignore[arg-type]
@@ -172,9 +177,6 @@ def test_implemented_models_deterministic_behavior() -> None:
         )
 
 
-@pytest.mark.skip(
-    reason="Pending teammate implementation of cryptoguard/models/tabular/random_forest.py"
-)
 def test_random_forest_deterministic_build() -> None:
     pytest.importorskip("sklearn")
     rng = np.random.default_rng(7)
@@ -192,7 +194,6 @@ def test_random_forest_deterministic_build() -> None:
     )
 
 
-@pytest.mark.skip(reason="Pending teammate implementation of cryptoguard/models/tabular/mlp.py")
 def test_mlp_deterministic_build_and_early_stopping_guard() -> None:
     pytest.importorskip("sklearn")
     rng = np.random.default_rng(7)

@@ -179,6 +179,7 @@ def test_controlled_ablation_and_tuning_for_implemented_models(tmp_path: Path) -
         y,
         steps,
         tx_ids,
+        models=("dummy", "logistic_regression", "xgboost"),
         model_params=fast_params,
         seed=42,
         output_root=tmp_path / "ablation",
@@ -242,7 +243,6 @@ def test_controlled_ablation_and_tuning_for_implemented_models(tmp_path: Path) -
         )
 
 
-@pytest.mark.skip(reason="Pending teammate implementation of random_forest.py and mlp.py")
 def test_full_five_model_ablation_including_reserved_models(tmp_path: Path) -> None:
     pytest.importorskip("sklearn")
     pytest.importorskip("xgboost")
@@ -557,15 +557,13 @@ def test_cli_model_selection_rejects_duplicates_unknown_and_protects_shared_arti
         cli.resolve_cli_models([], configured)
     with pytest.raises(ValueError, match="Unknown model"):
         cli.resolve_cli_models(["not_a_model"], configured)
-    with pytest.raises(NotImplementedError, match="random_forest"):
-        cli.resolve_cli_models(["random_forest"], configured)
-    with pytest.raises(NotImplementedError, match="mlp"):
-        cli.resolve_cli_models(["mlp"], configured)
+    assert cli.resolve_cli_models(["random_forest"], configured) == (["random_forest"], [])
+    assert cli.resolve_cli_models(["mlp"], configured) == (["mlp"], [])
 
-    # Default (None) resolves cleanly to implemented models only
+    # Default (None) resolves cleanly to all five implemented models
     selected, skipped = cli.resolve_cli_models(None, configured)
-    assert selected == ["dummy", "logistic_regression", "xgboost"]
-    assert skipped == ["random_forest", "mlp"]
+    assert selected == configured
+    assert skipped == []
 
     # Unsupported tuning.selection_metric in YAML config must fail explicitly
     bad_cfg = tmp_path / "bad_baselines.yaml"

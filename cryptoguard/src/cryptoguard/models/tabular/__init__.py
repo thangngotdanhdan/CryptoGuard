@@ -1,9 +1,8 @@
 """Modular tabular baseline package with separated model ownership.
 
-Fully implemented models: ``dummy``, ``logistic_regression``, ``xgboost``.
-Reserved for teammates (intentionally empty modules): ``random_forest``, ``mlp``.
-Uses lazy ``scikit-learn``, ``xgboost``, and ``joblib`` imports to preserve
-lightweight NumPy-only CI compatibility.
+Implemented models: ``dummy``, ``logistic_regression``, ``random_forest``,
+``xgboost``, and ``mlp``. Uses lazy ``scikit-learn``, ``xgboost``, and ``joblib``
+imports to preserve lightweight NumPy-only CI compatibility.
 """
 
 from __future__ import annotations
@@ -20,8 +19,6 @@ from cryptoguard.data.validation import (
     UNKNOWN_LABEL,
     validate_strict_int64,
 )
-from cryptoguard.models.tabular import mlp as _mlp_module
-from cryptoguard.models.tabular import random_forest as _rf_module
 from cryptoguard.models.tabular.dummy import (
     REQUIRES_SCALING as _DUMMY_SCALING,
 )
@@ -39,6 +36,24 @@ from cryptoguard.models.tabular.logistic_regression import (
 )
 from cryptoguard.models.tabular.logistic_regression import (
     get_default_params as _lr_defaults,
+)
+from cryptoguard.models.tabular.mlp import (
+    REQUIRES_SCALING as _MLP_SCALING,
+)
+from cryptoguard.models.tabular.mlp import (
+    build_mlp_model,
+)
+from cryptoguard.models.tabular.mlp import (
+    get_default_params as _mlp_defaults,
+)
+from cryptoguard.models.tabular.random_forest import (
+    REQUIRES_SCALING as _RF_SCALING,
+)
+from cryptoguard.models.tabular.random_forest import (
+    build_random_forest_model,
+)
+from cryptoguard.models.tabular.random_forest import (
+    get_default_params as _rf_defaults,
 )
 from cryptoguard.models.tabular.xgboost import (
     REQUIRES_SCALING as _XGB_SCALING,
@@ -69,13 +84,12 @@ SUPPORTED_TABULAR_MODELS: tuple[TabularModelName, ...] = (
 IMPLEMENTED_TABULAR_MODELS: tuple[TabularModelName, ...] = (
     "dummy",
     "logistic_regression",
-    "xgboost",
-)
-
-RESERVED_TABULAR_MODELS: tuple[TabularModelName, ...] = (
     "random_forest",
+    "xgboost",
     "mlp",
 )
+
+RESERVED_TABULAR_MODELS: tuple[TabularModelName, ...] = ()
 
 DEFAULT_SEED = 42
 PROBABILITY_BOUNDARY_TOL = 1e-6
@@ -84,9 +98,9 @@ PROBABILITY_BOUNDARY_TOL = 1e-6
 MODEL_REQUIRES_SCALING: dict[TabularModelName, bool] = {
     "dummy": _DUMMY_SCALING,
     "logistic_regression": _LR_SCALING,
-    "random_forest": False,
+    "random_forest": _RF_SCALING,
     "xgboost": _XGB_SCALING,
-    "mlp": True,
+    "mlp": _MLP_SCALING,
 }
 
 
@@ -99,24 +113,10 @@ def _validate_model_name(model_name: str) -> TabularModelName:
     return model_name  # type: ignore[return-value]
 
 
-def _get_reserved_builder(model_name: TabularModelName) -> tuple[Any, Any] | None:
-    if model_name == "random_forest":
-        builder = getattr(_rf_module, "build_random_forest_model", None)
-        defaults = getattr(_rf_module, "get_default_params", None)
-        return (builder, defaults) if callable(builder) else None
-    if model_name == "mlp":
-        builder = getattr(_mlp_module, "build_mlp_model", None)
-        defaults = getattr(_mlp_module, "get_default_params", None)
-        return (builder, defaults) if callable(builder) else None
-    return None
-
-
 def is_tabular_model_implemented(model_name: str) -> bool:
     """Return True if ``model_name`` has an active implementation module."""
     canonical = _validate_model_name(model_name)
-    if canonical in IMPLEMENTED_TABULAR_MODELS:
-        return True
-    return _get_reserved_builder(canonical) is not None
+    return canonical in IMPLEMENTED_TABULAR_MODELS
 
 
 def requires_scaling(model_name: TabularModelName) -> bool:
@@ -128,21 +128,14 @@ def requires_scaling(model_name: TabularModelName) -> bool:
 def get_default_hyperparams(model_name: TabularModelName) -> dict[str, Any]:
     """Return a fresh copy of the default hyperparameters for ``model_name``."""
     canonical = _validate_model_name(model_name)
-    if canonical == "dummy":
-        return _dummy_defaults()
-    if canonical == "logistic_regression":
-        return _lr_defaults()
-    if canonical == "xgboost":
-        return _xgb_defaults()
-
-    reserved = _get_reserved_builder(canonical)
-    if reserved is not None and callable(reserved[1]):
-        return dict(reserved[1]())
-
-    raise NotImplementedError(
-        f"Tabular model {canonical!r} is reserved for teammate implementation in "
-        f"cryptoguard/models/tabular/{canonical}.py."
-    )
+    defaults_map = {
+        "dummy": _dummy_defaults,
+        "logistic_regression": _lr_defaults,
+        "random_forest": _rf_defaults,
+        "xgboost": _xgb_defaults,
+        "mlp": _mlp_defaults,
+    }
+    return defaults_map[canonical]()
 
 
 def compute_train_scale_pos_weight(y_train_labeled: np.ndarray) -> float:
@@ -174,27 +167,16 @@ def build_tabular_model(
     seed: int = DEFAULT_SEED,
     params: Mapping[str, Any] | None = None,
 ) -> Any:
-    """Construct a configured tabular baseline via its dedicated model module.
-
-    Raises ``NotImplementedError`` for reserved models (``random_forest``, ``mlp``)
-    until their teammate-owned modules are implemented.
-    """
+    """Construct a configured tabular baseline via its dedicated model module."""
     canonical = _validate_model_name(model_name)
-    if canonical == "dummy":
-        return build_dummy_model(seed=seed, params=params)
-    if canonical == "logistic_regression":
-        return build_logistic_regression_model(seed=seed, params=params)
-    if canonical == "xgboost":
-        return build_xgboost_model(seed=seed, params=params)
-
-    reserved = _get_reserved_builder(canonical)
-    if reserved is not None:
-        return reserved[0](seed=seed, params=params)
-
-    raise NotImplementedError(
-        f"Tabular model {canonical!r} is reserved for teammate implementation in "
-        f"cryptoguard/models/tabular/{canonical}.py."
-    )
+    builders = {
+        "dummy": build_dummy_model,
+        "logistic_regression": build_logistic_regression_model,
+        "random_forest": build_random_forest_model,
+        "xgboost": build_xgboost_model,
+        "mlp": build_mlp_model,
+    }
+    return builders[canonical](seed=seed, params=params)
 
 
 def extract_illicit_probabilities(model: Any, x: np.ndarray) -> np.ndarray:
@@ -285,6 +267,8 @@ __all__ = [
     "TabularModelName",
     "build_dummy_model",
     "build_logistic_regression_model",
+    "build_mlp_model",
+    "build_random_forest_model",
     "build_tabular_model",
     "build_xgboost_model",
     "compute_train_scale_pos_weight",

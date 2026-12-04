@@ -5,7 +5,7 @@ This document summarizes the verified Milestone 1 experimental setup, configurat
 ## Current Status
 
 - **Completed (Milestone 1 + Milestone 2.1):** EDA, strict dataset loader and validator, directed PyG graph construction, chronological splitting, isolated PyG graph partitioning, train-only preprocessing, and shared evaluation framework (`cryptoguard.evaluation`).
-- **In Progress (Milestone 2.2 — Validation Phase):** Shared tabular training infrastructure (`cryptoguard.training.tabular_trainer`, `scripts/train_tabular.py`), collaborative notebook (`notebooks/02_tabular_baselines.ipynb`), and three implemented models (**Dummy Classifier**, **Logistic Regression**, and **XGBoost**) are complete and verified on the validation split (`30–34`). **Random Forest** (`models/tabular/random_forest.py`) and **MLP** (`models/tabular/mlp.py`) remain reserved empty modules pending teammate implementation; Milestone 2 is **not yet complete**.
+- **In Progress (Milestone 2.2 — Validation Phase):** Shared tabular training infrastructure (`cryptoguard.training.tabular_trainer`, `scripts/train_tabular.py`), collaborative notebook (`notebooks/02_tabular_baselines.ipynb`), and all five tabular model modules (**Dummy Classifier**, **Logistic Regression**, **Random Forest**, **XGBoost**, and **MLP**) are implemented and covered by the test suite. Below are the previously verified validation results (`30–34`) for Dummy, Logistic Regression, and XGBoost; full 5-model validation execution for Random Forest and MLP (`scripts/train_tabular.py`) is ready to run.
 - **Held-out test set protection:** Test split (`35–49`, `16,670` labeled transactions) has **not** been evaluated. Final test reporting is deferred until all Milestone 2 tabular models and Milestone 3 graph candidate configurations are frozen.
 - **Not yet run (Milestones 3–4):** GNN and hybrid models have not been trained yet.
 
@@ -38,7 +38,7 @@ Modest validation-only search budgets across implemented substantive models (6 t
 | XGBoost | `local_only` (93) | `n_estimators=300, max_depth=8, lr=0.05, subsample=0.8, colsample=0.8, spw=auto` | 0.989021 | 0.997379 | 0.8376 | 0.9837 | 0.9171 | 0.9492 | 0.9402 | 2.69 |
 | XGBoost | `local_plus_aggregated` (165) | `n_estimators=300, max_depth=8, lr=0.05, subsample=0.8, colsample=0.8, spw=auto` | 0.988916 | 0.997612 | 0.5679 | 0.9660 | 0.9628 | 0.9644 | 0.9572 | 11.84 |
 
-*Pending teammate models (not yet implemented):* Random Forest and MLP (see the handover guide in [../../README.md](../../README.md)).
+*Pending full validation run (`python scripts/train_tabular.py --models random_forest mlp`):* Random Forest and MLP builders/tests/notebook sections are implemented; validation metrics will be recorded after executing the full run.
 
 ## Frozen Dataset Partition Summary
 
@@ -71,7 +71,7 @@ Planned under [RESEARCH_PLAN.md](RESEARCH_PLAN.md) and [EXPERIMENT_PROTOCOL.md](
 
 | Family | Models | Feature Inputs | Status |
 |---|---|---|---|
-| Tabular baselines (M2.2) | Dummy, Logistic Regression, XGBoost *(implemented)*; Random Forest, MLP *(pending teammates)* | `local_only` (93), `local_plus_aggregated` (165); unscaled for trees/dummy, scaled for LR/MLP | In progress (validation only; held-out test untouched) |
+| Tabular baselines (M2.2) | Dummy, Logistic Regression, XGBoost *(implemented & validated)*; Random Forest, MLP *(implemented, awaiting full validation run)* | `local_only` (93), `local_plus_aggregated` (165); unscaled for trees/dummy, scaled for LR/MLP | In progress (validation only; held-out test untouched) |
 | Graph baselines (M3) | GCN, GraphSAGE, GAT | Isolated `train`/`val`/`test` PyG partitions, scaled `local_only` and `local_plus_aggregated` | Planned (`TBD`) |
 | Hybrid encoder (M4) | GraphSAGE–GAT node embeddings + XGBoost | Raw only, embeddings only, raw + embeddings, raw + structural stats (documenting embedding generation split) | Planned (`TBD`) |
 
@@ -184,6 +184,6 @@ python scripts/train_tabular.py
 
 ## Existing Experimental Limitations
 
-- Milestone 2.2 currently reproduces Dummy, Logistic Regression, and XGBoost on validation (`30–34`); Random Forest and MLP remain reserved for teammates, and the held-out test split (`35–49`) remains strictly untouched.
+- Milestone 2.2 has verified validation (`30–34`) results for Dummy, Logistic Regression, and XGBoost; Random Forest and MLP are implemented in `models/tabular/` and awaiting their full validation run (`scripts/train_tabular.py`), while the held-out test split (`35–49`) remains strictly untouched.
 - Predictions on Elliptic snapshots represent retrospective snapshot screening signals, not prospective real-time AML detection (see [data_leakage.md](data_leakage.md)).
 - Remote GitHub Actions CI ([../../.github/workflows/ci.yml](../../.github/workflows/ci.yml)) runs both the lightweight `[dev]` test/Ruff job and the `tabular-cpu-tests` (`[dev,tabular]`) job; full PyTorch/PyG graph tests require a local or GPU `[ml]` environment.
