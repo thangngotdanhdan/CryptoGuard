@@ -50,16 +50,25 @@ $$\tilde{x}_{v,j} = \frac{x_{v,j} - \mu_j}{s_j}.$$
 
 Unscaled feature copies from `select_feature_set()` are provided for scale-invariant tree models (Random Forest, XGBoost).
 
-## Planned Modeling Methodology (Milestones 2–4 — Not Yet Implemented)
+## Modeling Methodology (Milestone 2 In Progress; Milestones 3–4 Planned)
 
-1. **Tabular baselines (Milestone 2):** Logistic Regression (scaled), Random Forest (unscaled), and XGBoost (unscaled) on both `local_only` and `local_plus_aggregated`.
+1. **Tabular baselines (Milestone 2.2 — in progress):** Dummy Classifier (no-skill prior), Logistic Regression (scaled), and XGBoost (unscaled) are implemented and validated on `local_only` and `local_plus_aggregated`; Random Forest (unscaled) and MLP (scaled, `early_stopping=False`) are reserved for teammates.
 2. **Graph baselines (Milestone 3):** GCN, GraphSAGE, and GAT trained inductively on $G_{\text{train}}$, selected on $G_{\text{val}}$, and evaluated on $G_{\text{test}}$.
 3. **Hybrid model (Milestone 4):** Node-level GraphSAGE–GAT encoder generating embeddings $\mathbf{z}_v = f_\theta(G_s, \tilde{X}_s)_v$, concatenated with raw features $\mathbf{q}_v = [\mathbf{x}_v \Vert \mathbf{z}_v]$ for XGBoost classification, with explicit documentation of training embedding generation to prevent in-sample overfitting.
 
 ## Evaluation Methodology
 
-- **Identical test population:** All models are evaluated on the exact same supervised `tx_id` sets (`3,513` validation, `16,670` test).
-- **Primary metrics:** Illicit-class PR-AUC (primary metric under severe class imbalance), illicit-class F1 / precision / recall at a validation-selected threshold, `Recall@K` and `Precision@K` for analyst triage, calibration checks, and inference latency (`p95`) / compute cost.
+Implemented in `cryptoguard.evaluation` (`metrics.py`, `thresholding.py`, `temporal.py`, `evaluator.py`, `plotting.py`) for shared reuse across all tabular, GNN, and hybrid models:
+
+- **Identical labeled population:** All models are evaluated on the exact same supervised `tx_id` sets (`3,513` validation, `16,670` test) with illicit (`1`) as the positive class and unknown (`-1`) strictly excluded.
+- **Threshold-independent metrics:**
+  - **Average Precision (AP, primary ranking metric):** Step-function $\text{AP} = \sum_n (R_n - R_{n-1}) P_n$ over distinct score thresholds (explicitly distinct from trapezoidal PR-AUC).
+  - **ROC-AUC**, **Brier Score** $\frac{1}{N}\sum_i (p_i - y_i)^2$, and **Log Loss** (binary cross-entropy).
+- **Threshold-dependent metrics** under the explicit decision rule $\hat{y}_i = \mathbb{I}(p_i \ge \tau)$: Accuracy, Balanced Accuracy $\frac{1}{2}(\text{Recall} + \text{Specificity})$, Illicit Precision, Illicit Recall, Illicit F1, Matthews Correlation Coefficient (MCC), Specificity, False Positive Rate (FPR), and raw confusion counts (`tp`, `fp`, `tn`, `fn`).
+- **Validation-only threshold selection (`select_threshold`):** Evaluates exact unique validation prediction-score boundaries for `fixed` (`0.5`), `f1` (default), `fbeta` (e.g., $\beta = 2$), or `recall_at_precision` ($\max \text{Recall}$ s.t. $\text{Precision} \ge p_{\min}$). Ties within $10^{-12}$ select the **higher threshold** deterministically; infeasible constraints explicitly return `feasible=False` and `threshold=None`. The chosen threshold is frozen for test evaluation.
+- **Investigation-budget ranking metrics (`compute_ranking_metrics`):** `Precision@K`, `Recall@K`, and `Lift@K` (`Precision@K / prevalence`) at absolute budgets ($K \in \{100, 500\}$, clamped to $N$ with `truncated=True` if $K > N$) and percentage budgets ($1\%, 5\%$, using $\min(N, \max(1, \lceil qN \rceil))$). Ties break deterministically by descending probability then ascending `tx_id` (falling back to index order). These metrics evaluate the **labeled population only**, not operational triage over unlabeled transactions.
+- **Chronological temporal evaluation (`evaluate_by_timestep`):** Evaluates each snapshot in ascending `time_step` order using the same frozen validation threshold, reporting both **pooled** metrics over all test nodes and **macro-average** metrics across snapshots where each metric is defined (alongside exact contributing snapshot counts).
+- **Undefined-metric policy:** Mathematically undefined metrics (e.g., `roc_auc` or `balanced_accuracy` on single-class snapshots, `average_precision` or `recall` with zero actual positives, `precision` with zero predicted positives, `mcc` with a zero marginal sum) return `None` (`null` in JSON) with an explicit reason in `undefined_metrics` rather than misleading numerical defaults.
 - **Statistical rigor:** Multi-seed runs reporting mean and variability rather than cherry-picked single runs.
 
 ## Methodological Justifications

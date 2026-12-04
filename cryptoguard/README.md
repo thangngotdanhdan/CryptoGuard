@@ -2,7 +2,7 @@
 
 Reproducible Graph Machine Learning research platform for explainable illicit Bitcoin transaction screening on the Elliptic dataset.
 
-> **Status:** Milestone 1 (Dataset, Graph Construction, Temporal Partitioning & Train-Only Preprocessing) complete. Model training (Milestones 2–4) has not started.
+> **Status:** Milestone 1 (Data Foundation) and Milestone 2.1 (Shared Evaluation Framework) complete. Milestone 2.2 (Tabular Baselines) is **in progress** on validation (`30–34`): Dummy, Logistic Regression, and XGBoost are complete; Random Forest and MLP are reserved for teammates (see handover guide in [../README.md](../README.md)). Held-out test split (`35–49`) remains untouched; Milestones 3–4 have not started.
 
 ## Documentation
 
@@ -35,6 +35,9 @@ python -m venv .venv
 
 # Lightweight dev/CI install (NumPy + pytest + ruff)
 python -m pip install -e ".[dev]"
+
+# Tabular CPU install (adds scikit-learn, xgboost, joblib, pyyaml, matplotlib)
+python -m pip install -e ".[dev,tabular]"
 
 # Full ML install: install PyTorch for your CPU/CUDA platform first, then:
 python -m pip install -e ".[ml,dev]"

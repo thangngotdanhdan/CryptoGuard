@@ -7,22 +7,28 @@ This document describes the repository layout, module responsibilities, data flo
 ```text
 CryptoGuard_GitHub_Starter/
 ├── .gitignore                         # Root Python, env, and OS hygiene ignores
-├── .github/workflows/ci.yml           # Root lightweight CI (runs in cryptoguard/)
-├── README.md                          # Top-level repository pointer
+├── .github/workflows/ci.yml           # Root CI: lightweight [dev] + tabular CPU [dev,tabular]
+├── README.md                          # Top-level overview, milestone status & teammate handover
 └── cryptoguard/
-    ├── pyproject.toml                 # Package metadata, optional [ml]/[dev] extras
+    ├── pyproject.toml                 # Package metadata, optional [dev]/[tabular]/[ml] extras
     ├── README.md                      # Project overview and documentation index
-    ├── configs/baseline.example.yaml  # Example experiment config (M2 placeholder)
+    ├── configs/
+    │   ├── baseline.example.yaml      # Example experiment config
+    │   └── tabular/baselines.yaml     # Milestone 2.2 tabular ablation & tuning config
     ├── data/
     │   ├── raw/elliptic/              # Local Elliptic CSVs (gitignored)
     │   └── processed/                 # Derived artifacts (gitignored)
     ├── docs/                          # Technical documentation, frozen protocol, M1 report
-    ├── notebooks/01_elliptic_eda.ipynb
+    ├── experiments/tabular/           # Generated M2.2 tabular run artifacts (gitignored)
+    ├── notebooks/
+    │   ├── 01_elliptic_eda.ipynb
+    │   └── 02_tabular_baselines.ipynb # Milestone 2.2 tabular baselines & ablation walkthrough
     ├── reports/figures/               # Curated M1 EDA figures & summary (other outputs ignored)
     ├── scripts/
     │   ├── check_data.py              # Raw CSV schema/integrity check
     │   ├── check_graph.py             # End-to-end Elliptic PyG graph check
-    │   └── run_eda.py                 # Reproducible EDA summary & figure generator
+    │   ├── run_eda.py                 # Reproducible EDA summary & figure generator
+    │   └── train_tabular.py           # Reproducible M2.2 tabular ablation & tuning CLI
     ├── src/cryptoguard/
     │   ├── data/
     │   │   ├── __init__.py            # Eager NumPy exports + lazy loader exports
@@ -33,9 +39,28 @@ CryptoGuard_GitHub_Starter/
     │   │   ├── temporal_split.py      # Chronological masks, labeled masks, split summaries
     │   │   ├── partitioning.py        # PyG graph partitioning, edge filtering, mask attachment
     │   │   └── preprocessing.py       # Pipeline orchestration + backward-compatible re-exports
+    │   ├── evaluation/
+    │   │   ├── __init__.py            # Eager NumPy evaluation exports + lazy plotting
+    │   │   ├── metrics.py             # Input validation, metrics, and ranking budgets
+    │   │   ├── thresholding.py        # Validation-only exact-boundary threshold selection
+    │   │   ├── temporal.py            # Per-snapshot evaluation + pooled/macro summaries
+    │   │   ├── evaluator.py           # Model-agnostic evaluate() + JSON/CSV serialization
+    │   │   └── plotting.py            # Reusable Matplotlib curves and confusion matrices
     │   ├── graph/build_graph.py       # Directed PyG Data builder
-    │   └── {features,models,training,evaluation,explainability,inference}/  # Planned M2-M6
-    └── tests/                         # Unit and regression test suite (125 tests)
+    │   ├── models/
+    │   │   ├── __init__.py            # Model package exports
+    │   │   └── tabular/
+    │   │       ├── __init__.py        # Shared tabular model factory, proba alignment & I/O
+    │   │       ├── dummy.py           # Dummy Classifier no-skill baseline
+    │   │       ├── logistic_regression.py  # Logistic Regression linear baseline
+    │   │       ├── random_forest.py   # Reserved empty module (teammate-owned)
+    │   │       ├── xgboost.py         # XGBoost gradient-boosted tree baseline
+    │   │       └── mlp.py             # Reserved empty module (teammate-owned)
+    │   ├── training/
+    │   │   ├── __init__.py            # Training package exports
+    │   │   └── tabular_trainer.py     # Validation-only training, artifact validation & tuning
+    │   └── {features,explainability,inference}/  # Planned M3-M6
+    └── tests/                         # Unit and regression test suite (158 passing, 3 RF/MLP skipped)
 ```
 
 ## Implemented Data Flow (Milestone 1)
@@ -54,7 +79,7 @@ flowchart LR
     TAB --> OUT_T["Tabular Arrays<br/>(unscaled for RF/XGB or scaled for LR)"]
 ```
 
-Planned downstream stages (`models/`, `training/`, `evaluation/`, `explainability/`, `inference/`, `api/`, `frontend/`) are currently placeholder directories (`.gitkeep`) for Milestones 2–6.
+Planned downstream stages (`features/`, `explainability/`, `inference/`, `api/`, `frontend/`) are currently placeholder directories (`.gitkeep`) for Milestones 3–6.
 
 ## Module Responsibilities and Interfaces
 
@@ -69,6 +94,13 @@ Planned downstream stages (`models/`, `training/`, `evaluation/`, `explainabilit
 | `cryptoguard.data.preprocessing` | Stdlib, NumPy (lazy `torch`) | `FitScope`, `PreprocessedFeatures`, `PreprocessedGraphPartitions`, `preprocess_features`, `prepare_feature_sets`, `preprocess_graph_partitions` (plus explicit re-exports of relocated public symbols) | High-level orchestration of feature selection, train-only scaling, and partition scaling; preserves backward-compatible imports. |
 | `cryptoguard.data` (`__init__.py`) | NumPy eager; `elliptic_loader` lazy (PEP 562 `__getattr__`) | Re-exports all public `data` symbols from canonical modules | Unified package interface without pulling `pandas` into lightweight CI. |
 | `cryptoguard.graph.build_graph` | NumPy, PyTorch, PyG | `build_graph` | Builds validated, memory-isolated directed PyG `Data` objects from `EllipticData`. |
+| `cryptoguard.evaluation.metrics` | Stdlib, NumPy (lazy `sklearn.metrics` with NumPy fallback) | `compute_metrics`, `compute_ranking_metrics`, `compute_confusion_matrix`, `filter_supervised_inputs`, `validate_evaluation_inputs`, `validate_threshold` | Input validation, binary classification/calibration metrics, and labeled-population ranking budgets (`Precision@K`, `Recall@K`, `Lift@K`). |
+| `cryptoguard.evaluation.thresholding` | Stdlib, NumPy | `ThresholdSelectionResult`, `select_threshold` | Validation-only exact-boundary threshold selection (`fixed`, `f1`, `fbeta`, `recall_at_precision`) with higher-threshold tie-breaking. |
+| `cryptoguard.evaluation.temporal` | Stdlib, NumPy | `TimestepMetrics`, `TemporalEvaluationResult`, `evaluate_by_timestep` | Chronological per-snapshot evaluation under a single frozen threshold, distinguishing pooled vs. macro-average metrics. |
+| `cryptoguard.evaluation.evaluator` | Stdlib, NumPy | `EvaluationResult`, `evaluate`, `export_evaluation_json`, `export_temporal_metrics_csv`, `export_predictions_csv` | Model-agnostic evaluation orchestration and strict JSON/CSV serialization. |
+| `cryptoguard.evaluation.plotting` | Lazy `matplotlib` | `plot_pr_curve`, `plot_roc_curve`, `plot_confusion_matrix`, `plot_threshold_curves`, `plot_temporal_metric` | Reusable publication-quality plots exposed lazily via `cryptoguard.evaluation.__getattr__`. |
+| `cryptoguard.models.tabular` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`) | `build_tabular_model`, `extract_illicit_probabilities`, `requires_scaling`, `compute_train_scale_pos_weight`, `save_tabular_model`, `load_tabular_model` | Builders, `classes_`-aligned probability validation/extraction, and native/joblib persistence for Dummy, LR, and XGBoost (RF and MLP reserved empty modules). |
+| `cryptoguard.training.tabular_trainer` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`, `matplotlib`) | `prepare_tabular_train_val_data`, `train_and_validate_tabular`, `load_validated_tabular_artifact`, `run_controlled_ablation`, `tune_tabular_model`, `verify_saved_model_reload` | Validation-only tabular training, controlled 93 vs. 165 feature ablation, modest validation AP tuning, and schema-versioned (`2.2.1`) SHA-256 + live-prediction artifact validation. |
 
 `summarize_split()` is retained in `temporal_split.py` rather than placed in a separate single-function `statistics.py` module to avoid unnecessary fragmentation. Lower-level modules (`validation`, `features`, `scaling`, `temporal_split`, `partitioning`) form a strict acyclic dependency graph and never import `preprocessing.py`.
 
@@ -78,7 +110,7 @@ Planned downstream stages (`models/`, `training/`, `evaluation/`, `explainabilit
 
 `pyproject.toml` keeps `numpy>=1.24` as the sole base runtime dependency, placing `pandas`, `scikit-learn`, `xgboost`, and `torch-geometric` under `[project.optional-dependencies] ml`.
 
-- **Mechanism:** `validation.py` inspects `sys.modules.get("pandas")` instead of importing `pandas`; `partitioning.py` and `preprocessing.py` import `torch` and `torch_geometric` lazily inside graph functions; `data/__init__.py` exposes `elliptic_loader` via PEP 562 `__getattr__`.
+- **Mechanism:** `validation.py` inspects `sys.modules.get("pandas")` instead of importing `pandas`; `partitioning.py` and `preprocessing.py` import `torch` and `torch_geometric` lazily inside graph functions; `data/__init__.py` exposes `elliptic_loader` via PEP 562 `__getattr__`; `evaluation/metrics.py` imports `sklearn.metrics` lazily with exact NumPy fallbacks; `evaluation/__init__.py` exposes `plotting.py` lazily via PEP 562 `__getattr__`.
 - **Trade-off:** Lightweight GitHub Actions CI (`pip install -e ".[dev]"`) runs in seconds without multi-gigabyte PyTorch wheels, while ML-dependent tests skip cleanly via `pytest.importorskip`.
 
 ### 2. Owned Tensor Memory Isolation
