@@ -5,40 +5,44 @@ This document summarizes the verified Milestone 1 experimental setup, configurat
 ## Current Status
 
 - **Completed (Milestone 1 + Milestone 2.1):** EDA, strict dataset loader and validator, directed PyG graph construction, chronological splitting, isolated PyG graph partitioning, train-only preprocessing, and shared evaluation framework (`cryptoguard.evaluation`).
-- **In Progress (Milestone 2.2 — Validation Phase):** Shared tabular training infrastructure (`cryptoguard.training.tabular_trainer`, `scripts/train_tabular.py`), collaborative notebook (`notebooks/02_tabular_baselines.ipynb`), and all five tabular model modules (**Dummy Classifier**, **Logistic Regression**, **Random Forest**, **XGBoost**, and **MLP**) are implemented and covered by the test suite. Below are the previously verified validation results (`30–34`) for Dummy, Logistic Regression, and XGBoost; full 5-model validation execution for Random Forest and MLP (`scripts/train_tabular.py`) is ready to run.
+- **Complete (Milestone 2.2 — Validation Phase):** Shared tabular training infrastructure (`cryptoguard.training.tabular_trainer`, `scripts/train_tabular.py`), collaborative notebook (`notebooks/02_tabular_baselines.ipynb`), and all five tabular models (**Dummy Classifier**, **Logistic Regression**, **Random Forest**, **XGBoost**, and **MLP**) are complete and verified on the validation split (`30–34`).
 - **Held-out test set protection:** Test split (`35–49`, `16,670` labeled transactions) has **not** been evaluated. Final test reporting is deferred until all Milestone 2 tabular models and Milestone 3 graph candidate configurations are frozen.
 - **Not yet run (Milestones 3–4):** GNN and hybrid models have not been trained yet.
 
 ## Milestone 2.2 Validation Results — Implemented Models (Validation Split: Time Steps 30–34 Only)
 
-Executed via `python scripts/train_tabular.py` (`configs/tabular/baselines.yaml`, `seed=42`, `fit_on="train_time"`, labeled training `26,381`, labeled validation `3,513`; `test_set_evaluated=false`; summary written to `experiments/tabular/implemented_models_summary.json`). Optimized-threshold Precision, Recall, F1, and MCC below are measured **in-sample on validation** using the threshold selected to maximize validation illicit F1; reference `t=0.5` F1 is reported alongside. All saved artifacts use schema version `2.2.1` (SHA-256 artifact manifest, dataset/code/config identities, saved `validation_predictions.csv`, and frozen `threshold.json`) and passed live reload verification (`max |diff| = 0.0`).
-
-> **Scope & Historical Artifacts Note:** The tables below publish **only** currently reproducible models implemented in this branch (`dummy`, `logistic_regression`, `xgboost`). Historical pre-split 5-model artifacts (including earlier Random Forest and MLP directories under `experiments/tabular/`) are preserved untouched on disk, but Random Forest and MLP are **not** reported here as current reproducible results until teammates complete `random_forest.py` and `mlp.py`.
+Executed via `python scripts/train_tabular.py` (`configs/tabular/baselines.yaml`, `seed=42`, `fit_on="train_time"`, labeled training `26,381`, labeled validation `3,513`; `test_set_evaluated=false`; summary written to `experiments/tabular/milestone_2_2_summary.json`). Optimized-threshold Precision, Recall, F1, and MCC below are measured **in-sample on validation** using the threshold selected to maximize validation illicit F1; reference `t=0.5` F1 is reported alongside. All saved artifacts use schema version `2.2.1` (SHA-256 artifact manifest, dataset/code/config identities, saved `validation_predictions.csv`, and frozen `threshold.json`) and passed live reload verification (`max |diff| <= 2.22e-16`).
 
 ### 1. Controlled Feature Ablation (Fixed Starting Hyperparameters, Seed = 42)
 
-Keeps model hyperparameters identical across `local_only` (93) and `local_plus_aggregated` (165) (5 configurations across implemented models). Note that the 72 precomputed aggregated features (`feature_94..feature_165`) already encode intra-snapshot 1-hop neighborhood statistics.
+Keeps model hyperparameters identical across `local_only` (93) and `local_plus_aggregated` (165) (9 configurations across all 5 models). Note that the 72 precomputed aggregated features (`feature_94..feature_165`) already encode intra-snapshot 1-hop neighborhood statistics.
 
 | Model | Feature Set | Scaled | Val AP | Val ROC-AUC | F1@0.5 | Opt. Thresh | Val Prec (opt) | Val Rec (opt) | Val F1 (opt) | Val MCC (opt) | Train Time (s) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Dummy (`prior`) | Shared ref. | No | 0.168232 | 0.500000 | 0.0000 | 0.1088 | 0.1682 | 1.0000 | 0.2880 | — | 0.05 |
-| Logistic Regression | `local_only` (93) | Yes | 0.763539 | 0.960786 | 0.7827 | 0.5458 | 0.8373 | 0.7665 | 0.8004 | 0.7632 | 0.39 |
-| Logistic Regression | `local_plus_aggregated` (165) | Yes | 0.743928 | 0.957206 | 0.7162 | 0.7638 | 0.7717 | 0.8409 | 0.8049 | 0.7644 | 0.39 |
-| XGBoost | `local_only` (93) | No | 0.986647 | 0.996874 | 0.9426 | 0.5045 | 0.9696 | 0.9171 | 0.9426 | 0.9319 | 2.03 |
-| XGBoost | `local_plus_aggregated` (165) | No | 0.978729 | 0.995541 | 0.8281 | 0.1072 | 0.9125 | 0.9357 | 0.9240 | 0.9085 | 3.14 |
+| Dummy (`prior`) | Shared ref. | No | 0.168232 | 0.500000 | 0.0000 | 0.1088 | 0.1682 | 1.0000 | 0.2880 | — | 0.06 |
+| Logistic Regression | `local_only` (93) | Yes | 0.763658 | 0.959991 | 0.7806 | 0.5455 | 0.8346 | 0.7597 | 0.7954 | 0.7575 | 0.37 |
+| Logistic Regression | `local_plus_aggregated` (165) | Yes | 0.742421 | 0.956601 | 0.7175 | 0.7928 | 0.7927 | 0.8088 | 0.8007 | 0.7599 | 0.52 |
+| Random Forest | `local_only` (93) | No | 0.989168 | 0.996521 | 0.9568 | 0.4607 | 0.9738 | 0.9442 | 0.9588 | 0.9507 | 1.66 |
+| Random Forest | `local_plus_aggregated` (165) | No | 0.988375 | 0.995461 | 0.9688 | 0.4773 | 0.9894 | 0.9509 | 0.9698 | 0.9641 | 2.30 |
+| XGBoost | `local_only` (93) | No | 0.985805 | 0.996630 | 0.9391 | 0.3152 | 0.9455 | 0.9391 | 0.9423 | 0.9307 | 1.58 |
+| XGBoost | `local_plus_aggregated` (165) | No | 0.973702 | 0.994704 | 0.8299 | 0.1124 | 0.9044 | 0.9442 | 0.9238 | 0.9083 | 2.72 |
+| MLP | `local_only` (93) | Yes | 0.881254 | 0.981610 | 0.8930 | 0.9490 | 0.9337 | 0.8816 | 0.9069 | 0.8892 | 16.45 |
+| MLP | `local_plus_aggregated` (165) | Yes | 0.888729 | 0.978130 | 0.8482 | 0.3653 | 0.8206 | 0.8900 | 0.8539 | 0.8239 | 15.89 |
 
 ### 2. Independently Tuned Validation Models (Selected by Validation AP)
 
-Modest validation-only search budgets across implemented substantive models (6 trials per `(model, feature_set)` for Logistic Regression and XGBoost = 24 total trials, logged in each model's `tuning_trials.json` and `experiments/tabular/implemented_models_summary.json`). Class weights (`"balanced"`, XGBoost `"auto"` = `23510 / 2871 ≈ 8.1888`) are computed exclusively from labeled training rows.
+Modest validation-only search budgets across substantive models (6 trials per `(model, feature_set)` for LR, RF, and XGBoost; 4 trials per `(model, feature_set)` for MLP = 44 total trials, logged in each model's `tuning_trials.json` and `experiments/tabular/milestone_2_2_summary.json`). Class weights (`"balanced"`, XGBoost `"auto"` = `23510 / 2871 ≈ 8.1888`) are computed exclusively from labeled training rows.
 
 | Model | Feature Set | Winning Tuned Settings | Val AP | Val ROC-AUC | Opt. Thresh | Val Prec (opt) | Val Rec (opt) | Val F1 (opt) | Val MCC (opt) | Train Time (s) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Logistic Regression | `local_only` (93) | `C=10.0, solver=lbfgs, max_iter=2000, class_weight=None` | 0.862310 | 0.979036 | 0.6565 | 0.9034 | 0.8545 | 0.8783 | 0.8549 | 1.08 |
-| Logistic Regression | `local_plus_aggregated` (165) | `C=10.0, solver=lbfgs, max_iter=2000, class_weight=None` | 0.834511 | 0.976011 | 0.8367 | 0.8961 | 0.8613 | 0.8783 | 0.8546 | 0.91 |
-| XGBoost | `local_only` (93) | `n_estimators=300, max_depth=8, lr=0.05, subsample=0.8, colsample=0.8, spw=auto` | 0.989021 | 0.997379 | 0.8376 | 0.9837 | 0.9171 | 0.9492 | 0.9402 | 2.69 |
-| XGBoost | `local_plus_aggregated` (165) | `n_estimators=300, max_depth=8, lr=0.05, subsample=0.8, colsample=0.8, spw=auto` | 0.988916 | 0.997612 | 0.5679 | 0.9660 | 0.9628 | 0.9644 | 0.9572 | 11.84 |
-
-*Pending full validation run (`python scripts/train_tabular.py --models random_forest mlp`):* Random Forest and MLP builders/tests/notebook sections are implemented; validation metrics will be recorded after executing the full run.
+| Logistic Regression | `local_only` (93) | `C=10.0, solver=lbfgs, max_iter=2000, class_weight=None` | 0.867948 | 0.979658 | 0.7316 | 0.9400 | 0.8477 | 0.8915 | 0.8725 | 0.91 |
+| Logistic Regression | `local_plus_aggregated` (165) | `C=10.0, solver=lbfgs, max_iter=2000, class_weight=None` | 0.836481 | 0.976645 | 0.8164 | 0.8846 | 0.8816 | 0.8831 | 0.8594 | 0.94 |
+| Random Forest | `local_only` (93) | `n_estimators=300, max_depth=None, min_samples_leaf=2, class_weight=balanced` | 0.989327 | 0.996660 | 0.5455 | 0.9643 | 0.9611 | 0.9627 | 0.9552 | 1.39 |
+| Random Forest | `local_plus_aggregated` (165) | `n_estimators=300, max_depth=20, min_samples_leaf=5, class_weight=balanced` | 0.989011 | 0.997208 | 0.6047 | 0.9828 | 0.9645 | 0.9735 | 0.9683 | 1.71 |
+| XGBoost | `local_only` (93) | `n_estimators=300, max_depth=6, lr=0.1, spw=auto` | 0.988363 | 0.997197 | 0.8395 | 0.9835 | 0.9103 | 0.9455 | 0.9360 | 1.74 |
+| XGBoost | `local_plus_aggregated` (165) | `n_estimators=300, max_depth=4, lr=0.1, spw=1.0` | 0.990391 | 0.998128 | 0.3919 | 0.9711 | 0.9679 | 0.9695 | 0.9633 | 1.94 |
+| MLP | `local_only` (93) | `hidden_layer_sizes=(256, 128), alpha=0.001, lr=0.001` | 0.921284 | 0.986269 | 0.7675 | 0.9287 | 0.9036 | 0.9160 | 0.8994 | 33.77 |
+| MLP | `local_plus_aggregated` (165) | `hidden_layer_sizes=(128, 64), alpha=0.0001, lr=0.001` | 0.912129 | 0.983601 | 0.1858 | 0.8524 | 0.9188 | 0.8844 | 0.8608 | 14.39 |
 
 ## Frozen Dataset Partition Summary
 
@@ -71,7 +75,7 @@ Planned under [RESEARCH_PLAN.md](RESEARCH_PLAN.md) and [EXPERIMENT_PROTOCOL.md](
 
 | Family | Models | Feature Inputs | Status |
 |---|---|---|---|
-| Tabular baselines (M2.2) | Dummy, Logistic Regression, XGBoost *(implemented & validated)*; Random Forest, MLP *(implemented, awaiting full validation run)* | `local_only` (93), `local_plus_aggregated` (165); unscaled for trees/dummy, scaled for LR/MLP | In progress (validation only; held-out test untouched) |
+| Tabular baselines (M2.2) | Dummy, Logistic Regression, Random Forest, XGBoost, MLP | `local_only` (93), `local_plus_aggregated` (165); unscaled for trees/dummy, scaled for LR/MLP | Complete on validation (`30–34`); held-out test untouched |
 | Graph baselines (M3) | GCN, GraphSAGE, GAT | Isolated `train`/`val`/`test` PyG partitions, scaled `local_only` and `local_plus_aggregated` | Planned (`TBD`) |
 | Hybrid encoder (M4) | GraphSAGE–GAT node embeddings + XGBoost | Raw only, embeddings only, raw + embeddings, raw + structural stats (documenting embedding generation split) | Planned (`TBD`) |
 
@@ -184,6 +188,6 @@ python scripts/train_tabular.py
 
 ## Existing Experimental Limitations
 
-- Milestone 2.2 has verified validation (`30–34`) results for Dummy, Logistic Regression, and XGBoost; Random Forest and MLP are implemented in `models/tabular/` and awaiting their full validation run (`scripts/train_tabular.py`), while the held-out test split (`35–49`) remains strictly untouched.
+- Milestone 2.2 has verified validation (`30–34`) results for all five tabular baselines (Dummy, Logistic Regression, Random Forest, XGBoost, and MLP), while the held-out test split (`35–49`) remains strictly untouched.
 - Predictions on Elliptic snapshots represent retrospective snapshot screening signals, not prospective real-time AML detection (see [data_leakage.md](data_leakage.md)).
 - Remote GitHub Actions CI ([../../.github/workflows/ci.yml](../../.github/workflows/ci.yml)) runs both the lightweight `[dev]` test/Ruff job and the `tabular-cpu-tests` (`[dev,tabular]`) job; full PyTorch/PyG graph tests require a local or GPU `[ml]` environment.
