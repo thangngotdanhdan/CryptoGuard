@@ -10,12 +10,12 @@ The Python package, documentation, scripts, and test suite reside in [`cryptogua
 |---|---|---|
 | **Milestone 1** | Dataset loader, strict `int64` validation, directed PyG graph, chronological split (`1–29` / `30–34` / `35–49`), isolated partitioning, train-only scaling | **Complete** |
 | **Milestone 2.1** | Shared model-agnostic evaluation framework (`cryptoguard.evaluation`: metrics, validation thresholding, temporal evaluation, plots, JSON/CSV serialization) | **Complete** |
-| **Milestone 2.2** | Tabular baselines & controlled `93` vs. `165` feature ablation (validation split `30–34` only; held-out test `35–49` strictly untouched) | **Implemented (Validation Pending Full 5-Model Re-run)** — Dummy, Logistic Regression, and XGBoost verified on validation; **Random Forest** and **MLP** modules, tests, and notebook sections implemented |
+| **Milestone 2.2** | Tabular baselines & controlled `93` vs. `165` feature ablation (validation split `30–34` only; held-out test `35–49` strictly untouched) | **Complete (Validation Phase)** — All 5 models (Dummy, Logistic Regression, Random Forest, XGBoost, MLP) implemented, tested, and verified on validation |
 | **Milestones 3–4** | Inductive GNNs (GCN, GraphSAGE, GAT) and hybrid GraphSAGE–GAT + XGBoost | **Not started** |
 
-## Tabular Baseline Status (Random Forest & MLP Implemented)
+## Tabular Baseline Status (All 5 Milestone 2.2 Models Complete)
 
-All five Milestone 2.2 tabular model builders are now implemented under `cryptoguard/src/cryptoguard/models/tabular/`.
+All five Milestone 2.2 tabular model builders are implemented under `cryptoguard/src/cryptoguard/models/tabular/` and verified on the validation split (`30–34`; held-out test `35–49` remains untouched).
 
 ### 1. Implemented Files & Notebook Sections
 
