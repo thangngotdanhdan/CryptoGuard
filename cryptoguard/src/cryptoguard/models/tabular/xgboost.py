@@ -36,7 +36,7 @@ def build_xgboost_model(
     """Construct a deterministic binary-probability XGBClassifier baseline.
 
     Rejects non-probability objectives (such as ``binary:logitraw``) so model
-    outputs remain calibrated probabilities in ``[0, 1]``.
+    outputs remain bounded logistic probabilities in ``[0, 1]``.
     """
     cfg = get_default_params()
     if params is not None:

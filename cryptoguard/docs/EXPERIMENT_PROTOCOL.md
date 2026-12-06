@@ -60,9 +60,9 @@ This protocol is **frozen at the close of Milestone 1** before baseline model tr
 |---|---|---|---|---|---|---|---|
 | Dummy Classifier (`prior`) | Shared reference | Retrospective snapshot (validation-only M2.2) | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
 | Logistic Regression | Scaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (train-only scaler) | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
-| Random Forest | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot | Pending (teammate-owned) | TBD (held out) | TBD | TBD | TBD |
+| Random Forest | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
 | XGBoost | Unscaled `local_only` / `local_plus_aggregated` | Retrospective snapshot | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
-| MLP (non-graph control) | Scaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (no random early-stopping) | Pending (teammate-owned) | TBD (held out) | TBD | TBD | TBD |
+| MLP (non-graph control) | Scaled `local_only` / `local_plus_aggregated` | Retrospective snapshot (no random early-stopping) | See `experiments.md` | TBD (held out) | TBD | TBD | TBD |
 | GCN | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |
 | GraphSAGE | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |
 | GAT | Scaled `local_only` / `local_plus_aggregated` | Inductive partition-first | TBD | TBD | TBD | TBD | TBD |

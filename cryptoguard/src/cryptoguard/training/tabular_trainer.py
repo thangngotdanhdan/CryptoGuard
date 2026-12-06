@@ -13,6 +13,7 @@ import hashlib
 import importlib.metadata
 import json
 import math
+import os
 import platform
 import time
 from collections.abc import Mapping, Sequence
@@ -49,7 +50,7 @@ from cryptoguard.models.tabular import (
 )
 
 REFERENCE_THRESHOLD = 0.5
-ARTIFACT_SCHEMA_VERSION = "2.2.1"
+ARTIFACT_SCHEMA_VERSION = "2.2.2"
 DEFAULT_PREDICTION_ATOL = 1e-5
 SUPPORTED_SELECTION_METRICS: frozenset[str] = frozenset({"average_precision"})
 ExperimentType = Literal["ablation", "tuned"]
@@ -78,6 +79,8 @@ class TabularTrainValData:
     train_end: int = 29
     val_end: int = 34
     test_end: int = 49
+    x_train_unscaled: np.ndarray | None = None
+    scaler_fit_identity: str | None = None
 
 
 @dataclass(frozen=True)
@@ -148,30 +151,91 @@ def _sha256_file(path: Path) -> str:
     return hasher.hexdigest()
 
 
-def _compute_dataset_identity(data: TabularTrainValData) -> str:
-    """Deterministic SHA-256 fingerprint of train/val transaction IDs, labels, and time steps."""
+def sha256_text_normalized(path: Path) -> str:
+    """Compute SHA-256 over a text file after normalizing CRLF/CR line endings to LF."""
+    raw = path.read_bytes()
+    normalized = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(normalized).hexdigest()
+
+
+def _update_hasher_with_array(hasher: hashlib._Hash, name: str, arr: np.ndarray) -> None:
+    """Update a SHA-256 hasher deterministically with array name, shape, dtype, and bytes."""
+    np_arr = np.asarray(arr)
+    canon_dtype = (
+        np_arr.dtype.newbyteorder("<") if np_arr.dtype.byteorder not in ("|", "<") else np_arr.dtype
+    )
+    c_arr = np.ascontiguousarray(np_arr, dtype=canon_dtype)
+    header = f"{name}|shape={c_arr.shape}|dtype={c_arr.dtype.str}|".encode("ascii")
+    hasher.update(header)
+    hasher.update(c_arr.tobytes())
+
+
+def _compute_scaler_fit_identity(
+    *,
+    fit_scope: FitScope,
+    fit_tx_ids: np.ndarray,
+    fit_time_steps: np.ndarray,
+    x_fit_rows: np.ndarray,
+) -> str:
+    """Deterministic SHA-256 fingerprint of all transactions and features used to fit the scaler."""
     hasher = hashlib.sha256()
-    for arr in (
-        data.train_tx_ids,
-        data.y_train,
-        data.train_time_steps,
-        data.val_tx_ids,
-        data.y_val,
-        data.val_time_steps,
+    hasher.update(f"scaler_fit|fit_scope={fit_scope}|".encode("ascii"))
+    _update_hasher_with_array(hasher, "fit_tx_ids", np.asarray(fit_tx_ids, dtype=np.int64))
+    _update_hasher_with_array(hasher, "fit_time_steps", np.asarray(fit_time_steps, dtype=np.int64))
+    _update_hasher_with_array(hasher, "x_fit_rows", np.asarray(x_fit_rows, dtype=np.float32))
+    return hasher.hexdigest()
+
+
+def _compute_dataset_identity(data: TabularTrainValData) -> str:
+    """Deterministic SHA-256 fingerprint of train, scaler-fit, and validation inputs.
+
+    Covers transaction IDs, labels, time steps, selected feature matrices (raw and
+    processed), shapes, dtypes, and scaler-fit provenance without reading held-out test data.
+    """
+    hasher = hashlib.sha256()
+    meta = (
+        f"v2|feature_set={data.feature_set}|feature_dim={data.feature_dim}|"
+        f"scaled={data.scaled}|fit_scope={data.fit_scope}|"
+        f"bounds=({data.train_end},{data.val_end},{data.test_end})|"
+        f"nodes=({data.n_train_time_nodes},{data.n_val_time_nodes})|"
+        f"scaler_fit_identity={data.scaler_fit_identity}|"
+    )
+    hasher.update(meta.encode("ascii"))
+
+    x_train_raw = data.x_train_unscaled if data.x_train_unscaled is not None else data.x_train
+    for name, arr in (
+        ("train_tx_ids", np.asarray(data.train_tx_ids, dtype=np.int64)),
+        ("y_train", np.asarray(data.y_train, dtype=np.int64)),
+        ("train_time_steps", np.asarray(data.train_time_steps, dtype=np.int64)),
+        ("x_train_unscaled", np.asarray(x_train_raw, dtype=np.float32)),
+        ("x_train", np.asarray(data.x_train, dtype=np.float32)),
+        ("val_tx_ids", np.asarray(data.val_tx_ids, dtype=np.int64)),
+        ("y_val", np.asarray(data.y_val, dtype=np.int64)),
+        ("val_time_steps", np.asarray(data.val_time_steps, dtype=np.int64)),
+        ("x_val_unscaled", np.asarray(data.x_val_unscaled, dtype=np.float32)),
+        ("x_val", np.asarray(data.x_val, dtype=np.float32)),
     ):
-        c_arr = np.ascontiguousarray(arr, dtype=np.int64)
-        hasher.update(str(c_arr.shape).encode("ascii"))
-        hasher.update(c_arr.tobytes())
+        _update_hasher_with_array(hasher, name, arr)
+
+    if data.scaler is not None:
+        hasher.update(f"scaler_n={data.scaler.n_samples_seen_}|".encode("ascii"))
+        if data.scaler.mean_ is not None:
+            _update_hasher_with_array(hasher, "scaler_mean", data.scaler.mean_)
+        if data.scaler.scale_ is not None:
+            _update_hasher_with_array(hasher, "scaler_scale", data.scaler.scale_)
+        if data.scaler.var_ is not None:
+            _update_hasher_with_array(hasher, "scaler_var", data.scaler.var_)
+
     return hasher.hexdigest()
 
 
 def _compute_code_identity(model_name: TabularModelName) -> dict[str, str]:
-    """Hash the model module and trainer source files to detect code-vs-artifact drift."""
+    """Hash line-ending-normalized model and trainer sources to detect code-vs-artifact drift."""
     trainer_path = Path(__file__).resolve()
     model_path = trainer_path.parents[1] / "models" / "tabular" / f"{model_name}.py"
     return {
-        "model_module_sha256": _sha256_file(model_path),
-        "trainer_sha256": _sha256_file(trainer_path),
+        "model_module_sha256": sha256_text_normalized(model_path),
+        "trainer_sha256": sha256_text_normalized(trainer_path),
     }
 
 
@@ -212,12 +276,76 @@ def load_tabular_config(config_path: str | Path) -> dict[str, Any]:
 
 def _collect_dependency_versions() -> dict[str, str | None]:
     versions: dict[str, str | None] = {"python": platform.python_version()}
-    for pkg in ("numpy", "pandas", "scikit-learn", "xgboost", "joblib", "matplotlib"):
+    for pkg in (
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn",
+        "xgboost",
+        "joblib",
+        "PyYAML",
+        "matplotlib",
+    ):
         try:
             versions[pkg] = importlib.metadata.version(pkg)
         except importlib.metadata.PackageNotFoundError:
             versions[pkg] = None
     return versions
+
+
+def collect_runtime_environment() -> dict[str, Any]:
+    """Collect reproducible CPU runtime, OS, dependency, thread, and BLAS/OpenMP details."""
+    thread_env = {
+        var: os.environ.get(var)
+        for var in (
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS",
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+        )
+    }
+    threadpools: list[dict[str, Any]] = []
+    try:
+        import threadpoolctl
+
+        for info in threadpoolctl.threadpool_info():
+            threadpools.append(
+                {
+                    "user_api": info.get("user_api"),
+                    "internal_api": info.get("internal_api"),
+                    "prefix": info.get("prefix"),
+                    "version": info.get("version"),
+                    "num_threads": info.get("num_threads"),
+                    "threading_layer": info.get("threading_layer"),
+                    "architecture": info.get("architecture"),
+                }
+            )
+    except (ImportError, OSError, RuntimeError, AttributeError):
+        threadpools = []
+
+    xgb_runtime: dict[str, Any] | None = None
+    try:
+        import xgboost
+
+        binfo = xgboost.build_info()
+        xgb_runtime = {
+            "USE_OPENMP": binfo.get("USE_OPENMP"),
+            "USE_CUDA": binfo.get("USE_CUDA"),
+        }
+    except (ImportError, OSError, RuntimeError, AttributeError):
+        xgb_runtime = None
+
+    return {
+        "python_version": platform.python_version(),
+        "python_implementation": platform.python_implementation(),
+        "os": platform.platform(),
+        "machine": platform.machine(),
+        "cpu_count": os.cpu_count(),
+        "thread_env": thread_env,
+        "threadpools": threadpools,
+        "xgboost_runtime": xgb_runtime,
+        "dependencies": _collect_dependency_versions(),
+    }
 
 
 def _json_safe(obj: Any) -> Any:
@@ -318,10 +446,19 @@ def prepare_tabular_train_val_data(
 
     scaler: TrainOnlyStandardScaler | None = None
     applied_fit_scope: FitScope | None = None
+    scaler_fit_id: str | None = None
     if scale:
         scaler = TrainOnlyStandardScaler()
         fit_mask = masks.train_time if fit_on == "train_time" else masks.train_labeled
         x_fit_rows = np.array(x_selected[fit_mask], dtype=np.float32, copy=True, order="C")
+        fit_tx_ids = np.array(tx_ids[fit_mask], dtype=np.int64, copy=True, order="C")
+        fit_steps = np.array(time_steps[fit_mask], dtype=np.int64, copy=True, order="C")
+        scaler_fit_id = _compute_scaler_fit_identity(
+            fit_scope=fit_on,
+            fit_tx_ids=fit_tx_ids,
+            fit_time_steps=fit_steps,
+            x_fit_rows=x_fit_rows,
+        )
         scaler.fit(x_fit_rows)
         x_train_out = scaler.transform(x_train_raw)
         x_val_out = scaler.transform(x_val_raw)
@@ -350,6 +487,8 @@ def prepare_tabular_train_val_data(
         train_end=train_end,
         val_end=val_end,
         test_end=test_end,
+        x_train_unscaled=x_train_raw,
+        scaler_fit_identity=scaler_fit_id,
     )
 
 
@@ -600,7 +739,7 @@ def train_and_validate_tabular(
                 out_root / "temporal_metrics.csv",
             )
 
-        config_sha = _sha256_file(Path(config_path)) if config_path is not None else None
+        config_sha = sha256_text_normalized(Path(config_path)) if config_path is not None else None
         config_payload = {
             "schema_version": ARTIFACT_SCHEMA_VERSION,
             "experiment_type": experiment_type,
@@ -634,6 +773,7 @@ def train_and_validate_tabular(
             "seed": seed,
             "train_duration_sec": train_duration,
             "dependencies": _collect_dependency_versions(),
+            "runtime_environment": collect_runtime_environment(),
         }
         (out_root / "config.json").write_text(
             json.dumps(config_payload, indent=2, allow_nan=False) + "\n",
@@ -736,6 +876,15 @@ def _load_and_verify_saved_predictions(
             f"Loaded model predictions diverged from saved validation_predictions.csv by "
             f"max |diff|={live_max_diff:.6g} (tolerance={atol})."
         )
+
+    live_preds = (live_probs >= applied_threshold).astype(np.int64)
+    if not np.array_equal(live_preds, saved_preds):
+        n_changed = int(np.sum(live_preds != saved_preds))
+        raise ValueError(
+            f"Loaded model classification decisions at frozen threshold {applied_threshold:.12g} "
+            f"changed for {n_changed} transaction(s) compared to saved validation_predictions.csv "
+            f"(max probability diff={live_max_diff:.6g})."
+        )
     return live_max_diff
 
 
@@ -748,6 +897,7 @@ def load_validated_tabular_artifact(
     seed: int = DEFAULT_SEED,
     expected_params: Mapping[str, Any] | None = None,
     expected_tuning_candidates: Sequence[Mapping[str, Any]] | None = None,
+    expected_tuning_base_params: Mapping[str, Any] | None = None,
     config_path: str | Path | None = None,
     verify_code_identity: bool = True,
     pred_atol: float = DEFAULT_PREDICTION_ATOL,
@@ -831,7 +981,7 @@ def load_validated_tabular_artifact(
             mismatches.append("code_identity hash mismatch (model or trainer source changed)")
 
     if config_path is not None:
-        expected_cfg_sha = _sha256_file(Path(config_path))
+        expected_cfg_sha = sha256_text_normalized(Path(config_path))
         saved_cfg_sha = cfg.get("config_identity", {}).get("config_sha256")
         if saved_cfg_sha != expected_cfg_sha:
             mismatches.append("config_sha256 mismatch (YAML config changed)")
@@ -882,6 +1032,13 @@ def load_validated_tabular_artifact(
     if experiment_type == "tuned":
         trials_payload = json.loads((art_root / "tuning_trials.json").read_text(encoding="utf-8"))
         trials = list(trials_payload.get("trials", []))
+        if expected_tuning_base_params is not None:
+            saved_base = trials_payload.get("base_params")
+            if not _values_equal(saved_base, dict(expected_tuning_base_params)):
+                mismatches.append(
+                    f"tuning_trials.json base_params={saved_base} != "
+                    f"expected {dict(expected_tuning_base_params)}"
+                )
         if expected_tuning_candidates is not None:
             saved_cands = [t.get("candidate_params") for t in trials]
             if not _values_equal(saved_cands, list(expected_tuning_candidates)):
@@ -935,12 +1092,22 @@ def load_validated_tabular_artifact(
     ):
         raise ValueError(f"Frozen threshold.json population mismatch in {art_root}. {repro_hint}")
 
-    applied_threshold, _, _ = _resolve_applied_threshold(frozen_selection)
+    applied_threshold, expected_th_source, expected_th_obj = _resolve_applied_threshold(
+        frozen_selection
+    )
     if "applied_threshold" in th_data and not _values_equal(
         th_data["applied_threshold"], applied_threshold
     ):
         raise ValueError(
             f"Frozen threshold.json applied_threshold mismatch in {art_root}. {repro_hint}"
+        )
+    if "threshold_source" in th_data and th_data["threshold_source"] != expected_th_source:
+        raise ValueError(
+            f"Frozen threshold.json threshold_source mismatch in {art_root}. {repro_hint}"
+        )
+    if "applied_objective" in th_data and th_data["applied_objective"] != expected_th_obj:
+        raise ValueError(
+            f"Frozen threshold.json applied_objective mismatch in {art_root}. {repro_hint}"
         )
 
     # Step 5-6: Verify saved predictions CSV alignment & live-vs-saved numerical parity.
@@ -1054,6 +1221,7 @@ def tune_tabular_model(
     model_name: TabularModelName,
     candidate_params: Sequence[Mapping[str, Any]],
     *,
+    base_params: Mapping[str, Any] | None = None,
     seed: int = DEFAULT_SEED,
     config_path: str | Path | None = None,
     output_dir: str | Path | None = None,
@@ -1061,23 +1229,27 @@ def tune_tabular_model(
 ) -> TabularTuningSummary:
     """Evaluate a small validation-only hyperparameter grid and select by Average Precision.
 
+    When ``base_params`` is provided, each candidate is merged on top of ``base_params``
+    so fixed non-tuned settings (such as MLP ``batch_size``) remain explicit and consistent.
     Raises ``ValueError`` if validation Average Precision is undefined for all
     candidates rather than arbitrarily selecting the first candidate.
     """
     if len(candidate_params) == 0:
         raise ValueError("candidate_params must contain at least one configuration.")
 
+    base_dict = dict(base_params) if base_params is not None else {}
     trials: list[dict[str, Any]] = []
     best_idx: int | None = None
     best_ap = -math.inf
-    best_params: Mapping[str, Any] | None = None
+    best_merged: dict[str, Any] | None = None
 
     for idx, cand in enumerate(candidate_params):
+        merged_params = {**base_dict, **dict(cand)}
         trial_run = train_and_validate_tabular(
             data,
             model_name,
             seed=seed,
-            params=cand,
+            params=merged_params,
             experiment_type="tuned",
             config_path=config_path,
             output_dir=None,
@@ -1104,9 +1276,9 @@ def tune_tabular_model(
         if ap is not None and float(ap) > best_ap:
             best_ap = float(ap)
             best_idx = idx
-            best_params = cand
+            best_merged = merged_params
 
-    if best_idx is None or best_params is None:
+    if best_idx is None or best_merged is None:
         raise ValueError(
             f"Hyperparameter selection failed for {model_name!r} ({data.feature_set}): "
             "validation average_precision is undefined for all candidate configurations."
@@ -1116,7 +1288,7 @@ def tune_tabular_model(
         data,
         model_name,
         seed=seed,
-        params=best_params,
+        params=best_merged,
         experiment_type="tuned",
         config_path=config_path,
         output_dir=output_dir,
@@ -1132,6 +1304,7 @@ def tune_tabular_model(
             "feature_set": data.feature_set,
             "seed": seed,
             "selection_metric": "average_precision",
+            "base_params": _json_safe(base_dict),
             "best_trial_index": best_idx,
             "n_trials": len(trials),
             "trials": trials,
@@ -1182,12 +1355,14 @@ __all__ = [
     "TabularExperimentRun",
     "TabularTrainValData",
     "TabularTuningSummary",
+    "collect_runtime_environment",
     "is_tabular_model_implemented",
     "load_tabular_config",
     "load_validated_tabular_artifact",
     "prepare_tabular_train_val_data",
     "resolve_tabular_hyperparams",
     "run_controlled_ablation",
+    "sha256_text_normalized",
     "train_and_validate_tabular",
     "tune_tabular_model",
     "verify_saved_model_reload",

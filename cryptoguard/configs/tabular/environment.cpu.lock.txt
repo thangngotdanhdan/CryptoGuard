@@ -1,0 +1,26 @@
+# CryptoGuard++ Milestone 2 Canonical CPU Reference Environment
+# Verified reference platform:
+#   Python:       3.13.6 (CPython, MSC v.1944 64-bit)
+#   OS:           Windows-11-10.0.26300-SP0 (AMD64, 20 logical CPUs)
+#   BLAS/OpenMP:  OpenBLAS 0.3.34.237.2 (numpy) / 0.3.31.dev (scipy), vcomp140.dll (sklearn), OpenMP (xgboost)
+#   Thread env:   default (OMP_NUM_THREADS/OPENBLAS_NUM_THREADS unset; n_jobs=-1 for RF & XGBoost)
+#
+# Flexible lower bounds remain in cryptoguard/pyproject.toml (`[project.optional-dependencies].tabular`).
+# Install pinned reference stack (from cryptoguard/):
+#   python -m pip install -r configs/tabular/environment.cpu.lock.txt
+#   python -m pip install --no-deps -e .
+
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+PyYAML==6.0.4
+matplotlib==3.11.2
+threadpoolctl==3.8.0
+pytest==9.2.0
+ruff==0.17.6
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

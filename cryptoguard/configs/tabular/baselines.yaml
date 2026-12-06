@@ -61,8 +61,31 @@ controlled_ablation:
 
 # Modest validation-only tuning budgets selected strictly by validation Average Precision (AP).
 # "auto" for XGBoost scale_pos_weight resolves to n_licit / n_illicit on labeled training rows only.
+# base_params keeps all non-tuned parameters explicit and consistent with controlled_ablation.
 tuning:
   selection_metric: average_precision
+  base_params:
+    logistic_regression:
+      solver: lbfgs
+      max_iter: 2000
+    random_forest:
+      n_estimators: 300
+      max_features: sqrt
+      n_jobs: -1
+    xgboost:
+      n_estimators: 300
+      subsample: 0.8
+      colsample_bytree: 0.8
+      objective: binary:logistic
+      eval_metric: logloss
+      tree_method: hist
+      n_jobs: -1
+    mlp:
+      activation: relu
+      solver: adam
+      batch_size: 256
+      max_iter: 200
+      early_stopping: false
   candidates:
     logistic_regression:
       - {C: 1.0, class_weight: null}

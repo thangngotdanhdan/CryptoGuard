@@ -21,6 +21,7 @@ from cryptoguard.training.tabular_trainer import (
     load_validated_tabular_artifact,
     prepare_tabular_train_val_data,
     run_controlled_ablation,
+    sha256_text_normalized,
     train_and_validate_tabular,
     tune_tabular_model,
 )
@@ -622,3 +623,552 @@ def test_cli_roc_and_ablation_plotting_smoke(tmp_path: Path) -> None:
 
     for p in (bar_path, roc_path, temp_roc_path):
         assert p.exists() and p.stat().st_size > 0
+
+
+def _write_synthetic_elliptic_csvs(data_dir: Path, seed: int = 77) -> None:
+    """Write a minimal valid Elliptic CSV dataset spanning train (1-29), val (30-34), test (35-49)."""
+    data_dir.mkdir(parents=True, exist_ok=True)
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=seed)
+
+    with (data_dir / "elliptic_txs_features.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        for tx_id, step, feats in zip(tx_ids, steps, x, strict=True):
+            writer.writerow([int(tx_id), int(step), *(f"{float(v):.6f}" for v in feats)])
+
+    label_to_raw = {ILLICIT_LABEL: "1", LICIT_LABEL: "2", UNKNOWN_LABEL: "unknown"}
+    with (data_dir / "elliptic_txs_classes.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["txId", "class"])
+        for tx_id, lbl in zip(tx_ids, y, strict=True):
+            writer.writerow([int(tx_id), label_to_raw[int(lbl)]])
+
+    # Intra-timestep edges only (valid per Elliptic temporal invariants)
+    with (data_dir / "elliptic_txs_edgelist.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["txId1", "txId2"])
+        by_step: dict[int, list[int]] = {}
+        for tx_id, step in zip(tx_ids, steps, strict=True):
+            by_step.setdefault(int(step), []).append(int(tx_id))
+        for ids in by_step.values():
+            if len(ids) >= 2:
+                writer.writerow([ids[0], ids[1]])
+
+
+def test_artifact_rejects_modified_training_and_scaler_fit_features(tmp_path: Path) -> None:
+    """Mutating raw training or scaler-fit features must invalidate dataset_identity; test edits must not."""
+    pytest.importorskip("sklearn")
+    pytest.importorskip("xgboost")
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=202)
+
+    # 1. Unscaled XGBoost: mutate raw training feature without touching validation features or IDs
+    d_xgb = prepare_tabular_train_val_data(
+        x, y, steps, tx_ids, feature_set="local_only", scale=False
+    )
+    xgb_dir = tmp_path / "xgb_train_fp"
+    xgb_params = {"n_estimators": 10, "max_depth": 3, "n_jobs": 1}
+    train_and_validate_tabular(
+        d_xgb, "xgboost", seed=42, params=xgb_params, experiment_type="ablation", output_dir=xgb_dir
+    )
+
+    x_train_mut = x.copy()
+    x_train_mut[0, 0] += 50.0  # labeled training row; validation rows untouched
+    d_xgb_mut = prepare_tabular_train_val_data(
+        x_train_mut, y, steps, tx_ids, feature_set="local_only", scale=False
+    )
+    np.testing.assert_array_equal(d_xgb.x_val_unscaled, d_xgb_mut.x_val_unscaled)
+    with pytest.raises(ValueError, match="dataset_identity hash mismatch"):
+        load_validated_tabular_artifact(
+            xgb_dir,
+            data=d_xgb_mut,
+            model_name="xgboost",
+            experiment_type="ablation",
+            seed=42,
+            expected_params=xgb_params,
+        )
+
+    # 2. Scaled LR (fit_on='train_time'): mutate an UNLABELED train-time row used for scaler fitting
+    d_lr = prepare_tabular_train_val_data(
+        x, y, steps, tx_ids, feature_set="local_only", scale=True, fit_on="train_time"
+    )
+    lr_dir = tmp_path / "lr_scaler_fp"
+    lr_params = {"max_iter": 200}
+    train_and_validate_tabular(
+        d_lr,
+        "logistic_regression",
+        seed=42,
+        params=lr_params,
+        experiment_type="ablation",
+        output_dir=lr_dir,
+    )
+    unlabeled_train_idx = int(np.flatnonzero((steps <= 29) & (y == UNKNOWN_LABEL))[0])
+    x_unlab_mut = x.copy()
+    x_unlab_mut[unlabeled_train_idx, 0] += 25.0
+    d_lr_mut = prepare_tabular_train_val_data(
+        x_unlab_mut, y, steps, tx_ids, feature_set="local_only", scale=True, fit_on="train_time"
+    )
+    with pytest.raises(ValueError, match="dataset_identity hash mismatch"):
+        load_validated_tabular_artifact(
+            lr_dir,
+            data=d_lr_mut,
+            model_name="logistic_regression",
+            experiment_type="ablation",
+            seed=42,
+            expected_params=lr_params,
+        )
+
+    # 3. Held-out test rows (steps >= 35) are never hashed or read for verification
+    x_test_mut = x.copy()
+    x_test_mut[steps >= 35] += 1_000.0
+    d_xgb_test_mut = prepare_tabular_train_val_data(
+        x_test_mut, y, steps, tx_ids, feature_set="local_only", scale=False
+    )
+    loaded, _ = load_validated_tabular_artifact(
+        xgb_dir,
+        data=d_xgb_test_mut,
+        model_name="xgboost",
+        experiment_type="ablation",
+        seed=42,
+        expected_params=xgb_params,
+    )
+    assert loaded.reload_max_abs_diff == 0.0
+
+
+def test_artifact_rejects_within_tolerance_threshold_crossing_decision(tmp_path: Path) -> None:
+    """A probability shift <= pred_atol that flips a frozen-threshold decision must be rejected."""
+    pytest.importorskip("xgboost")
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=205)
+    data = prepare_tabular_train_val_data(
+        x, y, steps, tx_ids, feature_set="local_only", scale=False
+    )
+    art_dir = tmp_path / "xgb_boundary"
+    xgb_params = {"n_estimators": 10, "max_depth": 3, "n_jobs": 1}
+    train_and_validate_tabular(
+        data, "xgboost", seed=42, params=xgb_params, experiment_type="ablation", output_dir=art_dir
+    )
+
+    th = float(
+        json.loads((art_dir / "threshold.json").read_text(encoding="utf-8"))["applied_threshold"]
+    )
+    pred_csv = art_dir / "validation_predictions.csv"
+    lines = pred_csv.read_text(encoding="utf-8").splitlines()
+
+    # Nudge the exact boundary sample by -1e-6 (well within pred_atol=1e-5) so saved y_pred flips 1 -> 0
+    mut_lines = [lines[0]]
+    flipped = False
+    for ln in lines[1:]:
+        parts = ln.split(",")
+        if not flipped and abs(float(parts[3]) - th) < 1e-12:
+            parts[3] = f"{th - 1e-6:.12f}"
+            parts[4] = "0"
+            flipped = True
+        mut_lines.append(",".join(parts))
+    assert flipped, "Expected at least one validation sample at the exact selected threshold"
+    pred_csv.write_text("\n".join(mut_lines) + "\n", encoding="utf-8")
+
+    # Even if hashes are recomputed, live_preds vs saved_preds mismatch MUST fail explicitly
+    cfg = json.loads((art_dir / "config.json").read_text(encoding="utf-8"))
+    cfg["artifact_hashes"] = _compute_artifact_hashes(art_dir, "xgboost")
+    (art_dir / "config.json").write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="classification decisions at frozen threshold"):
+        load_validated_tabular_artifact(
+            art_dir,
+            data=data,
+            model_name="xgboost",
+            experiment_type="ablation",
+            seed=42,
+            expected_params=xgb_params,
+            pred_atol=1e-5,
+        )
+
+
+def test_cross_platform_lf_and_crlf_text_identity_and_content_sensitivity(tmp_path: Path) -> None:
+    """Equivalent LF and CRLF YAML configs share identity; genuine content edits still fail."""
+    pytest.importorskip("sklearn")
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=211)
+    data = prepare_tabular_train_val_data(x, y, steps, tx_ids, feature_set="local_only", scale=True)
+
+    lf_cfg = tmp_path / "cfg_lf.yaml"
+    crlf_cfg = tmp_path / "cfg_crlf.yaml"
+    edited_cfg = tmp_path / "cfg_edited.yaml"
+    lf_cfg.write_bytes(b"seed: 42\nexperiment:\n  name: test\n")
+    crlf_cfg.write_bytes(b"seed: 42\r\nexperiment:\r\n  name: test\r\n")
+    edited_cfg.write_bytes(b"seed: 43\r\nexperiment:\r\n  name: test\r\n")
+
+    assert sha256_text_normalized(lf_cfg) == sha256_text_normalized(crlf_cfg)
+    assert sha256_text_normalized(lf_cfg) != sha256_text_normalized(edited_cfg)
+
+    art_dir = tmp_path / "lr_eol"
+    lr_params = {"max_iter": 200}
+    train_and_validate_tabular(
+        data,
+        "logistic_regression",
+        seed=42,
+        params=lr_params,
+        experiment_type="ablation",
+        config_path=lf_cfg,
+        output_dir=art_dir,
+    )
+
+    loaded, _ = load_validated_tabular_artifact(
+        art_dir,
+        data=data,
+        model_name="logistic_regression",
+        experiment_type="ablation",
+        seed=42,
+        expected_params=lr_params,
+        config_path=crlf_cfg,
+    )
+    assert loaded.reload_max_abs_diff == 0.0
+
+    with pytest.raises(ValueError, match="config_sha256 mismatch"):
+        load_validated_tabular_artifact(
+            art_dir,
+            data=data,
+            model_name="logistic_regression",
+            experiment_type="ablation",
+            seed=42,
+            expected_params=lr_params,
+            config_path=edited_cfg,
+        )
+
+
+def test_mlp_tuning_base_params_explicit_batch_size(tmp_path: Path) -> None:
+    """Canonical YAML tuning.base_params keeps MLP batch_size=256 explicit across all trials."""
+    pytest.importorskip("sklearn")
+    pytest.importorskip("yaml")
+    cfg_path = Path(__file__).resolve().parents[1] / "configs" / "tabular" / "baselines.yaml"
+    cfg = load_tabular_config(cfg_path)
+    mlp_fixed = cfg["controlled_ablation"]["hyperparams"]["mlp"]
+    mlp_base = cfg["tuning"]["base_params"]["mlp"]
+    assert mlp_fixed["batch_size"] == 256
+    assert mlp_base["batch_size"] == 256
+    assert mlp_base["early_stopping"] is False
+
+    x, y, steps, tx_ids = _make_synthetic_elliptic_tabular(seed=222)
+    data = prepare_tabular_train_val_data(x, y, steps, tx_ids, feature_set="local_only", scale=True)
+    small_base = {**mlp_base, "batch_size": 32, "max_iter": 200}
+    small_cands = [
+        {"hidden_layer_sizes": [16], "alpha": 0.0001, "learning_rate_init": 0.01},
+        {"hidden_layer_sizes": [16], "alpha": 0.001, "learning_rate_init": 0.01},
+    ]
+    out_dir = tmp_path / "mlp_tuned_base"
+    summary = tune_tabular_model(
+        data,
+        "mlp",
+        small_cands,
+        base_params=small_base,
+        seed=42,
+        output_dir=out_dir,
+    )
+    for trial in summary.trials:
+        assert trial["resolved_hyperparams"]["batch_size"] == 32
+    assert summary.best_run.hyperparams["batch_size"] == 32
+
+    loaded, _ = load_validated_tabular_artifact(
+        out_dir,
+        data=data,
+        model_name="mlp",
+        experiment_type="tuned",
+        seed=42,
+        expected_tuning_candidates=small_cands,
+        expected_tuning_base_params=small_base,
+    )
+    assert loaded.hyperparams["batch_size"] == 32
+
+    with pytest.raises(ValueError, match="base_params"):
+        load_validated_tabular_artifact(
+            out_dir,
+            data=data,
+            model_name="mlp",
+            experiment_type="tuned",
+            seed=42,
+            expected_tuning_candidates=small_cands,
+            expected_tuning_base_params={**small_base, "batch_size": "auto"},
+        )
+
+
+def test_cli_partial_and_reduced_yaml_runs_isolate_outputs_without_overwriting_shared(
+    tmp_path: Path,
+) -> None:
+    """Partial runs, single-mode runs, and reduced YAML rosters must never overwrite shared reports."""
+    import importlib.util
+
+    pytest.importorskip("pandas")
+    pytest.importorskip("sklearn")
+    pytest.importorskip("yaml")
+    import yaml
+
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "train_tabular.py"
+    spec = importlib.util.spec_from_file_location("train_tabular_cli_iso", script_path)
+    assert spec is not None and spec.loader is not None
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+
+    data_dir = tmp_path / "elliptic_synth"
+    _write_synthetic_elliptic_csvs(data_dir, seed=91)
+
+    out_dir = tmp_path / "shared_out"
+    sentinels = {
+        out_dir / "milestone_2_2_summary.json": '{"sentinel": "canonical_summary"}\n',
+        out_dir / "ablation" / "ablation_comparison.csv": "sentinel,ablation\n1,2\n",
+        out_dir / "tuned" / "tuned_comparison.csv": "sentinel,tuned\n3,4\n",
+        out_dir / "tuned" / "all_tuning_trials.json": '{"sentinel": "canonical_trials"}\n',
+    }
+    for path, content in sentinels.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+    # Reduced YAML roster claiming to be a full run with only [dummy, logistic_regression]
+    reduced_cfg = {
+        "experiment": {
+            "name": "milestone_2_2_tabular_baselines",
+            "seed": 42,
+            "data_dir": str(data_dir),
+            "output_dir": str(out_dir),
+            "fit_scope": "train_time",
+            "feature_sets": ["local_only", "local_plus_aggregated"],
+        },
+        "split": {"train_end": 29, "val_end": 34, "test_end": 49},
+        "controlled_ablation": {
+            "models": ["dummy", "logistic_regression"],
+            "hyperparams": {
+                "dummy": {"strategy": "prior"},
+                "logistic_regression": {"C": 1.0, "solver": "lbfgs", "max_iter": 200},
+            },
+        },
+        "tuning": {
+            "selection_metric": "average_precision",
+            "base_params": {"logistic_regression": {"solver": "lbfgs", "max_iter": 200}},
+            "candidates": {"logistic_regression": [{"C": 1.0, "class_weight": None}]},
+        },
+    }
+    reduced_yaml = tmp_path / "reduced_roster.yaml"
+    reduced_yaml.write_text(yaml.safe_dump(reduced_cfg), encoding="utf-8")
+
+    # 1. Reduced YAML roster with --mode all must NOT be treated as canonical
+    assert (
+        cli.is_full_roster_run(["dummy", "logistic_regression"], ["dummy", "logistic_regression"])
+        is False
+    )
+    cli.main(["--config", str(reduced_yaml), "--mode", "all", "--no-figures"])
+
+    # 2. Single-model subset --models dummy
+    cli.main(["--config", str(reduced_yaml), "--models", "dummy", "--mode", "all", "--no-figures"])
+
+    # 3. Single-mode --mode ablation
+    cli.main(["--config", str(reduced_yaml), "--mode", "ablation", "--no-figures"])
+
+    # All pre-existing shared reports must remain 100% byte-for-byte intact
+    for path, expected_content in sentinels.items():
+        assert path.read_text(encoding="utf-8") == expected_content
+
+    # All 3 runs must have created distinct isolated folders under partial_runs/
+    partial_dirs = sorted((out_dir / "partial_runs").iterdir())
+    assert len(partial_dirs) == 3
+    for pdir in partial_dirs:
+        assert (pdir / "partial_run_summary.json").exists()
+
+
+def test_csv_backed_elliptic_tabular_end_to_end_smoke(tmp_path: Path) -> None:
+    """Clean CPU tabular stack must load CSV-backed Elliptic data, split, train, and reload."""
+    pytest.importorskip("pandas")
+    pytest.importorskip("sklearn")
+    from cryptoguard.data import load_elliptic
+
+    data_dir = tmp_path / "csv_smoke"
+    _write_synthetic_elliptic_csvs(data_dir, seed=314)
+    dataset = load_elliptic(data_dir)
+    assert dataset.x.shape[1] == NUM_TOTAL_FEATURES
+
+    bundle = prepare_tabular_train_val_data(
+        dataset.x,
+        dataset.y,
+        dataset.time_step,
+        dataset.tx_ids,
+        feature_set="local_only",
+        scale=True,
+        fit_on="train_time",
+    )
+    assert int(bundle.train_time_steps.max()) <= 29
+    assert 30 <= int(bundle.val_time_steps.min()) and int(bundle.val_time_steps.max()) <= 34
+
+    art_dir = tmp_path / "csv_smoke_lr"
+    run = train_and_validate_tabular(
+        bundle,
+        "logistic_regression",
+        seed=42,
+        params={"max_iter": 200},
+        output_dir=art_dir,
+    )
+    assert run.optimized_validation.metrics["average_precision"] is not None
+    loaded, _ = load_validated_tabular_artifact(
+        art_dir,
+        data=bundle,
+        model_name="logistic_regression",
+        experiment_type="ablation",
+        seed=42,
+        expected_params={"max_iter": 200},
+    )
+    np.testing.assert_allclose(
+        loaded.val_probabilities, run.val_probabilities, rtol=0.0, atol=1e-12
+    )
+
+
+def test_cli_canonical_publication_authorization_compares_full_scientific_config(
+    tmp_path: Path,
+) -> None:
+    """Only the exact resolved canonical scientific config may publish shared reports or manifests."""
+    import copy
+    import importlib.util
+
+    pytest.importorskip("yaml")
+    import yaml
+
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "train_tabular.py"
+    spec = importlib.util.spec_from_file_location("train_tabular_cli_canon", script_path)
+    assert spec is not None and spec.loader is not None
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+
+    canonical_cfg = load_tabular_config(cli.DEFAULT_CONFIG)
+    full_roster = list(canonical_cfg["controlled_ablation"]["models"])
+
+    # 1. Unchanged canonical configuration passes publication authorization
+    assert (
+        cli.is_canonical_full_benchmark_run(
+            cfg=canonical_cfg,
+            mode="all",
+            selected_models=full_roster,
+        )
+        is True
+    )
+
+    # 2. Operational options (data_dir, output_dir) do not alter scientific identity
+    op_cfg = copy.deepcopy(canonical_cfg)
+    op_cfg["experiment"]["data_dir"] = str(tmp_path / "custom_data")
+    op_cfg["experiment"]["output_dir"] = str(tmp_path / "custom_out")
+    assert cli.normalize_scientific_config(op_cfg) == cli.normalize_scientific_config(canonical_cfg)
+    assert (
+        cli.is_canonical_full_benchmark_run(
+            cfg=op_cfg,
+            mode="all",
+            selected_models=full_roster,
+        )
+        is True
+    )
+    assert (
+        cli.resolve_run_output_root(
+            tmp_path / "custom_out",
+            is_canonical=True,
+            config_path=cli.DEFAULT_CONFIG,
+            mode="all",
+            selected_models=full_roster,
+        )
+        == tmp_path / "custom_out"
+    )
+
+    # 3. Scientific mutations with complete 5-model roster MUST all be rejected
+    mutations: dict[str, dict] = {}
+
+    cfg_seed = copy.deepcopy(canonical_cfg)
+    cfg_seed["experiment"]["seed"] = 999
+    mutations["changed_seed"] = cfg_seed
+
+    cfg_short_mlp = copy.deepcopy(canonical_cfg)
+    cfg_short_mlp["tuning"]["candidates"]["mlp"] = cfg_short_mlp["tuning"]["candidates"]["mlp"][:1]
+    mutations["shortened_mlp_grid"] = cfg_short_mlp
+
+    cfg_fixed_hp = copy.deepcopy(canonical_cfg)
+    cfg_fixed_hp["controlled_ablation"]["hyperparams"]["logistic_regression"]["C"] = 0.5
+    mutations["changed_fixed_hp"] = cfg_fixed_hp
+
+    cfg_near_c = copy.deepcopy(canonical_cfg)
+    cfg_near_c["controlled_ablation"]["hyperparams"]["logistic_regression"]["C"] = 1.0000000000005
+    mutations["slightly_changed_lr_c"] = cfg_near_c
+
+    cfg_cand_val = copy.deepcopy(canonical_cfg)
+    assert len(cfg_cand_val["tuning"]["candidates"]["logistic_regression"]) == 6
+    cfg_cand_val["tuning"]["candidates"]["logistic_regression"][4]["C"] = 5.0
+    mutations["changed_candidate_value_same_count"] = cfg_cand_val
+
+    cfg_fit_scope = copy.deepcopy(canonical_cfg)
+    cfg_fit_scope["experiment"]["fit_scope"] = "train_labeled"
+    mutations["changed_fit_scope"] = cfg_fit_scope
+
+    cfg_base_hp = copy.deepcopy(canonical_cfg)
+    cfg_base_hp["tuning"]["base_params"]["mlp"]["batch_size"] = "auto"
+    mutations["changed_tuning_base_params"] = cfg_base_hp
+
+    cfg_thresh_policy = copy.deepcopy(canonical_cfg)
+    cfg_thresh_policy["tuning"]["threshold_objective"] = "fbeta"
+    mutations["changed_threshold_policy"] = cfg_thresh_policy
+
+    # Pre-existing canonical summary & manifest sentinels in tmp_path
+    out_dir = tmp_path / "canonical_out"
+    summary_sentinel = out_dir / "milestone_2_2_summary.json"
+    manifest_sentinel = tmp_path / "milestone_2_2_canonical_manifest.json"
+    summary_sentinel.parent.mkdir(parents=True, exist_ok=True)
+    summary_bytes = '{"canonical": "summary_sentinel"}\n'
+    manifest_bytes = '{"canonical": "manifest_sentinel"}\n'
+    summary_sentinel.write_text(summary_bytes, encoding="utf-8")
+    manifest_sentinel.write_text(manifest_bytes, encoding="utf-8")
+
+    for name, mutated_cfg in mutations.items():
+        mutated_cfg["experiment"]["data_dir"] = str(tmp_path / "nonexistent_data")
+        mutated_cfg["experiment"]["output_dir"] = str(out_dir)
+        assert (
+            cli.is_canonical_full_benchmark_run(
+                cfg=mutated_cfg,
+                mode="all",
+                selected_models=full_roster,
+            )
+            is False
+        ), f"Mutation {name!r} should NOT pass canonical publication check"
+
+        cfg_file = tmp_path / f"{name}.yaml"
+        cfg_file.write_text(yaml.safe_dump(mutated_cfg), encoding="utf-8")
+
+        # Unauthorized --write-manifest MUST fail BEFORE loading data, training, or touching disk
+        with pytest.raises(ValueError, match="--write-manifest is only permitted"):
+            cli.main(
+                [
+                    "--config",
+                    str(cfg_file),
+                    "--mode",
+                    "all",
+                    "--output-dir",
+                    str(out_dir),
+                    "--write-manifest",
+                    str(manifest_sentinel),
+                    "--no-figures",
+                ]
+            )
+        assert summary_sentinel.read_text(encoding="utf-8") == summary_bytes
+        assert manifest_sentinel.read_text(encoding="utf-8") == manifest_bytes
+
+    # 4. Executing a non-canonical config (changed seed, fast dummy-only) isolates under partial_runs/
+    pytest.importorskip("pandas")
+    pytest.importorskip("sklearn")
+    data_dir = tmp_path / "synth_csv_noncanon"
+    _write_synthetic_elliptic_csvs(data_dir, seed=55)
+    cfg_seed["experiment"]["data_dir"] = str(data_dir)
+    cfg_seed["experiment"]["output_dir"] = str(out_dir)
+    seed_yaml = tmp_path / "changed_seed_run.yaml"
+    seed_yaml.write_text(yaml.safe_dump(cfg_seed), encoding="utf-8")
+    cli.main(
+        [
+            "--config",
+            str(seed_yaml),
+            "--mode",
+            "all",
+            "--models",
+            "dummy",
+            "--output-dir",
+            str(out_dir),
+            "--no-figures",
+        ]
+    )
+    assert summary_sentinel.read_text(encoding="utf-8") == summary_bytes
+    assert manifest_sentinel.read_text(encoding="utf-8") == manifest_bytes
+    assert any((out_dir / "partial_runs").iterdir())

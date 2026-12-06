@@ -49,11 +49,12 @@ jobs:
           python-version: '3.11'
       - name: Install package with CPU tabular dependencies
         run: python -m pip install -e ".[dev,tabular]"
-      - name: Run CPU tabular, evaluation, artifact, and leakage tests
+      - name: Run CPU tabular, CSV loader, evaluation, artifact, and leakage tests
         run: >-
           python -m pytest -v
           -W error::RuntimeWarning
           -W error::UserWarning
+          tests/test_elliptic_time_steps.py
           tests/test_metrics.py
           tests/test_thresholding.py
           tests/test_temporal_evaluation.py

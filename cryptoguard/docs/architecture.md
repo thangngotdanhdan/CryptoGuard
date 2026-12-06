@@ -14,7 +14,9 @@ CryptoGuard_GitHub_Starter/
     ├── README.md                      # Project overview and documentation index
     ├── configs/
     │   ├── baseline.example.yaml      # Example experiment config
-    │   └── tabular/baselines.yaml     # Milestone 2.2 tabular ablation & tuning config
+    │   └── tabular/
+    │       ├── baselines.yaml         # Milestone 2.2 tabular ablation & explicit tuning config
+    │       └── environment.cpu.lock.txt  # Pinned Milestone 2 canonical CPU reference stack
     ├── data/
     │   ├── raw/elliptic/              # Local Elliptic CSVs (gitignored)
     │   └── processed/                 # Derived artifacts (gitignored)
@@ -22,8 +24,10 @@ CryptoGuard_GitHub_Starter/
     ├── experiments/tabular/           # Generated M2.2 tabular run artifacts (gitignored)
     ├── notebooks/
     │   ├── 01_elliptic_eda.ipynb
-    │   └── 02_tabular_baselines.ipynb # Milestone 2.2 tabular baselines & ablation walkthrough
-    ├── reports/figures/               # Curated M1 EDA figures & summary (other outputs ignored)
+    │   └── 02_tabular_baselines.ipynb # Milestone 2.2 5-model tabular baselines & ablation walkthrough
+    ├── reports/
+    │   ├── milestone_2_2_canonical_manifest.json  # Git-tracked M2.2 canonical benchmark manifest
+    │   └── figures/                   # Curated M1 EDA figures & summary (other outputs ignored)
     ├── scripts/
     │   ├── check_data.py              # Raw CSV schema/integrity check
     │   ├── check_graph.py             # End-to-end Elliptic PyG graph check
@@ -53,14 +57,14 @@ CryptoGuard_GitHub_Starter/
     │   │       ├── __init__.py        # Shared tabular model factory, proba alignment & I/O
     │   │       ├── dummy.py           # Dummy Classifier no-skill baseline
     │   │       ├── logistic_regression.py  # Logistic Regression linear baseline
-    │   │       ├── random_forest.py   # Reserved empty module (teammate-owned)
+    │   │       ├── random_forest.py   # Random Forest tree ensemble baseline
     │   │       ├── xgboost.py         # XGBoost gradient-boosted tree baseline
-    │   │       └── mlp.py             # Reserved empty module (teammate-owned)
+    │   │       └── mlp.py             # MLP non-graph neural baseline (early_stopping=False)
     │   ├── training/
     │   │   ├── __init__.py            # Training package exports
-    │   │   └── tabular_trainer.py     # Validation-only training, artifact validation & tuning
+    │   │   └── tabular_trainer.py     # Validation-only training, v2.2.2 artifact verification & tuning
     │   └── {features,explainability,inference}/  # Planned M3-M6
-    └── tests/                         # Unit and regression test suite (158 passing, 3 RF/MLP skipped)
+    └── tests/                         # Unit and regression test suite (168 passing tests)
 ```
 
 ## Implemented Data Flow (Milestone 1)
@@ -99,16 +103,16 @@ Planned downstream stages (`features/`, `explainability/`, `inference/`, `api/`,
 | `cryptoguard.evaluation.temporal` | Stdlib, NumPy | `TimestepMetrics`, `TemporalEvaluationResult`, `evaluate_by_timestep` | Chronological per-snapshot evaluation under a single frozen threshold, distinguishing pooled vs. macro-average metrics. |
 | `cryptoguard.evaluation.evaluator` | Stdlib, NumPy | `EvaluationResult`, `evaluate`, `export_evaluation_json`, `export_temporal_metrics_csv`, `export_predictions_csv` | Model-agnostic evaluation orchestration and strict JSON/CSV serialization. |
 | `cryptoguard.evaluation.plotting` | Lazy `matplotlib` | `plot_pr_curve`, `plot_roc_curve`, `plot_confusion_matrix`, `plot_threshold_curves`, `plot_temporal_metric` | Reusable publication-quality plots exposed lazily via `cryptoguard.evaluation.__getattr__`. |
-| `cryptoguard.models.tabular` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`) | `build_tabular_model`, `extract_illicit_probabilities`, `requires_scaling`, `compute_train_scale_pos_weight`, `save_tabular_model`, `load_tabular_model` | Builders, `classes_`-aligned probability validation/extraction, and native/joblib persistence for Dummy, LR, and XGBoost (RF and MLP reserved empty modules). |
-| `cryptoguard.training.tabular_trainer` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`, `matplotlib`) | `prepare_tabular_train_val_data`, `train_and_validate_tabular`, `load_validated_tabular_artifact`, `run_controlled_ablation`, `tune_tabular_model`, `verify_saved_model_reload` | Validation-only tabular training, controlled 93 vs. 165 feature ablation, modest validation AP tuning, and schema-versioned (`2.2.1`) SHA-256 + live-prediction artifact validation. |
+| `cryptoguard.models.tabular` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`) | `build_tabular_model`, `extract_illicit_probabilities`, `requires_scaling`, `compute_train_scale_pos_weight`, `save_tabular_model`, `load_tabular_model` | Builders, `classes_`-aligned probability validation/extraction, and native/joblib persistence for all 5 tabular baselines (Dummy, LR, RF, XGBoost, MLP). |
+| `cryptoguard.training.tabular_trainer` | Stdlib, NumPy (lazy `sklearn`, `xgboost`, `joblib`, `matplotlib`) | `prepare_tabular_train_val_data`, `train_and_validate_tabular`, `load_validated_tabular_artifact`, `run_controlled_ablation`, `tune_tabular_model`, `verify_saved_model_reload`, `collect_runtime_environment`, `sha256_text_normalized` | Validation-only tabular training, controlled 93 vs. 165 feature ablation, explicit-base validation AP tuning, and schema-versioned (`2.2.2`) feature-matrix/scaler data fingerprinting, CRLF/LF-normalized source/config identity, SHA-256 artifact hashes, and live probability + frozen classification decision verification. |
 
 `summarize_split()` is retained in `temporal_split.py` rather than placed in a separate single-function `statistics.py` module to avoid unnecessary fragmentation. Lower-level modules (`validation`, `features`, `scaling`, `temporal_split`, `partitioning`) form a strict acyclic dependency graph and never import `preprocessing.py`.
 
 ## Key Implementation Decisions and Trade-Offs
 
-### 1. Lightweight Dependency Strategy (`[dev]` vs. `[ml]`)
+### 1. Lightweight Dependency Strategy (`[dev]` vs. `[tabular]` vs. `[ml]`)
 
-`pyproject.toml` keeps `numpy>=1.24` as the sole base runtime dependency, placing `pandas`, `scikit-learn`, `xgboost`, and `torch-geometric` under `[project.optional-dependencies] ml`.
+`pyproject.toml` keeps `numpy>=1.24` as the sole base runtime dependency, placing the complete CPU tabular/CSV stack (`pandas`, `scikit-learn`, `xgboost`, `joblib`, `pyyaml`, `matplotlib`) under `[project.optional-dependencies] tabular` and full graph ML (`torch-geometric`) under `ml`.
 
 - **Mechanism:** `validation.py` inspects `sys.modules.get("pandas")` instead of importing `pandas`; `partitioning.py` and `preprocessing.py` import `torch` and `torch_geometric` lazily inside graph functions; `data/__init__.py` exposes `elliptic_loader` via PEP 562 `__getattr__`; `evaluation/metrics.py` imports `sklearn.metrics` lazily with exact NumPy fallbacks; `evaluation/__init__.py` exposes `plotting.py` lazily via PEP 562 `__getattr__`.
 - **Trade-off:** Lightweight GitHub Actions CI (`pip install -e ".[dev]"`) runs in seconds without multi-gigabyte PyTorch wheels, while ML-dependent tests skip cleanly via `pytest.importorskip`.

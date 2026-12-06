@@ -50,9 +50,9 @@ $$\tilde{x}_{v,j} = \frac{x_{v,j} - \mu_j}{s_j}.$$
 
 Unscaled feature copies from `select_feature_set()` are provided for scale-invariant tree models (Random Forest, XGBoost).
 
-## Modeling Methodology (Milestone 2 In Progress; Milestones 3–4 Planned)
+## Modeling Methodology (Milestone 2 Implemented & Validated; Milestones 3–4 Planned)
 
-1. **Tabular baselines (Milestone 2.2 — in progress):** Dummy Classifier (no-skill prior), Logistic Regression (scaled), and XGBoost (unscaled) are implemented and validated on `local_only` and `local_plus_aggregated`; Random Forest (unscaled) and MLP (scaled, `early_stopping=False`) are reserved for teammates.
+1. **Tabular baselines (Milestone 2.2 — validation phase):** Dummy Classifier (no-skill prior), Logistic Regression (scaled), Random Forest (unscaled), XGBoost (unscaled), and MLP (scaled, `early_stopping=False`, `batch_size=256`) evaluated on both `local_only` and `local_plus_aggregated`.
 2. **Graph baselines (Milestone 3):** GCN, GraphSAGE, and GAT trained inductively on $G_{\text{train}}$, selected on $G_{\text{val}}$, and evaluated on $G_{\text{test}}$.
 3. **Hybrid model (Milestone 4):** Node-level GraphSAGE–GAT encoder generating embeddings $\mathbf{z}_v = f_\theta(G_s, \tilde{X}_s)_v$, concatenated with raw features $\mathbf{q}_v = [\mathbf{x}_v \Vert \mathbf{z}_v]$ for XGBoost classification, with explicit documentation of training embedding generation to prevent in-sample overfitting.
 

@@ -31,15 +31,17 @@ What I need: Code diff + unit tests + explanation
 4. Open a PR and attach screenshots/metrics when appropriate.
 5. Do not paste credentials or private keys into chat or GitHub.
 
-## Suggested first GitHub issues
+## Historical & Upcoming Milestone Issues
 
-- `M0: Verify notebook 00_week1_gcn_foundations.ipynb in Colab`
-- `M1: Implement Elliptic CSV loader + ID mapping + schema tests`
-- `M1: Produce chronological split and label-mask validation`
-- `M1: Create label-count-by-time EDA report`
-- `M2: Train and evaluate RF baseline with fixed protocol`
-- `M2: Train and evaluate XGBoost baseline`
-- `M3: Build GCN node classifier in PyG`
+- *Completed (M0–M2.2 implementation & validation benchmark):*
+  - `M0: Verify notebook 00_week1_gcn_foundations.ipynb in Colab`
+  - `M1: Implement Elliptic CSV loader + ID mapping + schema tests`
+  - `M1: Produce chronological split and label-mask validation`
+  - `M1: Create label-count-by-time EDA report`
+  - `M2: Implement and validate Dummy, Logistic Regression, Random Forest, XGBoost, and MLP baselines under the canonical CPU reference environment`
+- *Upcoming (M3+):*
+  - `M3: Build inductive GCN, GraphSAGE, and GAT baselines on isolated temporal graph partitions`
+  - `M4: Evaluate hybrid GraphSAGE–GAT node embeddings + XGBoost`
 
 ## Branch naming
 

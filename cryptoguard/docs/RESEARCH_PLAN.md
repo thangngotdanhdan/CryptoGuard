@@ -2,7 +2,7 @@
 
 ## Hypothesis
 
-A graph encoder may produce complementary representations to anonymized tabular transaction features, and concatenating its node embeddings with raw features **may** improve XGBoost illicit-class PR-AUC and Recall@K on future time windows.
+A graph encoder may produce complementary representations to anonymized tabular transaction features, and concatenating its node embeddings with raw features **may** improve XGBoost illicit-class Average Precision (AP) and Recall@K on future time windows.
 
 ## Null hypothesis
 
@@ -10,7 +10,7 @@ Under a strict chronological protocol, hybrid graph embeddings do not add measur
 
 ## Experimental design
 
-1. **Tabular baselines (Milestone 2.2 — in progress):** Dummy Classifier (no-skill prior reference), Logistic Regression (linear baseline, train-only scaled), and XGBoost (gradient-boosted trees, unscaled) are complete on validation; Random Forest (tree ensemble, unscaled) and MLP (non-graph neural control, train-only scaled; no random internal early-stopping split) are reserved for teammates. All models are evaluated across both `local_only` (93) and `local_plus_aggregated` (165) features. LightGBM is intentionally deferred because XGBoost provides the primary GBDT baseline.
+1. **Tabular baselines (Milestone 2.2 — all 5 models implemented; canonical validation benchmark stabilized):** Dummy Classifier (no-skill prior reference), Logistic Regression (linear baseline, train-only scaled), Random Forest (tree ensemble, unscaled), XGBoost (gradient-boosted trees, unscaled), and MLP (non-graph neural control, train-only scaled; `early_stopping=False`; explicit `batch_size=256` across fixed and tuned runs) evaluated across both `local_only` (93) and `local_plus_aggregated` (165) features on validation (`30–34`; held-out test `35–49` untouched). LightGBM is intentionally deferred because XGBoost provides the primary GBDT baseline.
 2. **Graph baselines (Milestone 3):** GCN, GraphSAGE, and GAT as inductive graph-based node classifiers on isolated temporal partitions (`partition_graph_by_time` → `preprocess_graph_partitions`), testing whether explicit graph message passing adds predictive value beyond strong tabular baselines (especially on `local_only` features) without pre-assuming superiority.
 3. **Hybrid model (Milestone 4):** GraphSAGE→GAT node encoder with learned embeddings fed into XGBoost.
 4. **Ablations:** Controlled fixed-hyperparameter 93 vs. 165 feature ablation (separate from independently tuned configurations); future hybrid ablations covering raw only, embeddings only, raw + embeddings, and raw + structural statistics.

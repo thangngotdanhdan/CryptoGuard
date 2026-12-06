@@ -2,7 +2,7 @@
 
 Reproducible Graph Machine Learning research platform for explainable illicit Bitcoin transaction screening on the Elliptic dataset.
 
-> **Status:** Milestone 1 (Data Foundation) and Milestone 2.1 (Shared Evaluation Framework) complete. Milestone 2.2 (Tabular Baselines) is **in progress** on validation (`30–34`): Dummy, Logistic Regression, and XGBoost are complete; Random Forest and MLP are reserved for teammates (see handover guide in [../README.md](../README.md)). Held-out test split (`35–49`) remains untouched; Milestones 3–4 have not started.
+> **Status:** Milestone 1 (Data Foundation) and Milestone 2.1 (Shared Evaluation Framework) complete. Milestone 2.2 (Tabular Baselines) has all five models (Dummy, Logistic Regression, Random Forest, XGBoost, MLP) implemented and benchmarked on validation (`30–34`) under the canonical CPU reference environment ([configs/tabular/environment.cpu.lock.txt](configs/tabular/environment.cpu.lock.txt)); held-out test split (`35–49`) remains strictly untouched and Milestones 3–4 have not started.
 
 ## Documentation
 
@@ -36,8 +36,11 @@ python -m venv .venv
 # Lightweight dev/CI install (NumPy + pytest + ruff)
 python -m pip install -e ".[dev]"
 
-# Tabular CPU install (adds scikit-learn, xgboost, joblib, pyyaml, matplotlib)
+# Tabular CPU install (adds pandas, scikit-learn, xgboost, joblib, pyyaml, matplotlib)
 python -m pip install -e ".[dev,tabular]"
+
+# Optional exact pinned Milestone 2 CPU reference environment:
+python -m pip install -r configs/tabular/environment.cpu.lock.txt && python -m pip install --no-deps -e .
 
 # Full ML install: install PyTorch for your CPU/CUDA platform first, then:
 python -m pip install -e ".[ml,dev]"
