@@ -1,7 +1,20 @@
 """Elliptic feature-set definitions, selection, and provenance validation.
 
-Supports both ``local_only`` (93 local features) and ``local_plus_aggregated``
-(165 total features). See docs/dataset.md and docs/data_leakage.md for caveats.
+Supports both ``local_only`` (93 features, ``0:93``) and ``local_plus_aggregated``
+(165 total features, ``0:165``) under Track A (Released-Data Archival Benchmark).
+
+Provenance summary (Milestone 3.9 audit; see docs/DATA_PROVENANCE.md):
+- ``feature_1..feature_21`` (21): basic transaction features (18 recovered, 3 unresolved:
+  ``feature_3, 7, 15``).
+- ``feature_22..feature_93`` (72): address-level lifetime statistics computed at fixed
+  observation block ``575,059`` (Safar et al., 2026) — present in both feature sets.
+- ``feature_94..feature_129`` (36): predecessor (input) 1-hop aggregates (30 recovered,
+  6 unresolved: ``feature_112..117``).
+- ``feature_130..feature_165`` (36): successor (spending) 1-hop aggregates (30 recovered,
+  6 unresolved: ``feature_148..153``), including spends outside the released graph.
+- Upstream whole-release z-scoring was applied across all 49 time steps prior to release.
+
+See docs/DATA_PROVENANCE.md, docs/BENCHMARK_LIMITATIONS.md, and docs/data_leakage.md.
 """
 
 from __future__ import annotations
@@ -25,17 +38,22 @@ FEATURE_SET_DIMS: dict[FeatureSet, int] = {
 
 FEATURE_SET_NOTES: dict[FeatureSet, str] = {
     "local_only": (
-        "93 local numerical transaction features (feature_1..feature_93). Excludes the "
-        "72 precomputed 1-hop neighborhood aggregates. Still subject to the released "
-        "dataset's prior normalization provenance and snapshot-level framing."
+        "93 numerical features (feature_1..feature_93): 21 basic transaction features "
+        "(18 recovered, 3 unresolved: feature_3, 7, 15) plus 72 address-level statistics "
+        "(feature_22..feature_93) computed at fixed observation block 575,059, with "
+        "upstream whole-release standardization. Excludes the 72 precomputed 1-hop "
+        "neighborhood aggregates, but does not satisfy transaction-arrival or historical "
+        "snapshot-close causality (Track A release-era retrospective archival benchmark)."
     ),
     "local_plus_aggregated": (
-        "165 numerical features: 93 local features plus 72 precomputed 1-hop "
-        "neighborhood aggregates (feature_94..feature_165). The 72 neighborhood "
-        "features may include downstream transaction information within the same "
-        "time-step snapshot; chronological splitting alone does not eliminate "
-        "transaction-level temporal leakage (retrospective snapshot classification, "
-        "not real-time transaction scoring)."
+        "165 numerical features: the 93 local_only features (including fixed-block "
+        "575,059 address statistics in feature_22..feature_93) plus 72 precomputed 1-hop "
+        "neighborhood aggregates comprising 36 predecessor aggregates "
+        "(feature_94..feature_129; 6 unresolved) and 36 downstream successor aggregates "
+        "(feature_130..feature_165; 6 unresolved, including spends outside the released "
+        "graph), with upstream whole-release standardization. Chronological splitting "
+        "alone does not eliminate temporal leakage (Track A release-era retrospective "
+        "archival benchmark, not real-time or historical snapshot-close scoring)."
     ),
 }
 

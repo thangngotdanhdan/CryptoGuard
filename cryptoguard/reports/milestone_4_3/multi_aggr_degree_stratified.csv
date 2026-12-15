@@ -1,0 +1,96 @@
+task,variant_id,label,degree_bucket,n_val,n_pos,val_ap
+transaction,C1_mean_param_matched,MEAN (param-matched h=94),deg_0,1052,139,0.6429845351793136
+transaction,C1_mean_param_matched,MEAN (param-matched h=94),deg_1,2039,435,0.7118712688501736
+transaction,C1_mean_param_matched,MEAN (param-matched h=94),deg_2_5,239,11,0.05019200102657586
+transaction,C1_mean_param_matched,MEAN (param-matched h=94),deg_6_20,126,1,0.008849557522123894
+transaction,C1_mean_param_matched,MEAN (param-matched h=94),deg_gt_20,57,5,0.05977550812540201
+transaction,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_0,1052,139,0.5465506120277656
+transaction,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_1,2039,435,0.4169401906819362
+transaction,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_2_5,239,11,0.06009207037426152
+transaction,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_6_20,126,1,0.017543859649122806
+transaction,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_gt_20,57,5,0.07878163231104407
+transaction,C3_dir_sum_mean_max_logdeg,Dir: SUM(log) + MEAN + MAX,deg_0,1052,139,0.8325544853085587
+transaction,C3_dir_sum_mean_max_logdeg,Dir: SUM(log) + MEAN + MAX,deg_1,2039,435,0.7220930551719423
+transaction,C3_dir_sum_mean_max_logdeg,Dir: SUM(log) + MEAN + MAX,deg_2_5,239,11,0.092643201426025
+transaction,C3_dir_sum_mean_max_logdeg,Dir: SUM(log) + MEAN + MAX,deg_6_20,126,1,0.016666666666666666
+transaction,C3_dir_sum_mean_max_logdeg,Dir: SUM(log) + MEAN + MAX,deg_gt_20,57,5,0.49657894736842106
+transaction,V2_sum_raw,SUM (raw),deg_0,1052,139,0.6043885674437666
+transaction,V2_sum_raw,SUM (raw),deg_1,2039,435,0.48939234191117903
+transaction,V2_sum_raw,SUM (raw),deg_2_5,239,11,0.10665280488455045
+transaction,V2_sum_raw,SUM (raw),deg_6_20,126,1,0.012658227848101266
+transaction,V2_sum_raw,SUM (raw),deg_gt_20,57,5,0.069616639759352
+transaction,V2s_sum_logdeg,SUM (log-deg),deg_0,1052,139,0.6050286322672893
+transaction,V2s_sum_logdeg,SUM (log-deg),deg_1,2039,435,0.5085555488070376
+transaction,V2s_sum_logdeg,SUM (log-deg),deg_2_5,239,11,0.13355205461749356
+transaction,V2s_sum_logdeg,SUM (log-deg),deg_6_20,126,1,0.009345794392523364
+transaction,V2s_sum_logdeg,SUM (log-deg),deg_gt_20,57,5,0.0653719605893519
+transaction,V3_max,MAX,deg_0,1052,139,0.6069136266567462
+transaction,V3_max,MAX,deg_1,2039,435,0.4898952830038503
+transaction,V3_max,MAX,deg_2_5,239,11,0.0983543151115615
+transaction,V3_max,MAX,deg_6_20,126,1,0.010309278350515464
+transaction,V3_max,MAX,deg_gt_20,57,5,0.07515389812814957
+transaction,V4_mean_max,MEAN + MAX,deg_0,1052,139,0.6012065954583568
+transaction,V4_mean_max,MEAN + MAX,deg_1,2039,435,0.44635898718371203
+transaction,V4_mean_max,MEAN + MAX,deg_2_5,239,11,0.10434591270103483
+transaction,V4_mean_max,MEAN + MAX,deg_6_20,126,1,0.013333333333333334
+transaction,V4_mean_max,MEAN + MAX,deg_gt_20,57,5,0.09055049088359046
+transaction,V5_sum_mean_raw,SUM + MEAN (raw),deg_0,1052,139,0.6018822500561035
+transaction,V5_sum_mean_raw,SUM + MEAN (raw),deg_1,2039,435,0.43421614424436283
+transaction,V5_sum_mean_raw,SUM + MEAN (raw),deg_2_5,239,11,0.10128643587967448
+transaction,V5_sum_mean_raw,SUM + MEAN (raw),deg_6_20,126,1,0.024390243902439025
+transaction,V5_sum_mean_raw,SUM + MEAN (raw),deg_gt_20,57,5,0.06626127892078537
+transaction,V6_sum_max_raw,SUM + MAX (raw),deg_0,1052,139,0.8072497189573603
+transaction,V6_sum_max_raw,SUM + MAX (raw),deg_1,2039,435,0.6905517202915343
+transaction,V6_sum_max_raw,SUM + MAX (raw),deg_2_5,239,11,0.062379513685483536
+transaction,V6_sum_max_raw,SUM + MAX (raw),deg_6_20,126,1,0.011235955056179775
+transaction,V6_sum_max_raw,SUM + MAX (raw),deg_gt_20,57,5,0.32749615975422425
+transaction,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_0,1052,139,0.5454743725497163
+transaction,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_1,2039,435,0.41459580048699224
+transaction,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_2_5,239,11,0.06578664579426893
+transaction,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_6_20,126,1,0.02857142857142857
+transaction,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_gt_20,57,5,0.06720073292339526
+address,C1_mean_param_matched,MEAN (param-matched h=94),deg_0,7230,249,0.034518800576495236
+address,C1_mean_param_matched,MEAN (param-matched h=94),deg_1,6319,923,0.6023190066037619
+address,C1_mean_param_matched,MEAN (param-matched h=94),deg_2_5,2034,446,0.5671489555322398
+address,C1_mean_param_matched,MEAN (param-matched h=94),deg_6_20,1784,125,0.4830271838874763
+address,C1_mean_param_matched,MEAN (param-matched h=94),deg_gt_20,2923,10,0.4439430679144976
+address,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_0,7230,249,0.03450896144387336
+address,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_1,6319,923,0.6186529587827573
+address,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_2_5,2034,446,0.5423717862478568
+address,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_6_20,1784,125,0.4442718903273378
+address,C2_sum_mean_max_logdeg,SUM(log) + MEAN + MAX,deg_gt_20,2923,10,0.8398785425101215
+address,V2_sum_raw,SUM (raw),deg_0,7230,249,0.03416692609798911
+address,V2_sum_raw,SUM (raw),deg_1,6319,923,0.6129861238012206
+address,V2_sum_raw,SUM (raw),deg_2_5,2034,446,0.5653220890310211
+address,V2_sum_raw,SUM (raw),deg_6_20,1784,125,0.46058318570031354
+address,V2_sum_raw,SUM (raw),deg_gt_20,2923,10,0.26489533206444976
+address,V2s_sum_logdeg,SUM (log-deg),deg_0,7230,249,0.034166906826606176
+address,V2s_sum_logdeg,SUM (log-deg),deg_1,6319,923,0.620261773130325
+address,V2s_sum_logdeg,SUM (log-deg),deg_2_5,2034,446,0.5642141205775008
+address,V2s_sum_logdeg,SUM (log-deg),deg_6_20,1784,125,0.477581870829124
+address,V2s_sum_logdeg,SUM (log-deg),deg_gt_20,2923,10,0.460671750604513
+address,V3_max,MAX,deg_0,7230,249,0.03416692609798911
+address,V3_max,MAX,deg_1,6319,923,0.6061593407095384
+address,V3_max,MAX,deg_2_5,2034,446,0.5597542483396879
+address,V3_max,MAX,deg_6_20,1784,125,0.4680670217322083
+address,V3_max,MAX,deg_gt_20,2923,10,0.5220929601240699
+address,V4_mean_max,MEAN + MAX,deg_0,7230,249,0.03450896144387336
+address,V4_mean_max,MEAN + MAX,deg_1,6319,923,0.6215815621417111
+address,V4_mean_max,MEAN + MAX,deg_2_5,2034,446,0.558351282543905
+address,V4_mean_max,MEAN + MAX,deg_6_20,1784,125,0.447382562415477
+address,V4_mean_max,MEAN + MAX,deg_gt_20,2923,10,0.49054520998097184
+address,V5_sum_mean_logdeg,SUM(log) + MEAN,deg_0,7230,249,0.03450896144387336
+address,V5_sum_mean_logdeg,SUM(log) + MEAN,deg_1,6319,923,0.6193733572911974
+address,V5_sum_mean_logdeg,SUM(log) + MEAN,deg_2_5,2034,446,0.5609968715800605
+address,V5_sum_mean_logdeg,SUM(log) + MEAN,deg_6_20,1784,125,0.49008126798396673
+address,V5_sum_mean_logdeg,SUM(log) + MEAN,deg_gt_20,2923,10,0.4422823507035906
+address,V6_sum_max_logdeg,SUM(log) + MAX,deg_0,7230,249,0.0345187427782048
+address,V6_sum_max_logdeg,SUM(log) + MAX,deg_1,6319,923,0.610829354233588
+address,V6_sum_max_logdeg,SUM(log) + MAX,deg_2_5,2034,446,0.554055274554183
+address,V6_sum_max_logdeg,SUM(log) + MAX,deg_6_20,1784,125,0.4431567062057073
+address,V6_sum_max_logdeg,SUM(log) + MAX,deg_gt_20,2923,10,0.6768338921825818
+address,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_0,7230,249,0.03415266946562248
+address,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_1,6319,923,0.6183936727293052
+address,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_2_5,2034,446,0.5505608685625384
+address,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_6_20,1784,125,0.4416683113514083
+address,V7_sum_mean_max_raw,SUM + MEAN + MAX (raw),deg_gt_20,2923,10,0.5157790616246498

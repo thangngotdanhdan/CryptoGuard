@@ -2,6 +2,17 @@
 
 from __future__ import annotations
 
+from cryptoguard.training.gnn_trainer import (
+    DEFAULT_GNN_SEED,
+    GNN_ARTIFACT_SCHEMA_VERSION,
+    GNNExperimentRun,
+    GNNTrainingConfig,
+    load_gnn_config,
+    resolve_device,
+    seed_everything,
+    train_and_validate_gnn,
+    verify_saved_gnn_reload,
+)
 from cryptoguard.training.tabular_trainer import (
     ARTIFACT_SCHEMA_VERSION,
     DEFAULT_PREDICTION_ATOL,
@@ -25,21 +36,30 @@ from cryptoguard.training.tabular_trainer import (
 
 __all__ = [
     "ARTIFACT_SCHEMA_VERSION",
+    "DEFAULT_GNN_SEED",
     "DEFAULT_PREDICTION_ATOL",
+    "GNN_ARTIFACT_SCHEMA_VERSION",
     "REFERENCE_THRESHOLD",
     "SUPPORTED_SELECTION_METRICS",
     "ExperimentType",
+    "GNNExperimentRun",
+    "GNNTrainingConfig",
     "TabularExperimentRun",
     "TabularTrainValData",
     "TabularTuningSummary",
     "collect_runtime_environment",
+    "load_gnn_config",
     "load_tabular_config",
     "load_validated_tabular_artifact",
     "prepare_tabular_train_val_data",
+    "resolve_device",
     "resolve_tabular_hyperparams",
     "run_controlled_ablation",
+    "seed_everything",
     "sha256_text_normalized",
+    "train_and_validate_gnn",
     "train_and_validate_tabular",
     "tune_tabular_model",
+    "verify_saved_gnn_reload",
     "verify_saved_model_reload",
 ]

@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-15T05:18:49.994089+00:00",
+  "graph_policy": "timestamped_addr_projection",
+  "max_time_step_materialized": 34,
+  "projection_fingerprint_sha256": "19e145a8f27f48522cfab6bd10418019004f58d4bca780fa1eb42aa5be5f0e29",
+  "sampling_protocol": {
+    "train_batch_size": 1024,
+    "train_fanouts": [
+      15,
+      10
+    ],
+    "validation_inference": "exact_full_historical_per_cutoff_30_to_34",
+    "degree_estimator_note": "During A2 training, SUM and log-deg SUM compute degree from the sampled mini-batch edge index (first-hop incoming degree <= 15 for targets, second-hop <= 10 for sampled 1-hop context nodes). During exact validation, degree is computed from the complete eligible historical neighborhood at cutoff c (steps 30..34)."
+  },
+  "validation_targets_combined_30_34": {
+    "total_targets": 20290,
+    "total_positives": 1753,
+    "positive_prevalence": 0.08639724001971415,
+    "incoming_degree": {
+      "count": 20290,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 34.0,
+      "p95": 40.0,
+      "p99": 52.0,
+      "max": 557,
+      "mean": 7.1996057171020205,
+      "count_gt_fanout15": 3355,
+      "fraction_gt_fanout15": 0.165352390340069
+    },
+    "outgoing_degree": {
+      "count": 20290,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 2.0,
+      "p95": 4.0,
+      "p99": 72.0,
+      "max": 4518,
+      "mean": 6.636964021685559,
+      "count_gt_fanout15": 559,
+      "fraction_gt_fanout15": 0.0275505174963036
+    },
+    "incoming_degree_buckets": [
+      {
+        "degree_bucket": "deg_0",
+        "n_val": 7230,
+        "n_pos": 249,
+        "positive_prevalence": 0.03443983402489627
+      },
+      {
+        "degree_bucket": "deg_1",
+        "n_val": 6319,
+        "n_pos": 923,
+        "positive_prevalence": 0.14606741573033707
+      },
+      {
+        "degree_bucket": "deg_2_5",
+        "n_val": 2034,
+        "n_pos": 446,
+        "positive_prevalence": 0.2192723697148476
+      },
+      {
+        "degree_bucket": "deg_6_20",
+        "n_val": 1784,
+        "n_pos": 125,
+        "positive_prevalence": 0.07006726457399103
+      },
+      {
+        "degree_bucket": "deg_gt_20",
+        "n_val": 2923,
+        "n_pos": 10,
+        "positive_prevalence": 0.0034211426616489907
+      }
+    ]
+  },
+  "validation_per_step": [
+    {
+      "cutoff_step": 30,
+      "active_nodes": 482733,
+      "eligible_directed_edges": 1456954,
+      "validation_targets": 2517,
+      "validation_positives": 131,
+      "target_in_degree": {
+        "count": 2517,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 3.0,
+        "p95": 8.0,
+        "p99": 14.0,
+        "max": 498,
+        "mean": 1.5137067938021453,
+        "count_gt_fanout15": 25,
+        "fraction_gt_fanout15": 0.009932459276916964
+      },
+      "target_out_degree": {
+        "count": 2517,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 19.0,
+        "max": 84,
+        "mean": 1.7659912594358362,
+        "count_gt_fanout15": 35,
+        "fraction_gt_fanout15": 0.013905442987683751
+      },
+      "context_all_active_in_degree": {
+        "count": 480216,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 8.0,
+        "p95": 13.0,
+        "p99": 27.0,
+        "max": 5019,
+        "mean": 3.026021623602712,
+        "count_gt_fanout15": 19401,
+        "fraction_gt_fanout15": 0.040400569743615375
+      },
+      "context_all_active_out_degree": {
+        "count": 480216,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 6.0,
+        "p99": 21.0,
+        "max": 17906,
+        "mean": 3.0246993019807755,
+        "count_gt_fanout15": 15904,
+        "fraction_gt_fanout15": 0.03311843003981542
+      },
+      "context_1hop_incoming_senders_count": 1572,
+      "context_1hop_incoming_senders_in_degree": {
+        "count": 1572,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 4.0,
+        "p99": 45.3799999999992,
+        "max": 3868,
+        "mean": 7.2849872773536894,
+        "count_gt_fanout15": 36,
+        "fraction_gt_fanout15": 0.022900763358778626
+      },
+      "context_1hop_incoming_senders_out_degree": {
+        "count": 1572,
+        "min": 1,
+        "p50": 2.0,
+        "p90": 4.0,
+        "p95": 16.0,
+        "p99": 79.15999999999985,
+        "max": 711,
+        "mean": 7.847964376590331,
+        "count_gt_fanout15": 102,
+        "fraction_gt_fanout15": 0.0648854961832061
+      }
+    },
+    {
+      "cutoff_step": 31,
+      "active_nodes": 495199,
+      "eligible_directed_edges": 1483764,
+      "validation_targets": 4284,
+      "validation_positives": 139,
+      "target_in_degree": {
+        "count": 4284,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 5.0,
+        "p95": 9.0,
+        "p99": 31.0,
+        "max": 557,
+        "mean": 2.5100373482726424,
+        "count_gt_fanout15": 86,
+        "fraction_gt_fanout15": 0.020074696545284782
+      },
+      "target_out_degree": {
+        "count": 4284,
+        "min": 0,
+        "p50": 2.0,
+        "p90": 2.0,
+        "p95": 7.0,
+        "p99": 37.0,
+        "max": 76,
+        "mean": 2.527310924369748,
+        "count_gt_fanout15": 111,
+        "fraction_gt_fanout15": 0.025910364145658265
+      },
+      "context_all_active_in_degree": {
+        "count": 490915,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 7.0,
+        "p95": 13.0,
+        "p99": 27.0,
+        "max": 5019,
+        "mean": 3.0005418453296397,
+        "count_gt_fanout15": 19507,
+        "fraction_gt_fanout15": 0.03973600317773953
+      },
+      "context_all_active_out_degree": {
+        "count": 490915,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 6.0,
+        "p99": 21.0,
+        "max": 17906,
+        "mean": 3.000391106403349,
+        "count_gt_fanout15": 16060,
+        "fraction_gt_fanout15": 0.03271442103011723
+      },
+      "context_1hop_incoming_senders_count": 3443,
+      "context_1hop_incoming_senders_in_degree": {
+        "count": 3443,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 4.0,
+        "p99": 17.0,
+        "max": 3884,
+        "mean": 3.042114435085681,
+        "count_gt_fanout15": 65,
+        "fraction_gt_fanout15": 0.01887888469358118
+      },
+      "context_1hop_incoming_senders_out_degree": {
+        "count": 3443,
+        "min": 1,
+        "p50": 2.0,
+        "p90": 6.0,
+        "p95": 13.0,
+        "p99": 60.0,
+        "max": 1016,
+        "mean": 5.866686029625327,
+        "count_gt_fanout15": 190,
+        "fraction_gt_fanout15": 0.055184432181237295
+      }
+    },
+    {
+      "cutoff_step": 32,
+      "active_nodes": 509931,
+      "eligible_directed_edges": 1526244,
+      "validation_targets": 4487,
+      "validation_positives": 764,
+      "target_in_degree": {
+        "count": 4487,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 5.0,
+        "p95": 10.0,
+        "p99": 32.0,
+        "max": 306,
+        "mean": 2.2970804546467574,
+        "count_gt_fanout15": 113,
+        "fraction_gt_fanout15": 0.02518386449743704
+      },
+      "target_out_degree": {
+        "count": 4487,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 2.0,
+        "p95": 5.0,
+        "p99": 19.0,
+        "max": 37,
+        "mean": 1.7341207934031646,
+        "count_gt_fanout15": 84,
+        "fraction_gt_fanout15": 0.0187207488299532
+      },
+      "context_all_active_in_degree": {
+        "count": 505444,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 7.0,
+        "p95": 13.0,
+        "p99": 27.0,
+        "max": 5019,
+        "mean": 2.999218508875365,
+        "count_gt_fanout15": 20284,
+        "fraction_gt_fanout15": 0.04013105309391347
+      },
+      "context_all_active_out_degree": {
+        "count": 505444,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 6.0,
+        "p99": 21.0,
+        "max": 17906,
+        "mean": 3.0042160951559422,
+        "count_gt_fanout15": 16343,
+        "fraction_gt_fanout15": 0.032333947974454144
+      },
+      "context_1hop_incoming_senders_count": 4580,
+      "context_1hop_incoming_senders_in_degree": {
+        "count": 4580,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 4.0,
+        "p95": 8.0,
+        "p99": 27.420000000000073,
+        "max": 3958,
+        "mean": 3.403056768558952,
+        "count_gt_fanout15": 180,
+        "fraction_gt_fanout15": 0.039301310043668124
+      },
+      "context_1hop_incoming_senders_out_degree": {
+        "count": 4580,
+        "min": 1,
+        "p50": 2.0,
+        "p90": 4.0,
+        "p95": 9.0,
+        "p99": 26.210000000000036,
+        "max": 1107,
+        "mean": 4.071834061135371,
+        "count_gt_fanout15": 206,
+        "fraction_gt_fanout15": 0.044978165938864625
+      }
+    },
+    {
+      "cutoff_step": 33,
+      "active_nodes": 521595,
+      "eligible_directed_edges": 1714679,
+      "validation_targets": 5430,
+      "validation_positives": 271,
+      "target_in_degree": {
+        "count": 5430,
+        "min": 0,
+        "p50": 22.0,
+        "p90": 42.0,
+        "p95": 46.0,
+        "p99": 52.0,
+        "max": 188,
+        "mean": 21.05303867403315,
+        "count_gt_fanout15": 3093,
+        "fraction_gt_fanout15": 0.5696132596685083
+      },
+      "target_out_degree": {
+        "count": 5430,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 4.0,
+        "p99": 502.0,
+        "max": 4518,
+        "mean": 19.802946593001842,
+        "count_gt_fanout15": 232,
+        "fraction_gt_fanout15": 0.0427255985267035
+      },
+      "context_all_active_in_degree": {
+        "count": 516165,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 8.0,
+        "p95": 13.0,
+        "p99": 31.0,
+        "max": 5019,
+        "mean": 3.1004833725649745,
+        "count_gt_fanout15": 21671,
+        "fraction_gt_fanout15": 0.041984636695630274
+      },
+      "context_all_active_out_degree": {
+        "count": 516165,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 6.0,
+        "p99": 21.0,
+        "max": 17906,
+        "mean": 3.113634206116261,
+        "count_gt_fanout15": 16567,
+        "fraction_gt_fanout15": 0.032096325787296695
+      },
+      "context_1hop_incoming_senders_count": 1716,
+      "context_1hop_incoming_senders_in_degree": {
+        "count": 1716,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 34.0,
+        "p95": 46.0,
+        "p99": 55.0,
+        "max": 772,
+        "mean": 7.054778554778554,
+        "count_gt_fanout15": 281,
+        "fraction_gt_fanout15": 0.16375291375291376
+      },
+      "context_1hop_incoming_senders_out_degree": {
+        "count": 1716,
+        "min": 1,
+        "p50": 2.0,
+        "p90": 251.0,
+        "p95": 530.25,
+        "p99": 2008.0,
+        "max": 4518,
+        "mean": 107.34615384615384,
+        "count_gt_fanout15": 365,
+        "fraction_gt_fanout15": 0.2127039627039627
+      }
+    },
+    {
+      "cutoff_step": 34,
+      "active_nodes": 530840,
+      "eligible_directed_edges": 1733646,
+      "validation_targets": 3572,
+      "validation_positives": 448,
+      "target_in_degree": {
+        "count": 3572,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 4.0,
+        "p95": 7.0,
+        "p99": 16.289999999999964,
+        "max": 142,
+        "mean": 1.929451287793953,
+        "count_gt_fanout15": 38,
+        "fraction_gt_fanout15": 0.010638297872340425
+      },
+      "target_out_degree": {
+        "count": 3572,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 25.0,
+        "max": 58,
+        "mean": 1.1424972004479284,
+        "count_gt_fanout15": 97,
+        "fraction_gt_fanout15": 0.02715565509518477
+      },
+      "context_all_active_in_degree": {
+        "count": 527268,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 8.0,
+        "p95": 15.0,
+        "p99": 38.0,
+        "max": 5019,
+        "mean": 3.2749076371029533,
+        "count_gt_fanout15": 24897,
+        "fraction_gt_fanout15": 0.047218871617469675
+      },
+      "context_all_active_out_degree": {
+        "count": 527268,
+        "min": 0,
+        "p50": 0.0,
+        "p90": 2.0,
+        "p95": 6.0,
+        "p99": 22.0,
+        "max": 19624,
+        "mean": 3.280238891796961,
+        "count_gt_fanout15": 16936,
+        "fraction_gt_fanout15": 0.03212028797499564
+      },
+      "context_1hop_incoming_senders_count": 1965,
+      "context_1hop_incoming_senders_in_degree": {
+        "count": 1965,
+        "min": 0,
+        "p50": 1.0,
+        "p90": 5.0,
+        "p95": 9.0,
+        "p99": 19.0,
+        "max": 1026,
+        "mean": 2.978625954198473,
+        "count_gt_fanout15": 60,
+        "fraction_gt_fanout15": 0.030534351145038167
+      },
+      "context_1hop_incoming_senders_out_degree": {
+        "count": 1965,
+        "min": 1,
+        "p50": 2.0,
+        "p90": 7.600000000000136,
+        "p95": 25.0,
+        "p99": 51.0,
+        "max": 19624,
+        "mean": 16.40356234096692,
+        "count_gt_fanout15": 174,
+        "fraction_gt_fanout15": 0.08854961832061069
+      }
+    }
+  ],
+  "validation_context_nodes_summary": {
+    "max_active_context_incoming_degree_30_34": 5019,
+    "max_active_context_outgoing_degree_30_34": 19624,
+    "one_hop_incoming_senders_combined_in_degree": {
+      "count": 13276,
+      "min": 0,
+      "p50": 0.0,
+      "p90": 4.0,
+      "p95": 10.0,
+      "p99": 46.0,
+      "max": 3958,
+      "mean": 4.178291654112685,
+      "count_gt_fanout15": 622,
+      "fraction_gt_fanout15": 0.04685146128351913
+    },
+    "one_hop_incoming_senders_combined_out_degree": {
+      "count": 13276,
+      "min": 1,
+      "p50": 2.0,
+      "p90": 6.0,
+      "p95": 24.25,
+      "p99": 502.0,
+      "max": 19624,
+      "mean": 20.158481470322386,
+      "count_gt_fanout15": 1037,
+      "fraction_gt_fanout15": 0.07811087677011148
+    }
+  },
+  "train_targets_1_29_full_vs_sampled": {
+    "total_labeled_train_targets": 152613,
+    "full_historical_incoming_degree": {
+      "count": 152613,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 10.0,
+      "p95": 13.0,
+      "p99": 38.0,
+      "max": 653,
+      "mean": 3.7742918362131666,
+      "count_gt_fanout15": 6242,
+      "fraction_gt_fanout15": 0.040900840688538984
+    },
+    "sampled_epoch1_seed42_target_incoming_degree": {
+      "count": 152613,
+      "min": 0,
+      "p50": 1.0,
+      "p90": 10.0,
+      "p95": 13.0,
+      "p99": 15.0,
+      "max": 15,
+      "mean": 3.1401715450191006,
+      "count_gt_fanout15": 0,
+      "fraction_gt_fanout15": 0.0
+    },
+    "sampled_epoch1_seed42_context_incoming_degree": {
+      "count": 181598,
+      "min": 0,
+      "p50": 0.0,
+      "p90": 2.0,
+      "p95": 6.0,
+      "p99": 10.0,
+      "max": 10,
+      "mean": 0.800691637573101,
+      "count_gt_fanout15": 0,
+      "fraction_gt_fanout15": 0.0
+    }
+  },
+  "clarification_of_13107_figure": {
+    "tx_idx_4_time_step": 1,
+    "tx_idx_4_unique_inputs": 1,
+    "tx_idx_4_unique_outputs": 13107,
+    "tx_idx_4_projected_pairs": 13107,
+    "tx_idx_90604_time_step": 21,
+    "tx_idx_90604_unique_inputs": 45,
+    "tx_idx_90604_unique_outputs": 501,
+    "tx_idx_90604_projected_pairs": 22545,
+    "total_transactions_in_release": 203769,
+    "scientific_correction": "13,107 is the projected address-pair count (1 input x 13,107 outputs) of a single step-1 transaction (tx_idx=4), NOT an A2 validation target incoming degree. Each of those 13,107 output addresses receives 1 incoming edge from that single input address (while that single input address has large outgoing degree). The true maximum A2 validation target incoming degree across steps 30..34 is 557, with 3,355 / 20,290 (16.54%) validation targets exceeding the first-hop training fanout of 15."
+  }
+}

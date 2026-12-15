@@ -1,0 +1,33 @@
+# Milestone 3.1 — GCN Baseline Reference Configuration
+# Validation-only workflow: held-out test split (time steps 35-49) is strictly untouched.
+# Formal hyperparameter sweeps and architecture/activation/direction ablations are deferred to M3.2+.
+
+experiment:
+  name: milestone_3_1_gcn_baseline
+  seed: 42
+  data_dir: data/raw/elliptic
+  output_dir: experiments/gnn
+  feature_set: local_only
+  fit_scope: train_time
+  edge_direction: undirected
+  device: auto
+
+split:
+  train_end: 29
+  val_end: 34
+  test_end: 49
+
+model:
+  name: gcn
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.3
+  activation: relu
+  prelu_init: 0.25
+
+training:
+  lr: 0.001
+  weight_decay: 0.0005
+  max_epochs: 200
+  patience: 20
+  pos_weight: none

@@ -1,0 +1,40 @@
+# Milestone 3.3 — Multi-Head Graph Attention Network (GAT) Reference Configuration
+# Validation-only workflow: held-out test split (time steps 35-49) is strictly untouched.
+# Hidden dimension (64) is total concatenated embedding dimension (4 heads x 16 per head).
+
+experiment:
+  name: milestone_3_3_gat_baseline
+  seed: 42
+  data_dir: data/raw/elliptic
+  output_dir: experiments/gnn
+  feature_set: local_only
+  fit_scope: train_time
+  edge_direction: undirected
+  device: auto
+
+split:
+  train_end: 29
+  val_end: 34
+  test_end: 49
+
+model:
+  name: gat
+  hidden_dim: 64
+  num_layers: 2
+  heads: 4
+  out_heads: 1
+  dropout: 0.3
+  attention_dropout: 0.0
+  negative_slope: 0.2
+  activation: relu
+  prelu_init: 0.25
+  add_self_loops: true
+  classifier_head: attention
+  root_connection: none
+
+training:
+  lr: 0.001
+  weight_decay: 0.0005
+  max_epochs: 1000
+  patience: 50
+  pos_weight: none

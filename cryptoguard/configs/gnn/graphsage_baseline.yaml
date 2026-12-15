@@ -1,0 +1,34 @@
+ # Milestone 3.2 — GraphSAGE Reference Configuration (Mean, MLP-Mean, MLP-Max, and LSTM)
+# Validation-only workflow: held-out test split (time steps 35-49) is strictly untouched.
+# Use `--aggregation mean` (default), `mlp_mean`, `pooling` (`--pool-hidden-dim 64`), or `lstm`.
+
+experiment:
+  name: milestone_3_2_graphsage_baseline
+  seed: 42
+  data_dir: data/raw/elliptic
+  output_dir: experiments/gnn
+  feature_set: local_only
+  fit_scope: train_time
+  edge_direction: undirected
+  device: auto
+
+split:
+  train_end: 29
+  val_end: 34
+  test_end: 49
+
+model:
+  name: graphsage
+  aggregation: mean
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.3
+  activation: relu
+  prelu_init: 0.25
+
+training:
+  lr: 0.001
+  weight_decay: 0.0005
+  max_epochs: 200
+  patience: 20
+  pos_weight: none
