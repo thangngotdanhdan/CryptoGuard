@@ -1,0 +1,612 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-15T13:34:17.041826+00:00",
+  "git_checkpoint_sha": "c15cf4afc847b210a269bf6e44cbf04b633efee9",
+  "source_code_fingerprint": "e4cd84c4259f7eb7e63eb7e29dbb16abcacd35e5752186762875efa3595ace14",
+  "total_runs_planned": 15,
+  "total_runs_completed": 15,
+  "total_runs_failed": 0,
+  "test_set_evaluated": false,
+  "protected_artifact_verification": {
+    "track_a": {
+      "passed": true,
+      "output": "Integrity verification: PASS | matched=1555/1555 | missing=0 | mismatched=0"
+    },
+    "elliptic_pp_raw": {
+      "matched": 8,
+      "total": 8,
+      "passed": true
+    },
+    "m43_original": {
+      "manifests": 18,
+      "matched": 144,
+      "total": 144,
+      "passed": true
+    },
+    "legacy_19": {
+      "matched": 76,
+      "total": 76,
+      "actual_files": 76,
+      "passed": true
+    },
+    "heldout_prediction_files": [],
+    "zero_heldout": true
+  },
+  "checkpoint_replay_summary": {
+    "runs_replayed": 15,
+    "max_abs_prob_diff": 5.960464477539063e-08,
+    "max_ap_diff": 6.680588966467838e-07
+  },
+  "confirmation_runs": [
+    {
+      "variant_id": "V1_mean",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "cf379e2b3bab01c687c816726723e1a3ee3e30aa041c4a210d8e9cf17973c05d",
+      "checkpoint_sha256": "6749b7822f1a24c916d7fc9b5dc5f2c7d3e46c5b89e765ca4df9132008212d0c",
+      "predictions_sha256": "37a569795a80a8dcfeba742246b73a5632acda7f451055efdb721a3b5e4f3e02",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/artifact_manifest.json": {
+          "sha256": "bc96cee11194d3f7b6a527ec48d95f2e3ef66a47a85ca098d5e9dd8372a907c4",
+          "size_bytes": 2838
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/config.json": {
+          "sha256": "7dc605f4de2bd1178277d23e0d33edee5abacba10250808e4727dd997552b168",
+          "size_bytes": 12539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/model.pt": {
+          "sha256": "6749b7822f1a24c916d7fc9b5dc5f2c7d3e46c5b89e765ca4df9132008212d0c",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/summary.json": {
+          "sha256": "694d6b36edca6cd8feac9533541d3631abce9bf631bacefcbb93fe49949f23b8",
+          "size_bytes": 3257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/training_history.csv": {
+          "sha256": "846342e91db2d6d1ee05639f82dbb3ca8bd70f31a11417f180342c0ff5311a1d",
+          "size_bytes": 5094
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/validation_predictions.csv": {
+          "sha256": "37a569795a80a8dcfeba742246b73a5632acda7f451055efdb721a3b5e4f3e02",
+          "size_bytes": 1294289
+        }
+      }
+    },
+    {
+      "variant_id": "V1_mean",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "6d05f6aebfd4f35d80128d21e60245642b3a85997057885ff28b6d3fa0b3a9ad",
+      "checkpoint_sha256": "cbfbf20e69ce6505db3165835dda674e84e89ac4bce142c653fef1bc94c87613",
+      "predictions_sha256": "c59621b75142170a9aa361ae0ac8b078aeac495b899cf115c7d353f9ece9ca6f",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/artifact_manifest.json": {
+          "sha256": "5801f5ed8fabfc778f1cbf140367509d62466e50196b6a491779ecb034a984c9",
+          "size_bytes": 2839
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/config.json": {
+          "sha256": "42c8651d6ce2e060c7c692c49f81d3f956f0def4d61bf708a912ed119ed0a682",
+          "size_bytes": 12540
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/model.pt": {
+          "sha256": "cbfbf20e69ce6505db3165835dda674e84e89ac4bce142c653fef1bc94c87613",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/summary.json": {
+          "sha256": "de9022472c32dad35bba484b5efb2bfe920a0d62fac61bd4beabd01490f44b19",
+          "size_bytes": 3259
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/training_history.csv": {
+          "sha256": "b24d70a6731c8c109fc9d3565c0b9b12f89346eb31b2133ccc270ae28dffe75d",
+          "size_bytes": 5866
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/validation_predictions.csv": {
+          "sha256": "c59621b75142170a9aa361ae0ac8b078aeac495b899cf115c7d353f9ece9ca6f",
+          "size_bytes": 1300580
+        }
+      }
+    },
+    {
+      "variant_id": "V1_mean",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "43d7fa4cb80d7635195703dd089686ab6e19944bbd3863cb8539027d3b713479",
+      "checkpoint_sha256": "36e707ddeaa3dcf515b9d37aa803380b211105caf46974defcbf1017b975cf34",
+      "predictions_sha256": "21df2dbfe99b0a6b1ae7dfc2d129829437d6301fe4beabf86bac97215d28b99e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/artifact_manifest.json": {
+          "sha256": "ca86448e3294148c2ef0efbb012b57e4f6dee06aa54b1e428a51d7628f975dc5",
+          "size_bytes": 2840
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/config.json": {
+          "sha256": "d2c0cd408cf4118d29fbaac0dc9a62560736925bf22ce70e1c86651977537f59",
+          "size_bytes": 12541
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/model.pt": {
+          "sha256": "36e707ddeaa3dcf515b9d37aa803380b211105caf46974defcbf1017b975cf34",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/summary.json": {
+          "sha256": "b9ce5e10cf30d092ad50473e2bf9113c0b0d424e59be68d4fa420e4794626c46",
+          "size_bytes": 3264
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/training_history.csv": {
+          "sha256": "690574c6e4824f955cae508bb43b424906ea850f40c691c3af7daff8881561b7",
+          "size_bytes": 2691
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/validation_predictions.csv": {
+          "sha256": "21df2dbfe99b0a6b1ae7dfc2d129829437d6301fe4beabf86bac97215d28b99e",
+          "size_bytes": 1296504
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "6b081ab85055990dd49bb24acfbb897dbbbcde1efcb88f9280323b9b282fb243",
+      "checkpoint_sha256": "b69441133828e9ae751d8206e5e7e78fd34c615c4fb807aff5fc4d31bb324f2e",
+      "predictions_sha256": "2bd781d3b2316f42f4b901b643ad731915674810e28318b6625a8554d75e5a0e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/artifact_manifest.json": {
+          "sha256": "b2e028b8f7e7d9739cb4e9bbcae6dd108139382d09091329bcf96d7491a42056",
+          "size_bytes": 2841
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/config.json": {
+          "sha256": "dea9abf58ac2947ee7c1dec19671bfa33b9f7473c61589a6b7fbc938b553caad",
+          "size_bytes": 12539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/model.pt": {
+          "sha256": "b69441133828e9ae751d8206e5e7e78fd34c615c4fb807aff5fc4d31bb324f2e",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/summary.json": {
+          "sha256": "b31dfb837197e170122b4da702bf3de30ee57285476f948b07ca83e953297d65",
+          "size_bytes": 3253
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/training_history.csv": {
+          "sha256": "adb4863365c2f28930ca052d4ad2ae7454cec7e16c1600506c39e96a5dbc5b22",
+          "size_bytes": 2673
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/validation_predictions.csv": {
+          "sha256": "2bd781d3b2316f42f4b901b643ad731915674810e28318b6625a8554d75e5a0e",
+          "size_bytes": 1299577
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "a085e62e96c07588b4bdcbd486fec53d4c7c6327aac2945d2544b01d966df329",
+      "checkpoint_sha256": "f3934849a31553c58a675cea323644be662216bed8126cd0dbdd39c3163b6f73",
+      "predictions_sha256": "333dfcee3ec6b77cf8eb7ec0b3d106a5418d9fc2a8aeedf265254bdb6f60ac8e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/artifact_manifest.json": {
+          "sha256": "e89c5f8d1689c17d506f233f9b11675cd6a836c452467d49912e5c8c2b9b8192",
+          "size_bytes": 2842
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/config.json": {
+          "sha256": "767e5dc3c276aa1ef7d065b605f262bf06b349ebb992416cfd8931475a45a65c",
+          "size_bytes": 12540
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/model.pt": {
+          "sha256": "f3934849a31553c58a675cea323644be662216bed8126cd0dbdd39c3163b6f73",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/summary.json": {
+          "sha256": "16641ae8ddff9bc7973bbfece969ffb46357de56a15a10f81975daafa5d0b141",
+          "size_bytes": 3240
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/training_history.csv": {
+          "sha256": "1784b5d27160c4eef99b9d9b872e4dd647ff551dd4f303b1e92a3399d9c5d71e",
+          "size_bytes": 5007
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/validation_predictions.csv": {
+          "sha256": "333dfcee3ec6b77cf8eb7ec0b3d106a5418d9fc2a8aeedf265254bdb6f60ac8e",
+          "size_bytes": 1293878
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "bdc6d3c9d2fd7f92cbe4d96d4ad657e44b3d903ab8dcf539feb00085f33747d7",
+      "checkpoint_sha256": "4e7fca8832f2fb5a20309abed6ff07461a1d3d0c5760d586afaaa99d348bb7b5",
+      "predictions_sha256": "1f8680b61862a2c2224598e663c1459acc7b14f7d821fa709869c13ddcb39aa1",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/artifact_manifest.json": {
+          "sha256": "4c1440274af4c32b647966fe30afe7604252d0633a9bfd38878f443de8000433",
+          "size_bytes": 2843
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/config.json": {
+          "sha256": "778de5b569e87e98123b4cfeb5637bbc1fad1532c48d63fa989cd3d0cb85de3e",
+          "size_bytes": 12541
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/model.pt": {
+          "sha256": "4e7fca8832f2fb5a20309abed6ff07461a1d3d0c5760d586afaaa99d348bb7b5",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/summary.json": {
+          "sha256": "6b53d75a017d2efd57d04360c62fd86163f2b9ebfae560151b46eab81caa91c8",
+          "size_bytes": 3254
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/training_history.csv": {
+          "sha256": "29f2eb9ab7a4b20c3e93c42987b18709a6ee3f5fea3a76187f03a63b6ecf732c",
+          "size_bytes": 5746
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/validation_predictions.csv": {
+          "sha256": "1f8680b61862a2c2224598e663c1459acc7b14f7d821fa709869c13ddcb39aa1",
+          "size_bytes": 1292299
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "3eaaf22041bb8f380aa66c1a521e83a06eb2161bdcd4256a974d496d23464824",
+      "checkpoint_sha256": "9da350935a1e1251c97025126d56a52058ab1a9b78a9226afa989c16602bdbc6",
+      "predictions_sha256": "b4cede5dbb924baf173a5cb3e91fd44d9115022d7a929be42cb4ca79e2cf0ac6",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/artifact_manifest.json": {
+          "sha256": "d2c2888e3b29706f14df52447b1adf2c68711d19a85b90d549dabe6d170f3575",
+          "size_bytes": 2845
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/config.json": {
+          "sha256": "b92a7b6b02274f848e517ba808412feb1ead210c5cb25d882b24e7ffbf07506e",
+          "size_bytes": 12612
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/model.pt": {
+          "sha256": "9da350935a1e1251c97025126d56a52058ab1a9b78a9226afa989c16602bdbc6",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/summary.json": {
+          "sha256": "fd94380789232bb534a9c3c4f6bfa5f0d7a6c7b5ede86981d6270e5ac62840d8",
+          "size_bytes": 3260
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/training_history.csv": {
+          "sha256": "9219b4fa4e1b552528f144461bd213b4eda029eaf46e57b0c7e05798544d9c88",
+          "size_bytes": 2672
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/validation_predictions.csv": {
+          "sha256": "b4cede5dbb924baf173a5cb3e91fd44d9115022d7a929be42cb4ca79e2cf0ac6",
+          "size_bytes": 1295239
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "26334436bd010c24e941883fca8d6bfdd0ec6ab4f97ea3a4cda02ef708f26322",
+      "checkpoint_sha256": "9f0c4dd23352294e2eb034914d127528011943c3961e7cb9bf0cc34e99f6d245",
+      "predictions_sha256": "d3d66e63bffeec2098fac577b85666dea5f3dddbe68075ec05ddd94d2a237c37",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/artifact_manifest.json": {
+          "sha256": "1d056e96076129c76eb39d438348afb7f24c1ec4c742b1af7cefa6e0cf525d03",
+          "size_bytes": 2846
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/config.json": {
+          "sha256": "08015e0c392ffc4f1656250d19b9d82376f15c85f1e6556c2e7bc21d991cdf45",
+          "size_bytes": 12613
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/model.pt": {
+          "sha256": "9f0c4dd23352294e2eb034914d127528011943c3961e7cb9bf0cc34e99f6d245",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/summary.json": {
+          "sha256": "301ad39f3a3b5f10384f005b6e3e54022fc7210d1fd6b5ab29d45829e4be1155",
+          "size_bytes": 3260
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/training_history.csv": {
+          "sha256": "628b816fea1d0bbe02dfdace51675bad885ea059b4cff2cbb70cee342127d5e0",
+          "size_bytes": 4451
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/validation_predictions.csv": {
+          "sha256": "d3d66e63bffeec2098fac577b85666dea5f3dddbe68075ec05ddd94d2a237c37",
+          "size_bytes": 1295770
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "dc7a97bd1af6b146298b610f1622c88e5523ca7de55805690d85852ed93b42ac",
+      "checkpoint_sha256": "b3e7d9efaefb1558c8554dee4560931637b6bf55a5c53818f66e32957b4b6866",
+      "predictions_sha256": "8104924bd08b52e8c04c8d4d266019eecd62a10c2ca5073341566c4dfb9859f4",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/artifact_manifest.json": {
+          "sha256": "9952d06355eab65e375cb5e1d04ec2b8a8e7ab5c8a572753e728715b039f2cfb",
+          "size_bytes": 2847
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/config.json": {
+          "sha256": "371183525476c7ec1149c40439af2b6f25f73e571ea33a1d0869597833f5b42c",
+          "size_bytes": 12614
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/model.pt": {
+          "sha256": "b3e7d9efaefb1558c8554dee4560931637b6bf55a5c53818f66e32957b4b6866",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/summary.json": {
+          "sha256": "343a4209395fd19797643bc6468b4660d881ca77b3de5050dd48f8433c360630",
+          "size_bytes": 3267
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/training_history.csv": {
+          "sha256": "586b72e252a08edfd6708d3198e90f6bf704c60ae4aaff45e62b24fefd492e34",
+          "size_bytes": 2675
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/validation_predictions.csv": {
+          "sha256": "8104924bd08b52e8c04c8d4d266019eecd62a10c2ca5073341566c4dfb9859f4",
+          "size_bytes": 1296937
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "9e0cfa7581275aa528daeea94c2c3fda4bcd7350bb833cf75184db03b015b69e",
+      "checkpoint_sha256": "7b42804a38fdd646e1817a78a14719ed67a86765e90a03e34e49c100fe11a820",
+      "predictions_sha256": "ec2fae25e4b6f47248c9f891cf370b94316f7b6e81f586db0b2a49efbe8fecea",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/artifact_manifest.json": {
+          "sha256": "6ef5b6f491e66ee57842f9bd213c7a84498f91c019d9b9baba6abea9bc6a2bac",
+          "size_bytes": 2853
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/config.json": {
+          "sha256": "6f06b9a0f0ce80933341d258519b59d70798e0a5e2c1865d524c951e151b6f73",
+          "size_bytes": 12666
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/model.pt": {
+          "sha256": "7b42804a38fdd646e1817a78a14719ed67a86765e90a03e34e49c100fe11a820",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/summary.json": {
+          "sha256": "bf2c3377477e196c92ccaed5594d8fa9043753368475d75e0461c0edb38b4969",
+          "size_bytes": 3664
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/training_history.csv": {
+          "sha256": "ecfd545c27c227b9940449cb263c753dde3cf28c11dda6fec83accfbc189e396",
+          "size_bytes": 3951
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/validation_predictions.csv": {
+          "sha256": "ec2fae25e4b6f47248c9f891cf370b94316f7b6e81f586db0b2a49efbe8fecea",
+          "size_bytes": 1296427
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "48df6b9babcbfd55bc4e56d74c15dd4309864d0be7c28322b28e55d922c18753",
+      "checkpoint_sha256": "d7e04d3f99ad5a13273d9ed3e97788c8eb1f649f9f7885bcfc5f88b8417e621f",
+      "predictions_sha256": "e83b28a3cb435a1f325fcc2a75528fd5db7a46df73810c74f819c1434bd9a1eb",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/artifact_manifest.json": {
+          "sha256": "f0e0b6b5fef44e6e667327812277ba9f8927bd866384eb8b5e1e860750cefc12",
+          "size_bytes": 2854
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/config.json": {
+          "sha256": "55e8e030102cd7fadc98fe1da86ee3dcc67cc64279212c49ecdb7bad00447c56",
+          "size_bytes": 12667
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/model.pt": {
+          "sha256": "d7e04d3f99ad5a13273d9ed3e97788c8eb1f649f9f7885bcfc5f88b8417e621f",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/summary.json": {
+          "sha256": "2b7ae46b4f94ab2298db19ebd47ed880578a8b975bf1db09e380ec900c468524",
+          "size_bytes": 3671
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/training_history.csv": {
+          "sha256": "997b5df18f7baefcfa67f93ae0963c70d02919a0ddc8c691bbf33e8f9daf4f1c",
+          "size_bytes": 7359
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/validation_predictions.csv": {
+          "sha256": "e83b28a3cb435a1f325fcc2a75528fd5db7a46df73810c74f819c1434bd9a1eb",
+          "size_bytes": 1296538
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "11975c4f61c27a40751f9c9c0bd5fddd5cc71b1c7ba74c6f7818baeb684b8b62",
+      "checkpoint_sha256": "9f61d972a05a791b2aa0da9c38bc01e050b3728c1f51845ba14b37cc9151c5c6",
+      "predictions_sha256": "fbe97978fb6be048eda5ce800f2988f7d26ad1663c3040f8fda5f20d7afb55fc",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/artifact_manifest.json": {
+          "sha256": "f96102df1605b6bf811f8c8e6bd618a9a70960380c080cd321583cfa7463dcc5",
+          "size_bytes": 2855
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/config.json": {
+          "sha256": "18fc9601e4a17abaf9fe8a2e886f9fd9ed006203b01192ad0b4459afe592f49c",
+          "size_bytes": 12668
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/model.pt": {
+          "sha256": "9f61d972a05a791b2aa0da9c38bc01e050b3728c1f51845ba14b37cc9151c5c6",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/summary.json": {
+          "sha256": "52f71e69aa77aa8f0f05103f65a7157753d6284915c43a56d600d80d4ded830b",
+          "size_bytes": 3673
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/training_history.csv": {
+          "sha256": "5f1437d04a20f046654a13ee9c7916a95f84a25e95b96704007559a7608a4edc",
+          "size_bytes": 6916
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/validation_predictions.csv": {
+          "sha256": "fbe97978fb6be048eda5ce800f2988f7d26ad1663c3040f8fda5f20d7afb55fc",
+          "size_bytes": 1300425
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "41499434d8b62c46868a294bbb0e04e80eb1419ad50c4b0f72e175e0c2b16c8a",
+      "checkpoint_sha256": "7807a29853cdbb3292a48e4f21d5a6c43342f940b8efbb53dd02f2cd4136dcd6",
+      "predictions_sha256": "f44a3844ce3c5d27d2153253c0eca1a53d597fd24463e7da2c7d1b7fdffca540",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/artifact_manifest.json": {
+          "sha256": "7251b6d2d4548ec5b17091183a156663d18c04d316b654d5e84412ba790eb639",
+          "size_bytes": 2852
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/config.json": {
+          "sha256": "8a7b159546db6217d701e422de32dad026d456197e7e9959ae2808902692362d",
+          "size_bytes": 12568
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/model.pt": {
+          "sha256": "7807a29853cdbb3292a48e4f21d5a6c43342f940b8efbb53dd02f2cd4136dcd6",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/summary.json": {
+          "sha256": "738dd3619ee94c6451beed9fff66db7233c875ceef2cbda1196aa60fe2ac1fcc",
+          "size_bytes": 3293
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/training_history.csv": {
+          "sha256": "f8aec5d8ae9cda8ae03df08f5b5cfd2978a28a661eb3047b54a369e0057d3ba4",
+          "size_bytes": 5269
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/validation_predictions.csv": {
+          "sha256": "f44a3844ce3c5d27d2153253c0eca1a53d597fd24463e7da2c7d1b7fdffca540",
+          "size_bytes": 1288562
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "b9e48eecb9f277f20114610cee7d6ad1dc7f4dc4015176960ba6bcfa6410f1fb",
+      "checkpoint_sha256": "1810c86caefd760f17f43dca676cd2eba50113099aa75e902b77e36ad20aea14",
+      "predictions_sha256": "0639d03d18a7cec6aecfa433d150999143da30ee890574a4e69593d263a539c3",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/artifact_manifest.json": {
+          "sha256": "4f2699c13b837a2aedf58bca7e834d4d6b2306668fa72e10a8a749596f0060c3",
+          "size_bytes": 2853
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/config.json": {
+          "sha256": "3e1982977875ac857348c22b8400869b773ebb9ddef6e88909d09c2c4cf6e09a",
+          "size_bytes": 12569
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/model.pt": {
+          "sha256": "1810c86caefd760f17f43dca676cd2eba50113099aa75e902b77e36ad20aea14",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/summary.json": {
+          "sha256": "181dd6fd33b1ffa27644252ee3dfd7eede620607140eab5b7d5382d3c1d2fb1e",
+          "size_bytes": 3290
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/training_history.csv": {
+          "sha256": "a6d711c1faef9a1c883b318b34e364821dfbd891730807452e330771ef387990",
+          "size_bytes": 4998
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/validation_predictions.csv": {
+          "sha256": "0639d03d18a7cec6aecfa433d150999143da30ee890574a4e69593d263a539c3",
+          "size_bytes": 1297592
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "fda3359f297b344fe46af169a4d75ab71361c9bc7d0e8e44910224e6b6a903b5",
+      "checkpoint_sha256": "337177fd4cb593cc57f6310b76aef6b527d147af393c86223d1a711a7b8df897",
+      "predictions_sha256": "a8eada2ea603d6eb058036939202873d1dc31abdab11f8723671a31ed763aa4e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/artifact_manifest.json": {
+          "sha256": "1d922fc0665fb379f88667823f7553dcabf8ad50b4aaac30819b700e711779cd",
+          "size_bytes": 2854
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/config.json": {
+          "sha256": "c6c8c6ffc5557a1b582b304e037b2e5d24dca8f968fdc07ec776d28be673032e",
+          "size_bytes": 12570
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/model.pt": {
+          "sha256": "337177fd4cb593cc57f6310b76aef6b527d147af393c86223d1a711a7b8df897",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/summary.json": {
+          "sha256": "7ee186abc4c49304c5ea2255af5fc41c88aa8c0c781ae36b0594617aefa49a59",
+          "size_bytes": 3291
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/training_history.csv": {
+          "sha256": "917a9fef6b926b5253d569a8daf47ab03762ff719b739c84cca3bcd2aca6cb8f",
+          "size_bytes": 5740
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/validation_predictions.csv": {
+          "sha256": "a8eada2ea603d6eb058036939202873d1dc31abdab11f8723671a31ed763aa4e",
+          "size_bytes": 1288901
+        }
+      }
+    }
+  ],
+  "report_deliverables": {
+    "reports/milestone_4_3_1_confirmation/checkpoint_replay_report.md": {
+      "sha256": "3b38023174ec56b2092823c392f11d5f74afa6f9ff4055bff4eb7934f850a931",
+      "size_bytes": 2111
+    },
+    "reports/milestone_4_3_1_confirmation/confirmation_report.md": {
+      "sha256": "cbf9d98429b270084d2aed4ce5f0475eec64878c5e28c830ac20eef587ea9ca5",
+      "size_bytes": 10215
+    },
+    "reports/milestone_4_3_1_confirmation/confirmation_results.csv": {
+      "sha256": "36fa10c33f9bbe556ddc714612e71241acfa34afc97a5adaa9c1fecaada26551",
+      "size_bytes": 8707
+    },
+    "reports/milestone_4_3_1_confirmation/confirmation_summary.csv": {
+      "sha256": "dbf3c2fc9bb973772a36b681bba2ced8d4fddd1cc69810db575d0f8cb295a997",
+      "size_bytes": 2527
+    },
+    "reports/milestone_4_3_1_confirmation/paired_comparisons.csv": {
+      "sha256": "0e1dac906293a69b79f73c88107395a163d63c88e8957a45a7cb9d2946d1060c",
+      "size_bytes": 1264
+    },
+    "reports/milestone_4_3_1_confirmation/per_cutoff_results.csv": {
+      "sha256": "c01ea25f64b9822acd207d14cbe045910df499a29202b9bbb578b2825e36fe6d",
+      "size_bytes": 7177
+    },
+    "reports/milestone_4_3_1_confirmation/resource_usage.csv": {
+      "sha256": "91a43171054156ed3cb0242bcd31a4141852abc008e05f433d9c55c4e4009835",
+      "size_bytes": 1816
+    }
+  }
+}

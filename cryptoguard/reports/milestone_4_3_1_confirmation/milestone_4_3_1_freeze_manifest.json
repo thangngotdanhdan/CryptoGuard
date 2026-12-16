@@ -1,0 +1,1660 @@
+{
+  "schema_version": "1.0",
+  "milestone": "Milestone 4.3.1 \u2014 Multi-Aggregator GraphSAGE",
+  "status": "COMPLETE_AND_FROZEN",
+  "independent_verification": "PASSED",
+  "frozen_at_utc": "2026-12-16T10:51:49.271435+00:00",
+  "provenance_disclaimer": "Self-generated SHA-256 hashes establish internal artifact integrity across saved configs, summaries, manifests, reports, notebooks, and payload files; they do not constitute independently authenticated external provenance.",
+  "git_checkpoint": {
+    "local_commit_sha": "c15cf4afc847b210a269bf6e44cbf04b633efee9",
+    "commit_message": "feat(gnn): checkpoint reviewed multi-aggregator GraphSAGE and confirmation runner",
+    "pushed_to_remote": false,
+    "post_confirmation_commit_created": false
+  },
+  "source_code_closure": {
+    "file_count": 46,
+    "combined_sha256": "e4cd84c4259f7eb7e63eb7e29dbb16abcacd35e5752186762875efa3595ace14"
+  },
+  "held_out_test_policy": {
+    "steps_35_49_evaluated": false,
+    "heldout_prediction_files_found": 0
+  },
+  "verified_a2_validation_degree_gt15": {
+    "first_hop_train_fanout": 15,
+    "total_validation_targets": 20290,
+    "total_targets_gt15": 3355,
+    "fraction_gt15": 0.165352,
+    "by_cutoff_step": {
+      "30": {
+        "n_val": 2517,
+        "n_pos": 131,
+        "prevalence_pct": 5.2,
+        "target_in_degree_gt15": 25,
+        "target_in_degree_gt15_pct": 0.99,
+        "target_in_degree_max": 498
+      },
+      "31": {
+        "n_val": 4284,
+        "n_pos": 139,
+        "prevalence_pct": 3.24,
+        "target_in_degree_gt15": 86,
+        "target_in_degree_gt15_pct": 2.01,
+        "target_in_degree_max": 557
+      },
+      "32": {
+        "n_val": 4487,
+        "n_pos": 764,
+        "prevalence_pct": 17.03,
+        "target_in_degree_gt15": 113,
+        "target_in_degree_gt15_pct": 2.52,
+        "target_in_degree_max": 306
+      },
+      "33": {
+        "n_val": 5430,
+        "n_pos": 271,
+        "prevalence_pct": 4.99,
+        "target_in_degree_gt15": 3093,
+        "target_in_degree_gt15_pct": 56.96,
+        "target_in_degree_max": 188
+      },
+      "34": {
+        "n_val": 3572,
+        "n_pos": 448,
+        "prevalence_pct": 12.54,
+        "target_in_degree_gt15": 38,
+        "target_in_degree_gt15_pct": 1.06,
+        "target_in_degree_max": 142
+      }
+    },
+    "counts_steps_30_to_34": [
+      25,
+      86,
+      113,
+      3093,
+      38
+    ]
+  },
+  "scope_separation": {
+    "historical_single_seed_bidirectional_reference": {
+      "variant_id": "M43_dir_mean",
+      "direction_mode": "separate",
+      "seed": 42,
+      "a2_val_ap": 0.7711085002551432,
+      "t4_val_ap": 0.751979386122679,
+      "pooled_into_confirmation": false
+    },
+    "exploratory_screening": {
+      "namespace": "experiments/elliptic_pp/gnn/multi_aggr_ablation",
+      "total_runs": 19,
+      "transaction_t4_runs": 10,
+      "address_a2_runs": 9,
+      "hashed_files_verified": 76,
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "pooled_into_confirmation": false
+    },
+    "multi_seed_confirmation": {
+      "namespace": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2",
+      "direction_mode": "incoming",
+      "seeds": [
+        42,
+        123,
+        2024
+      ],
+      "total_runs": 15,
+      "completed_runs": 15,
+      "failed_runs": 0,
+      "hashed_files_verified": 90,
+      "checkpoint_replay": {
+        "replayed_runs": 15,
+        "max_abs_prob_diff": 5.960464477539063e-08,
+        "max_ap_diff": 6.680588966467838e-07
+      }
+    }
+  },
+  "verified_scientific_conclusions": {
+    "primary_Delta_1_logsum_vs_mean_h64_pp": {
+      "mean": 1.8493,
+      "std": 0.8241,
+      "seeds_favoring_logsum": "3/3",
+      "secondary_tradeoff": "V1_mean higher mean ROC-AUC (0.8981 vs 0.8759, -2.22 pp) and matched F1@opt."
+    },
+    "primary_Delta_2_logsum_vs_raw_sum_pp": {
+      "mean": 0.225,
+      "std": 0.612,
+      "seeds_favoring_logsum": "2/3",
+      "note": "Not confirmed as a large or universally dominant improvement over raw SUM on pooled AP."
+    },
+    "secondary_Delta_3_triple_vs_logsum_pp": {
+      "mean": 2.0368,
+      "std": 1.9597,
+      "seeds_favoring_triple": "2/3",
+      "note": "C2 reached highest mean pooled AP (0.553396) and ROC-AUC (0.9100), revising single-seed exploratory dilution impression; combines ~2x capacity and aggregator diversity with higher seed variance."
+    },
+    "secondary_Delta_4_triple_vs_mean_h94_pp": {
+      "mean": 2.6039,
+      "std": 1.9453,
+      "seeds_favoring_triple": "3/3",
+      "note": "Doubling MEAN width raised F1@opt (0.6414) but did not close the pooled AP or step-33 gap to SUM-containing variants."
+    },
+    "per_cutoff_sensitivity": "Descriptive only: SUM-containing variants gain +6.8 to +7.4 pp over MEAN on degree-shifted step 33 (3,093 / 3,355 targets >15), while standalone SUM trails MEAN on high-prevalence step 32 where C2 recovers most of the gap."
+  },
+  "milestone_4_3_2_recommendation": {
+    "next_milestone": "Milestone 4.3.2 \u2014 Structural and Positional Encoding",
+    "recommended_backbone": "Directional GraphSAGE MEAN (direction_mode='separate')",
+    "future_candidate": "Multi-aggregation (LogSUM and LogSUM + MEAN + MAX)",
+    "rationale": "Bidirectional Directional GraphSAGE MEAN achieved the strongest historical validation performance on both A2 (0.771109) and T4 (0.751979) without confounding positional-encoding gains with degree-scaling heuristics; multi-aggregation remains retained as a future candidate."
+  },
+  "remaining_limitations": [
+    "n=3 random seeds on one validation partition (steps 30-34) cannot establish formal statistical significance or general superiority.",
+    "Repeated evaluation on steps 30-34 is not independent held-out confirmation; held-out steps 35-49 remain unevaluated.",
+    "SUM / ln(deg_supplied + 2) is a degree-attenuation heuristic under sampled-train [15, 10] vs exact-validation semantics, not proven optimization stability.",
+    "Track B A2 uses discrete ~fortnightly step-close snapshots, train-window (1-29) scaling, and O(n_in x n_out) projected address edges.",
+    "Multi-seed confirmation covered incoming-only A2 variants; historical bidirectional M4.3 Dir-GraphSAGE MEAN remains single-seed and separately qualified."
+  ],
+  "preserved_artifacts": {
+    "notebook_06": {
+      "path": "notebooks/06_elliptic_pp_homogeneous_gnn.ipynb",
+      "sha256": "4d3c0bf44c4faff194253c3dbc8ed28b846ddb5046d543bb2410f44b921a30f6",
+      "size_bytes": 2122121,
+      "total_cells": 27,
+      "code_cells_executed_sequentially": 14,
+      "error_outputs": 0,
+      "embedded_pngs": 10
+    },
+    "active_roadmap": {
+      "path": "docs/ROADMAP_DECISION_M4_1.md",
+      "sha256": "b8c0636b9b3754c8e726f472e649a17b77ecc524e1cff9ed5c1228cb2b62081b",
+      "size_bytes": 10454
+    },
+    "confirmation_reports": {
+      "reports/milestone_4_3_1_confirmation/checkpoint_replay_report.md": {
+        "sha256": "3b38023174ec56b2092823c392f11d5f74afa6f9ff4055bff4eb7934f850a931",
+        "size_bytes": 2111
+      },
+      "reports/milestone_4_3_1_confirmation/confirmation_report.md": {
+        "sha256": "cbf9d98429b270084d2aed4ce5f0475eec64878c5e28c830ac20eef587ea9ca5",
+        "size_bytes": 10215
+      },
+      "reports/milestone_4_3_1_confirmation/confirmation_results.csv": {
+        "sha256": "36fa10c33f9bbe556ddc714612e71241acfa34afc97a5adaa9c1fecaada26551",
+        "size_bytes": 8707
+      },
+      "reports/milestone_4_3_1_confirmation/confirmation_summary.csv": {
+        "sha256": "dbf3c2fc9bb973772a36b681bba2ced8d4fddd1cc69810db575d0f8cb295a997",
+        "size_bytes": 2527
+      },
+      "reports/milestone_4_3_1_confirmation/paired_comparisons.csv": {
+        "sha256": "0e1dac906293a69b79f73c88107395a163d63c88e8957a45a7cb9d2946d1060c",
+        "size_bytes": 1264
+      },
+      "reports/milestone_4_3_1_confirmation/per_cutoff_results.csv": {
+        "sha256": "c01ea25f64b9822acd207d14cbe045910df499a29202b9bbb578b2825e36fe6d",
+        "size_bytes": 7177
+      },
+      "reports/milestone_4_3_1_confirmation/resource_usage.csv": {
+        "sha256": "91a43171054156ed3cb0242bcd31a4141852abc008e05f433d9c55c4e4009835",
+        "size_bytes": 1816
+      },
+      "reports/milestone_4_3_1_confirmation/confirmation_artifact_manifest.json": {
+        "sha256": "e384d51f55222b0858dfaa69a90d15ecbe48c82e074dbee94395b4764ef15d81",
+        "size_bytes": 33856
+      },
+      "reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md": {
+        "sha256": "c5193516de6d1274466a3c08f32984654502158d212341998de25e1822d68d44",
+        "size_bytes": 12924
+      }
+    },
+    "protected_historical_verification": {
+      "track_a": {
+        "passed": true,
+        "output": "Integrity verification: PASS | matched=1555/1555 | missing=0 | mismatched=0"
+      },
+      "elliptic_pp_raw": {
+        "matched": 8,
+        "total": 8,
+        "passed": true
+      },
+      "m43_original": {
+        "manifests": 18,
+        "matched": 144,
+        "total": 144,
+        "passed": true
+      },
+      "heldout_steps_35_49_evaluated": false,
+      "heldout_prediction_files": [],
+      "zero_heldout": true,
+      "legacy_exploratory_19": {
+        "matched": 76,
+        "total": 76,
+        "passed": true
+      },
+      "confirmation_15": {
+        "matched": 90,
+        "total": 90,
+        "passed": true
+      }
+    }
+  },
+  "exploratory_runs_19": [
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "C1_mean_param_matched",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C1_mean_param_matched",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "C1_mean_param_matched",
+        "aggregators": [
+          "mean"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 94,
+        "direction_mode": "incoming",
+        "parameter_count": 21339,
+        "val_ap": 0.6757985197735618,
+        "best_epoch": 108,
+        "total_epochs": 128,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C1_mean_param_matched/model.pt": {
+          "sha256": "0a078f855306c002caeabc028e2cc2129c8160a18e8dd50813cc0e54e2732c4e",
+          "size_bytes": 88497
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C1_mean_param_matched/summary.json": {
+          "sha256": "ff787859a0055bf9d27827700698a6965ad5f3d5e40543f4f5c92a19601b154c",
+          "size_bytes": 1950
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C1_mean_param_matched/training_history.csv": {
+          "sha256": "249eea4ba681b85c4649b9e143364dfec0fb9d6e1e5fe01cdaf3c28d5c4e2dc8",
+          "size_bytes": 8069
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C1_mean_param_matched/validation_predictions.csv": {
+          "sha256": "3d23d314a0a2b63e5e70a9b688c9b71fea85bf6bb0d7ca543640d85d8f1deccf",
+          "size_bytes": 122874
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C2_sum_mean_max_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "C2_sum_mean_max_logdeg",
+        "aggregators": [
+          "sum",
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 21185,
+        "val_ap": 0.29432372488518943,
+        "best_epoch": 10,
+        "total_epochs": 30,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C2_sum_mean_max_logdeg/model.pt": {
+          "sha256": "fbfa6977c9df8ece39eba9fd5c67740a3bbb4a82298a26dc9b08a8395ad60eca",
+          "size_bytes": 88539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C2_sum_mean_max_logdeg/summary.json": {
+          "sha256": "5327599c01c80a84dbf95e202364380ad6c2be126bb02e119a0d6f46102315d3",
+          "size_bytes": 2332
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C2_sum_mean_max_logdeg/training_history.csv": {
+          "sha256": "f4d403ca1d1efb60aee0077232c4d70f0e723f0360a8b6765bcb2591f454fd3c",
+          "size_bytes": 1888
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C2_sum_mean_max_logdeg/validation_predictions.csv": {
+          "sha256": "a96b4ef8282368d75c3bbe812708e7fd2e20e61ee792dd9456d9d6518532f554",
+          "size_bytes": 122144
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "C3_dir_sum_mean_max_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C3_dir_sum_mean_max_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "C3_dir_sum_mean_max_logdeg",
+        "aggregators": [
+          "sum",
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "separate",
+        "parameter_count": 36929,
+        "val_ap": 0.7443558713161356,
+        "best_epoch": 200,
+        "total_epochs": 200,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C3_dir_sum_mean_max_logdeg/model.pt": {
+          "sha256": "7faab62e8403bd4970ba976b8a5c1fdca1277a97b0c065d150eb0b67abe2c1f5",
+          "size_bytes": 152829
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C3_dir_sum_mean_max_logdeg/summary.json": {
+          "sha256": "eff495f01e01047ee5707055f1c062f5adf731dcfb5ae4e7aa0548ce0b68aadb",
+          "size_bytes": 2975
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C3_dir_sum_mean_max_logdeg/training_history.csv": {
+          "sha256": "c93278dae6d0628213cdf5766923d6cf54b65d9b1ec4138ff8529f4039b921b2",
+          "size_bytes": 12667
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/C3_dir_sum_mean_max_logdeg/validation_predictions.csv": {
+          "sha256": "4ac044b19c903feb8050dff71e0ebe2eaa3da1763822f5d1d2bf50f9e86a9adc",
+          "size_bytes": 122640
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V2_sum_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2_sum_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V2_sum_raw",
+        "aggregators": [
+          "sum"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10689,
+        "val_ap": 0.38656266260426,
+        "best_epoch": 5,
+        "total_epochs": 25,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2_sum_raw/model.pt": {
+          "sha256": "b22fa7bdbe696b5d52368db3b6f5f380677c9359e89d0fd6ddadb534b51d9492",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2_sum_raw/summary.json": {
+          "sha256": "d81c98e091c97b3f8bfac483885e17783098babccad746b7e5525df4f1bad2b6",
+          "size_bytes": 1931
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2_sum_raw/training_history.csv": {
+          "sha256": "ebbb4dc647fee891cf3e75eebd679754563c5c133eb4ebe7adc85c5e123d6aee",
+          "size_bytes": 1558
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2_sum_raw/validation_predictions.csv": {
+          "sha256": "1621028ab61c0f292b147a92229d4fe72e97c04ed54ce2b5d1fe79d0dc9275a8",
+          "size_bytes": 120704
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V2s_sum_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2s_sum_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V2s_sum_logdeg",
+        "aggregators": [
+          "sum"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10689,
+        "val_ap": 0.39737867492338047,
+        "best_epoch": 5,
+        "total_epochs": 25,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2s_sum_logdeg/model.pt": {
+          "sha256": "4de9cc0580c132bf06583b35fdb296d620c787c1cc2a372eca22fb5c7733edcd",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2s_sum_logdeg/summary.json": {
+          "sha256": "c4151eab1ee537dc519af6faebe2b8e9c559f63d36ef2c04b9edbe0ca552f04d",
+          "size_bytes": 1942
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2s_sum_logdeg/training_history.csv": {
+          "sha256": "5066c426dd74f9cb35f06a6fbe9b6d8179675666a3284e95eac272f5bdb43381",
+          "size_bytes": 1562
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V2s_sum_logdeg/validation_predictions.csv": {
+          "sha256": "d2f5f98242ff39e5572ad040a5b7e72fcb170cef5e069ace75e2789d9401dfb2",
+          "size_bytes": 120416
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V3_max",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V3_max",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V3_max",
+        "aggregators": [
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10689,
+        "val_ap": 0.38794183476729405,
+        "best_epoch": 5,
+        "total_epochs": 25,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V3_max/model.pt": {
+          "sha256": "5f5ff98a500fcd1ef100115315811f680cc6e2c7d2489d3620391c5670c9df81",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V3_max/summary.json": {
+          "sha256": "4394420e6567a10e19a8ff23977a74abc0ba03380dc8d2354b827f77004ecb8e",
+          "size_bytes": 1922
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V3_max/training_history.csv": {
+          "sha256": "14184d8111fa83cb8872867928b0ae0b141e844bec1671a03a039dc0deaf1bb1",
+          "size_bytes": 1571
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V3_max/validation_predictions.csv": {
+          "sha256": "dc53ef841a58765d28cda3c723f15e71baebfddf0cfb78e8802429a4afdcd077",
+          "size_bytes": 120648
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V4_mean_max",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V4_mean_max",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V4_mean_max",
+        "aggregators": [
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 15937,
+        "val_ap": 0.3231974652752736,
+        "best_epoch": 6,
+        "total_epochs": 26,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V4_mean_max/model.pt": {
+          "sha256": "1f9efd9d581d4a4344a587c4e9c5d9ac91f139a3586abc6548ff05c087ac5b43",
+          "size_bytes": 67173
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V4_mean_max/summary.json": {
+          "sha256": "34c6295e7d7d06a31cf10061c629bf36d54a617f80a31e8840ec7f19cc102c3c",
+          "size_bytes": 2115
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V4_mean_max/training_history.csv": {
+          "sha256": "050c53bc0a41dfe6a6a6d6012eef6c0742a650365b9732f30040d227831a759b",
+          "size_bytes": 1639
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V4_mean_max/validation_predictions.csv": {
+          "sha256": "91091eb27c71998637bbe96e376014ecd3873d33ac68731e15c99180594ebeac",
+          "size_bytes": 121818
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V5_sum_mean_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V5_sum_mean_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V5_sum_mean_raw",
+        "aggregators": [
+          "sum",
+          "mean"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 15937,
+        "val_ap": 0.322027657849191,
+        "best_epoch": 6,
+        "total_epochs": 26,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V5_sum_mean_raw/model.pt": {
+          "sha256": "6b17e3f07b2fcf97f8335403509775c17b120ec0ddff9bfa088dfd5e05e5eaeb",
+          "size_bytes": 67173
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V5_sum_mean_raw/summary.json": {
+          "sha256": "c60f81f68c96422e34ee1d4721e4fcb0fa98605e8459680a7dd4bce09650f995",
+          "size_bytes": 2119
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V5_sum_mean_raw/training_history.csv": {
+          "sha256": "5bde197f343cd8db2fa493b8e97195743bf1ec13cdaf4efdc4e48f3bd109f439",
+          "size_bytes": 1634
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V5_sum_mean_raw/validation_predictions.csv": {
+          "sha256": "32eccb75604ed89bc553cc68ba4b78dcc279e31564dbd74e8f984e7ac42ee302",
+          "size_bytes": 121805
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V6_sum_max_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V6_sum_max_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V6_sum_max_raw",
+        "aggregators": [
+          "sum",
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 15937,
+        "val_ap": 0.680599108339,
+        "best_epoch": 100,
+        "total_epochs": 120,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V6_sum_max_raw/model.pt": {
+          "sha256": "455d2f5e23fefbed7f3f6001f82fd5916e84359a99c4986c1eb955fe76974f44",
+          "size_bytes": 67173
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V6_sum_max_raw/summary.json": {
+          "sha256": "2716e48400efd956fb2b5d7a22bed253f129789c85359b687372e9b304dbafa6",
+          "size_bytes": 2117
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V6_sum_max_raw/training_history.csv": {
+          "sha256": "3e02af9796e695e112ab10071edd273218ff432da67084d4130d4df12b130e82",
+          "size_bytes": 7529
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V6_sum_max_raw/validation_predictions.csv": {
+          "sha256": "132ac767a8e45fe07db13746b7861f98657189aa33977cf3e17f472f5c618168",
+          "size_bytes": 121044
+        }
+      }
+    },
+    {
+      "task_dir": "transaction_t4",
+      "variant_id": "V7_sum_mean_max_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V7_sum_mean_max_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "transaction",
+        "feature_set": "tx_provenance_restricted_18",
+        "variant_id": "V7_sum_mean_max_raw",
+        "aggregators": [
+          "sum",
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 21185,
+        "val_ap": 0.29377541576577315,
+        "best_epoch": 10,
+        "total_epochs": 30,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V7_sum_mean_max_raw/model.pt": {
+          "sha256": "47100b2e6f7d8c7b685dd8fa81e19e1f65cc14374de56e5a8676c1993ffb98d7",
+          "size_bytes": 88539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V7_sum_mean_max_raw/summary.json": {
+          "sha256": "77a9f5951138b6cee37a60323d206b751be0dfa6b05aff2b1d23a4328df025b1",
+          "size_bytes": 2329
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V7_sum_mean_max_raw/training_history.csv": {
+          "sha256": "79872a67ad26c2fc1da640489ca9f6091610d108f8c58b5685e1c41aebb8441e",
+          "size_bytes": 1890
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/transaction_t4/V7_sum_mean_max_raw/validation_predictions.csv": {
+          "sha256": "0548f7e321788ac9ae4abba81213a05305cf0bf7f269157586ad5ea3e0500df6",
+          "size_bytes": 122292
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "C1_mean_param_matched",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C1_mean_param_matched",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "C1_mean_param_matched",
+        "aggregators": [
+          "mean"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 94,
+        "direction_mode": "incoming",
+        "parameter_count": 21527,
+        "val_ap": 0.5051109728330371,
+        "best_epoch": 6,
+        "total_epochs": 26,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C1_mean_param_matched/model.pt": {
+          "sha256": "3dc53268382f4ad7c123d26ec40935f180ac7ffabc19c4ee63d0d5e99eb7e3f5",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C1_mean_param_matched/summary.json": {
+          "sha256": "90bc4815207ba847d72cc991bfca2d5eae19e8e7d66ea4bccfb43df080c229c0",
+          "size_bytes": 1966
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C1_mean_param_matched/training_history.csv": {
+          "sha256": "086ca8edf5cca57714bcb8c2538d9aa9a76baad3cda753175b1de318bf7ab211",
+          "size_bytes": 1641
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C1_mean_param_matched/validation_predictions.csv": {
+          "sha256": "b7e876c008bb92c21576fa0ac1f4e85b8915b1b89590fb06bff2d2ae3fc7c29e",
+          "size_bytes": 1237578
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C2_sum_mean_max_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "C2_sum_mean_max_logdeg",
+        "aggregators": [
+          "sum",
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 21441,
+        "val_ap": 0.5307614018249484,
+        "best_epoch": 44,
+        "total_epochs": 64,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C2_sum_mean_max_logdeg/model.pt": {
+          "sha256": "ff75b55adee669eea8726907c8ab31737add63df0d35f3c0c41ad063b338ae4a",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C2_sum_mean_max_logdeg/summary.json": {
+          "sha256": "fcba77afd1f049f6011ae761fe4347ca88774d8d05df3af7ca8650a5f6b4499e",
+          "size_bytes": 2360
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C2_sum_mean_max_logdeg/training_history.csv": {
+          "sha256": "03c6d3b520df603587c33da6309ff08732513d842f070bb242e1c1ffe83e0036",
+          "size_bytes": 3947
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/C2_sum_mean_max_logdeg/validation_predictions.csv": {
+          "sha256": "956ab0dc56197b37823212fd16524318d2f0ea845db981fdfa18a9acd90e1e2d",
+          "size_bytes": 1236294
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V2_sum_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2_sum_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V2_sum_raw",
+        "aggregators": [
+          "sum"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10817,
+        "val_ap": 0.5303336786012285,
+        "best_epoch": 23,
+        "total_epochs": 43,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2_sum_raw/model.pt": {
+          "sha256": "e8dcc59b45d0f0dc5fd565badaf978dd8032eff36561f601bf13a57fe2aac6fa",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2_sum_raw/summary.json": {
+          "sha256": "0b05803e2323eab3e4404b103d985258d1730ee4096092518339d1148b68ed8c",
+          "size_bytes": 1934
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2_sum_raw/training_history.csv": {
+          "sha256": "8601aa4f9ee7318f63f523c3929256c2795ca0048634c960343d13de9ce01bf5",
+          "size_bytes": 2671
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2_sum_raw/validation_predictions.csv": {
+          "sha256": "2d8c8f904201cf40e2d4cd31ff02f217f8b41b89850b30371130daac1f896f03",
+          "size_bytes": 1235064
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V2s_sum_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2s_sum_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V2s_sum_logdeg",
+        "aggregators": [
+          "sum"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10817,
+        "val_ap": 0.5489211886954117,
+        "best_epoch": 23,
+        "total_epochs": 43,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2s_sum_logdeg/model.pt": {
+          "sha256": "4d1b5480e05ce3f11665b238e46af7f98902e7b446ba0b07b2dbb780b8dc39be",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2s_sum_logdeg/summary.json": {
+          "sha256": "04008b5f79bec07a8011a1b1cf68886acc4458cc0394a084faf2a37d93d041fe",
+          "size_bytes": 1944
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2s_sum_logdeg/training_history.csv": {
+          "sha256": "dfaf673d832b5f78035d1e62b4513a3e528b071676e38e4554c678667b82004c",
+          "size_bytes": 2680
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V2s_sum_logdeg/validation_predictions.csv": {
+          "sha256": "17aadf279a7921cdce407c39ff5bb3af76638b28f0697fc72eae66e27ded7afb",
+          "size_bytes": 1232427
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V3_max",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V3_max",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V3_max",
+        "aggregators": [
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 10817,
+        "val_ap": 0.5004749801831598,
+        "best_epoch": 6,
+        "total_epochs": 26,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V3_max/model.pt": {
+          "sha256": "6440ab987a2583d1660ccb5cd77c49281a31c1dd53d7f3244b68e28d3690a500",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V3_max/summary.json": {
+          "sha256": "3223eae542c38df023d652835120dcda9773c126b60741e2d46a07c842cc9986",
+          "size_bytes": 1926
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V3_max/training_history.csv": {
+          "sha256": "b93a5506cd763611b10c28fab54818d841652ba80592a8a29b88f314ca67b138",
+          "size_bytes": 1634
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V3_max/validation_predictions.csv": {
+          "sha256": "25626234c98cf2900aac3fbcea560d1d33f825259aef5e86db360ebdf3da6215",
+          "size_bytes": 1233121
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V4_mean_max",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V4_mean_max",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V4_mean_max",
+        "aggregators": [
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 16129,
+        "val_ap": 0.5110161363085756,
+        "best_epoch": 37,
+        "total_epochs": 57,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V4_mean_max/model.pt": {
+          "sha256": "66413aa04efe7502d15b394611cdae05389cadcd8e1cf4c9c671d3c3f5be0858",
+          "size_bytes": 67941
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V4_mean_max/summary.json": {
+          "sha256": "70ce2d44cbf5ccabeda179340bdbe4bca4184dc3ec8a9d65491c0b59949caa10",
+          "size_bytes": 2130
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V4_mean_max/training_history.csv": {
+          "sha256": "db2dd17ba7bceb57cb556fd504dd332e37d984ec98b5475acdaa875cd6a81722",
+          "size_bytes": 3559
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V4_mean_max/validation_predictions.csv": {
+          "sha256": "73ada9d1f279d66f00e36aa4f849b1e496a658af5873d5ac05daf956b2f92429",
+          "size_bytes": 1239393
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V5_sum_mean_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V5_sum_mean_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V5_sum_mean_logdeg",
+        "aggregators": [
+          "sum",
+          "mean"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 16129,
+        "val_ap": 0.5375910414903154,
+        "best_epoch": 45,
+        "total_epochs": 65,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V5_sum_mean_logdeg/model.pt": {
+          "sha256": "8cb26aca96310e70dd3bee75e751f301062a11338178d254f787bb4e76be69df",
+          "size_bytes": 67941
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V5_sum_mean_logdeg/summary.json": {
+          "sha256": "fb2099fb25c843ed8be7fe58a3ce19ea25e562d84b6aa4cb8857cdf9697d632f",
+          "size_bytes": 2143
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V5_sum_mean_logdeg/training_history.csv": {
+          "sha256": "a73ef0d88e5738ad03ec950fd782ba42904ecab7bc087fadb609853e825471cc",
+          "size_bytes": 4018
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V5_sum_mean_logdeg/validation_predictions.csv": {
+          "sha256": "50dd1bfe41e63a3fb9f20f7c63cdf5bc6f478c53429f5a2f0db39a377e36b0b5",
+          "size_bytes": 1227219
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V6_sum_max_logdeg",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V6_sum_max_logdeg",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V6_sum_max_logdeg",
+        "aggregators": [
+          "sum",
+          "max"
+        ],
+        "sum_scaling": "log_deg",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 16129,
+        "val_ap": 0.5331578443536206,
+        "best_epoch": 45,
+        "total_epochs": 65,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V6_sum_max_logdeg/model.pt": {
+          "sha256": "45b2a7e182ebcc83da2e228dbb7f79201f92b195871bb52d9582a6bd4bd37b97",
+          "size_bytes": 67941
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V6_sum_max_logdeg/summary.json": {
+          "sha256": "e6b281497c954ef8220ed3022b0c2aa93218e26bbede8ad91b0fcb5781335937",
+          "size_bytes": 2131
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V6_sum_max_logdeg/training_history.csv": {
+          "sha256": "7c19ffb418a66ec594c161a8d2e0018fe3a1fd95041291057b98bf82c21aa567",
+          "size_bytes": 4009
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V6_sum_max_logdeg/validation_predictions.csv": {
+          "sha256": "efe28daa30ed609894f54d239b4a536dbe8f5227a91e02fc101eeee567f36569",
+          "size_bytes": 1234170
+        }
+      }
+    },
+    {
+      "task_dir": "address_a2",
+      "variant_id": "V7_sum_mean_max_raw",
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V7_sum_mean_max_raw",
+      "provenance_classification": "legacy_exploratory_unhardened",
+      "provenance_limitations": "Generated by pre-remediation scripts/run_multi_aggr_ablation.py without seed-specific subdirectories or complete resolved config.json. Consistent with default seed=42 runner settings and verified by independent checkpoint reconstruction, but seed/hyperparameter provenance is not independently certified by saved legacy summaries. Preserved unchanged as exploratory references; never merged automatically with multi_aggr_confirmation runs.",
+      "summary_excerpt": {
+        "task": "address",
+        "feature_set": "address_historical_topology",
+        "variant_id": "V7_sum_mean_max_raw",
+        "aggregators": [
+          "sum",
+          "mean",
+          "max"
+        ],
+        "sum_scaling": "none",
+        "hidden_dim": 64,
+        "direction_mode": "incoming",
+        "parameter_count": 21441,
+        "val_ap": 0.5280093329000499,
+        "best_epoch": 23,
+        "total_epochs": 43,
+        "test_set_evaluated": false,
+        "seed_explicitly_recorded_in_summary": false,
+        "resolved_config_file_present": false
+      },
+      "file_count": 4,
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V7_sum_mean_max_raw/model.pt": {
+          "sha256": "9c660a7d55e49a999aab108cc3ea4614a9dd1ba82889e182f289d0e4f2b3bc05",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V7_sum_mean_max_raw/summary.json": {
+          "sha256": "1bc870da6ed3d4f2109fde10b5800e15323730db14f32cf4dbc59d0487e963f8",
+          "size_bytes": 2341
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V7_sum_mean_max_raw/training_history.csv": {
+          "sha256": "720b97e445195172e64f8ecff8a4533647cafc8d11381cda1571761add901f04",
+          "size_bytes": 2677
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_ablation/address_a2/V7_sum_mean_max_raw/validation_predictions.csv": {
+          "sha256": "338b8b408dd2c225dce2ba0d724604d1b086be193bc191a7e4a5daa90a9078ae",
+          "size_bytes": 1233915
+        }
+      }
+    }
+  ],
+  "confirmation_runs_15": [
+    {
+      "variant_id": "V1_mean",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "cf379e2b3bab01c687c816726723e1a3ee3e30aa041c4a210d8e9cf17973c05d",
+      "checkpoint_sha256": "6749b7822f1a24c916d7fc9b5dc5f2c7d3e46c5b89e765ca4df9132008212d0c",
+      "predictions_sha256": "37a569795a80a8dcfeba742246b73a5632acda7f451055efdb721a3b5e4f3e02",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/artifact_manifest.json": {
+          "sha256": "bc96cee11194d3f7b6a527ec48d95f2e3ef66a47a85ca098d5e9dd8372a907c4",
+          "size_bytes": 2838
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/config.json": {
+          "sha256": "7dc605f4de2bd1178277d23e0d33edee5abacba10250808e4727dd997552b168",
+          "size_bytes": 12539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/model.pt": {
+          "sha256": "6749b7822f1a24c916d7fc9b5dc5f2c7d3e46c5b89e765ca4df9132008212d0c",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/summary.json": {
+          "sha256": "694d6b36edca6cd8feac9533541d3631abce9bf631bacefcbb93fe49949f23b8",
+          "size_bytes": 3257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/training_history.csv": {
+          "sha256": "846342e91db2d6d1ee05639f82dbb3ca8bd70f31a11417f180342c0ff5311a1d",
+          "size_bytes": 5094
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_42/validation_predictions.csv": {
+          "sha256": "37a569795a80a8dcfeba742246b73a5632acda7f451055efdb721a3b5e4f3e02",
+          "size_bytes": 1294289
+        }
+      }
+    },
+    {
+      "variant_id": "V1_mean",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "6d05f6aebfd4f35d80128d21e60245642b3a85997057885ff28b6d3fa0b3a9ad",
+      "checkpoint_sha256": "cbfbf20e69ce6505db3165835dda674e84e89ac4bce142c653fef1bc94c87613",
+      "predictions_sha256": "c59621b75142170a9aa361ae0ac8b078aeac495b899cf115c7d353f9ece9ca6f",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/artifact_manifest.json": {
+          "sha256": "5801f5ed8fabfc778f1cbf140367509d62466e50196b6a491779ecb034a984c9",
+          "size_bytes": 2839
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/config.json": {
+          "sha256": "42c8651d6ce2e060c7c692c49f81d3f956f0def4d61bf708a912ed119ed0a682",
+          "size_bytes": 12540
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/model.pt": {
+          "sha256": "cbfbf20e69ce6505db3165835dda674e84e89ac4bce142c653fef1bc94c87613",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/summary.json": {
+          "sha256": "de9022472c32dad35bba484b5efb2bfe920a0d62fac61bd4beabd01490f44b19",
+          "size_bytes": 3259
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/training_history.csv": {
+          "sha256": "b24d70a6731c8c109fc9d3565c0b9b12f89346eb31b2133ccc270ae28dffe75d",
+          "size_bytes": 5866
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_123/validation_predictions.csv": {
+          "sha256": "c59621b75142170a9aa361ae0ac8b078aeac495b899cf115c7d353f9ece9ca6f",
+          "size_bytes": 1300580
+        }
+      }
+    },
+    {
+      "variant_id": "V1_mean",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "43d7fa4cb80d7635195703dd089686ab6e19944bbd3863cb8539027d3b713479",
+      "checkpoint_sha256": "36e707ddeaa3dcf515b9d37aa803380b211105caf46974defcbf1017b975cf34",
+      "predictions_sha256": "21df2dbfe99b0a6b1ae7dfc2d129829437d6301fe4beabf86bac97215d28b99e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/artifact_manifest.json": {
+          "sha256": "ca86448e3294148c2ef0efbb012b57e4f6dee06aa54b1e428a51d7628f975dc5",
+          "size_bytes": 2840
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/config.json": {
+          "sha256": "d2c0cd408cf4118d29fbaac0dc9a62560736925bf22ce70e1c86651977537f59",
+          "size_bytes": 12541
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/model.pt": {
+          "sha256": "36e707ddeaa3dcf515b9d37aa803380b211105caf46974defcbf1017b975cf34",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/summary.json": {
+          "sha256": "b9ce5e10cf30d092ad50473e2bf9113c0b0d424e59be68d4fa420e4794626c46",
+          "size_bytes": 3264
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/training_history.csv": {
+          "sha256": "690574c6e4824f955cae508bb43b424906ea850f40c691c3af7daff8881561b7",
+          "size_bytes": 2691
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V1_mean/seed_2024/validation_predictions.csv": {
+          "sha256": "21df2dbfe99b0a6b1ae7dfc2d129829437d6301fe4beabf86bac97215d28b99e",
+          "size_bytes": 1296504
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "6b081ab85055990dd49bb24acfbb897dbbbcde1efcb88f9280323b9b282fb243",
+      "checkpoint_sha256": "b69441133828e9ae751d8206e5e7e78fd34c615c4fb807aff5fc4d31bb324f2e",
+      "predictions_sha256": "2bd781d3b2316f42f4b901b643ad731915674810e28318b6625a8554d75e5a0e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/artifact_manifest.json": {
+          "sha256": "b2e028b8f7e7d9739cb4e9bbcae6dd108139382d09091329bcf96d7491a42056",
+          "size_bytes": 2841
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/config.json": {
+          "sha256": "dea9abf58ac2947ee7c1dec19671bfa33b9f7473c61589a6b7fbc938b553caad",
+          "size_bytes": 12539
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/model.pt": {
+          "sha256": "b69441133828e9ae751d8206e5e7e78fd34c615c4fb807aff5fc4d31bb324f2e",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/summary.json": {
+          "sha256": "b31dfb837197e170122b4da702bf3de30ee57285476f948b07ca83e953297d65",
+          "size_bytes": 3253
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/training_history.csv": {
+          "sha256": "adb4863365c2f28930ca052d4ad2ae7454cec7e16c1600506c39e96a5dbc5b22",
+          "size_bytes": 2673
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_42/validation_predictions.csv": {
+          "sha256": "2bd781d3b2316f42f4b901b643ad731915674810e28318b6625a8554d75e5a0e",
+          "size_bytes": 1299577
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "a085e62e96c07588b4bdcbd486fec53d4c7c6327aac2945d2544b01d966df329",
+      "checkpoint_sha256": "f3934849a31553c58a675cea323644be662216bed8126cd0dbdd39c3163b6f73",
+      "predictions_sha256": "333dfcee3ec6b77cf8eb7ec0b3d106a5418d9fc2a8aeedf265254bdb6f60ac8e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/artifact_manifest.json": {
+          "sha256": "e89c5f8d1689c17d506f233f9b11675cd6a836c452467d49912e5c8c2b9b8192",
+          "size_bytes": 2842
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/config.json": {
+          "sha256": "767e5dc3c276aa1ef7d065b605f262bf06b349ebb992416cfd8931475a45a65c",
+          "size_bytes": 12540
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/model.pt": {
+          "sha256": "f3934849a31553c58a675cea323644be662216bed8126cd0dbdd39c3163b6f73",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/summary.json": {
+          "sha256": "16641ae8ddff9bc7973bbfece969ffb46357de56a15a10f81975daafa5d0b141",
+          "size_bytes": 3240
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/training_history.csv": {
+          "sha256": "1784b5d27160c4eef99b9d9b872e4dd647ff551dd4f303b1e92a3399d9c5d71e",
+          "size_bytes": 5007
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_123/validation_predictions.csv": {
+          "sha256": "333dfcee3ec6b77cf8eb7ec0b3d106a5418d9fc2a8aeedf265254bdb6f60ac8e",
+          "size_bytes": 1293878
+        }
+      }
+    },
+    {
+      "variant_id": "V2_sum_raw",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "bdc6d3c9d2fd7f92cbe4d96d4ad657e44b3d903ab8dcf539feb00085f33747d7",
+      "checkpoint_sha256": "4e7fca8832f2fb5a20309abed6ff07461a1d3d0c5760d586afaaa99d348bb7b5",
+      "predictions_sha256": "1f8680b61862a2c2224598e663c1459acc7b14f7d821fa709869c13ddcb39aa1",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/artifact_manifest.json": {
+          "sha256": "4c1440274af4c32b647966fe30afe7604252d0633a9bfd38878f443de8000433",
+          "size_bytes": 2843
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/config.json": {
+          "sha256": "778de5b569e87e98123b4cfeb5637bbc1fad1532c48d63fa989cd3d0cb85de3e",
+          "size_bytes": 12541
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/model.pt": {
+          "sha256": "4e7fca8832f2fb5a20309abed6ff07461a1d3d0c5760d586afaaa99d348bb7b5",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/summary.json": {
+          "sha256": "6b53d75a017d2efd57d04360c62fd86163f2b9ebfae560151b46eab81caa91c8",
+          "size_bytes": 3254
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/training_history.csv": {
+          "sha256": "29f2eb9ab7a4b20c3e93c42987b18709a6ee3f5fea3a76187f03a63b6ecf732c",
+          "size_bytes": 5746
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2_sum_raw/seed_2024/validation_predictions.csv": {
+          "sha256": "1f8680b61862a2c2224598e663c1459acc7b14f7d821fa709869c13ddcb39aa1",
+          "size_bytes": 1292299
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "3eaaf22041bb8f380aa66c1a521e83a06eb2161bdcd4256a974d496d23464824",
+      "checkpoint_sha256": "9da350935a1e1251c97025126d56a52058ab1a9b78a9226afa989c16602bdbc6",
+      "predictions_sha256": "b4cede5dbb924baf173a5cb3e91fd44d9115022d7a929be42cb4ca79e2cf0ac6",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/artifact_manifest.json": {
+          "sha256": "d2c2888e3b29706f14df52447b1adf2c68711d19a85b90d549dabe6d170f3575",
+          "size_bytes": 2845
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/config.json": {
+          "sha256": "b92a7b6b02274f848e517ba808412feb1ead210c5cb25d882b24e7ffbf07506e",
+          "size_bytes": 12612
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/model.pt": {
+          "sha256": "9da350935a1e1251c97025126d56a52058ab1a9b78a9226afa989c16602bdbc6",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/summary.json": {
+          "sha256": "fd94380789232bb534a9c3c4f6bfa5f0d7a6c7b5ede86981d6270e5ac62840d8",
+          "size_bytes": 3260
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/training_history.csv": {
+          "sha256": "9219b4fa4e1b552528f144461bd213b4eda029eaf46e57b0c7e05798544d9c88",
+          "size_bytes": 2672
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_42/validation_predictions.csv": {
+          "sha256": "b4cede5dbb924baf173a5cb3e91fd44d9115022d7a929be42cb4ca79e2cf0ac6",
+          "size_bytes": 1295239
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "26334436bd010c24e941883fca8d6bfdd0ec6ab4f97ea3a4cda02ef708f26322",
+      "checkpoint_sha256": "9f0c4dd23352294e2eb034914d127528011943c3961e7cb9bf0cc34e99f6d245",
+      "predictions_sha256": "d3d66e63bffeec2098fac577b85666dea5f3dddbe68075ec05ddd94d2a237c37",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/artifact_manifest.json": {
+          "sha256": "1d056e96076129c76eb39d438348afb7f24c1ec4c742b1af7cefa6e0cf525d03",
+          "size_bytes": 2846
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/config.json": {
+          "sha256": "08015e0c392ffc4f1656250d19b9d82376f15c85f1e6556c2e7bc21d991cdf45",
+          "size_bytes": 12613
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/model.pt": {
+          "sha256": "9f0c4dd23352294e2eb034914d127528011943c3961e7cb9bf0cc34e99f6d245",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/summary.json": {
+          "sha256": "301ad39f3a3b5f10384f005b6e3e54022fc7210d1fd6b5ab29d45829e4be1155",
+          "size_bytes": 3260
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/training_history.csv": {
+          "sha256": "628b816fea1d0bbe02dfdace51675bad885ea059b4cff2cbb70cee342127d5e0",
+          "size_bytes": 4451
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_123/validation_predictions.csv": {
+          "sha256": "d3d66e63bffeec2098fac577b85666dea5f3dddbe68075ec05ddd94d2a237c37",
+          "size_bytes": 1295770
+        }
+      }
+    },
+    {
+      "variant_id": "V2s_sum_logdeg",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "dc7a97bd1af6b146298b610f1622c88e5523ca7de55805690d85852ed93b42ac",
+      "checkpoint_sha256": "b3e7d9efaefb1558c8554dee4560931637b6bf55a5c53818f66e32957b4b6866",
+      "predictions_sha256": "8104924bd08b52e8c04c8d4d266019eecd62a10c2ca5073341566c4dfb9859f4",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/artifact_manifest.json": {
+          "sha256": "9952d06355eab65e375cb5e1d04ec2b8a8e7ab5c8a572753e728715b039f2cfb",
+          "size_bytes": 2847
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/config.json": {
+          "sha256": "371183525476c7ec1149c40439af2b6f25f73e571ea33a1d0869597833f5b42c",
+          "size_bytes": 12614
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/model.pt": {
+          "sha256": "b3e7d9efaefb1558c8554dee4560931637b6bf55a5c53818f66e32957b4b6866",
+          "size_bytes": 46257
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/summary.json": {
+          "sha256": "343a4209395fd19797643bc6468b4660d881ca77b3de5050dd48f8433c360630",
+          "size_bytes": 3267
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/training_history.csv": {
+          "sha256": "586b72e252a08edfd6708d3198e90f6bf704c60ae4aaff45e62b24fefd492e34",
+          "size_bytes": 2675
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/V2s_sum_logdeg/seed_2024/validation_predictions.csv": {
+          "sha256": "8104924bd08b52e8c04c8d4d266019eecd62a10c2ca5073341566c4dfb9859f4",
+          "size_bytes": 1296937
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "9e0cfa7581275aa528daeea94c2c3fda4bcd7350bb833cf75184db03b015b69e",
+      "checkpoint_sha256": "7b42804a38fdd646e1817a78a14719ed67a86765e90a03e34e49c100fe11a820",
+      "predictions_sha256": "ec2fae25e4b6f47248c9f891cf370b94316f7b6e81f586db0b2a49efbe8fecea",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/artifact_manifest.json": {
+          "sha256": "6ef5b6f491e66ee57842f9bd213c7a84498f91c019d9b9baba6abea9bc6a2bac",
+          "size_bytes": 2853
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/config.json": {
+          "sha256": "6f06b9a0f0ce80933341d258519b59d70798e0a5e2c1865d524c951e151b6f73",
+          "size_bytes": 12666
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/model.pt": {
+          "sha256": "7b42804a38fdd646e1817a78a14719ed67a86765e90a03e34e49c100fe11a820",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/summary.json": {
+          "sha256": "bf2c3377477e196c92ccaed5594d8fa9043753368475d75e0461c0edb38b4969",
+          "size_bytes": 3664
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/training_history.csv": {
+          "sha256": "ecfd545c27c227b9940449cb263c753dde3cf28c11dda6fec83accfbc189e396",
+          "size_bytes": 3951
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_42/validation_predictions.csv": {
+          "sha256": "ec2fae25e4b6f47248c9f891cf370b94316f7b6e81f586db0b2a49efbe8fecea",
+          "size_bytes": 1296427
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "48df6b9babcbfd55bc4e56d74c15dd4309864d0be7c28322b28e55d922c18753",
+      "checkpoint_sha256": "d7e04d3f99ad5a13273d9ed3e97788c8eb1f649f9f7885bcfc5f88b8417e621f",
+      "predictions_sha256": "e83b28a3cb435a1f325fcc2a75528fd5db7a46df73810c74f819c1434bd9a1eb",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/artifact_manifest.json": {
+          "sha256": "f0e0b6b5fef44e6e667327812277ba9f8927bd866384eb8b5e1e860750cefc12",
+          "size_bytes": 2854
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/config.json": {
+          "sha256": "55e8e030102cd7fadc98fe1da86ee3dcc67cc64279212c49ecdb7bad00447c56",
+          "size_bytes": 12667
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/model.pt": {
+          "sha256": "d7e04d3f99ad5a13273d9ed3e97788c8eb1f649f9f7885bcfc5f88b8417e621f",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/summary.json": {
+          "sha256": "2b7ae46b4f94ab2298db19ebd47ed880578a8b975bf1db09e380ec900c468524",
+          "size_bytes": 3671
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/training_history.csv": {
+          "sha256": "997b5df18f7baefcfa67f93ae0963c70d02919a0ddc8c691bbf33e8f9daf4f1c",
+          "size_bytes": 7359
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_123/validation_predictions.csv": {
+          "sha256": "e83b28a3cb435a1f325fcc2a75528fd5db7a46df73810c74f819c1434bd9a1eb",
+          "size_bytes": 1296538
+        }
+      }
+    },
+    {
+      "variant_id": "C2_sum_mean_max_logdeg",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "11975c4f61c27a40751f9c9c0bd5fddd5cc71b1c7ba74c6f7818baeb684b8b62",
+      "checkpoint_sha256": "9f61d972a05a791b2aa0da9c38bc01e050b3728c1f51845ba14b37cc9151c5c6",
+      "predictions_sha256": "fbe97978fb6be048eda5ce800f2988f7d26ad1663c3040f8fda5f20d7afb55fc",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/artifact_manifest.json": {
+          "sha256": "f96102df1605b6bf811f8c8e6bd618a9a70960380c080cd321583cfa7463dcc5",
+          "size_bytes": 2855
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/config.json": {
+          "sha256": "18fc9601e4a17abaf9fe8a2e886f9fd9ed006203b01192ad0b4459afe592f49c",
+          "size_bytes": 12668
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/model.pt": {
+          "sha256": "9f61d972a05a791b2aa0da9c38bc01e050b3728c1f51845ba14b37cc9151c5c6",
+          "size_bytes": 89563
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/summary.json": {
+          "sha256": "52f71e69aa77aa8f0f05103f65a7157753d6284915c43a56d600d80d4ded830b",
+          "size_bytes": 3673
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/training_history.csv": {
+          "sha256": "5f1437d04a20f046654a13ee9c7916a95f84a25e95b96704007559a7608a4edc",
+          "size_bytes": 6916
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C2_sum_mean_max_logdeg/seed_2024/validation_predictions.csv": {
+          "sha256": "fbe97978fb6be048eda5ce800f2988f7d26ad1663c3040f8fda5f20d7afb55fc",
+          "size_bytes": 1300425
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "41499434d8b62c46868a294bbb0e04e80eb1419ad50c4b0f72e175e0c2b16c8a",
+      "checkpoint_sha256": "7807a29853cdbb3292a48e4f21d5a6c43342f940b8efbb53dd02f2cd4136dcd6",
+      "predictions_sha256": "f44a3844ce3c5d27d2153253c0eca1a53d597fd24463e7da2c7d1b7fdffca540",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/artifact_manifest.json": {
+          "sha256": "7251b6d2d4548ec5b17091183a156663d18c04d316b654d5e84412ba790eb639",
+          "size_bytes": 2852
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/config.json": {
+          "sha256": "8a7b159546db6217d701e422de32dad026d456197e7e9959ae2808902692362d",
+          "size_bytes": 12568
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/model.pt": {
+          "sha256": "7807a29853cdbb3292a48e4f21d5a6c43342f940b8efbb53dd02f2cd4136dcd6",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/summary.json": {
+          "sha256": "738dd3619ee94c6451beed9fff66db7233c875ceef2cbda1196aa60fe2ac1fcc",
+          "size_bytes": 3293
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/training_history.csv": {
+          "sha256": "f8aec5d8ae9cda8ae03df08f5b5cfd2978a28a661eb3047b54a369e0057d3ba4",
+          "size_bytes": 5269
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_42/validation_predictions.csv": {
+          "sha256": "f44a3844ce3c5d27d2153253c0eca1a53d597fd24463e7da2c7d1b7fdffca540",
+          "size_bytes": 1288562
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "b9e48eecb9f277f20114610cee7d6ad1dc7f4dc4015176960ba6bcfa6410f1fb",
+      "checkpoint_sha256": "1810c86caefd760f17f43dca676cd2eba50113099aa75e902b77e36ad20aea14",
+      "predictions_sha256": "0639d03d18a7cec6aecfa433d150999143da30ee890574a4e69593d263a539c3",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/artifact_manifest.json": {
+          "sha256": "4f2699c13b837a2aedf58bca7e834d4d6b2306668fa72e10a8a749596f0060c3",
+          "size_bytes": 2853
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/config.json": {
+          "sha256": "3e1982977875ac857348c22b8400869b773ebb9ddef6e88909d09c2c4cf6e09a",
+          "size_bytes": 12569
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/model.pt": {
+          "sha256": "1810c86caefd760f17f43dca676cd2eba50113099aa75e902b77e36ad20aea14",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/summary.json": {
+          "sha256": "181dd6fd33b1ffa27644252ee3dfd7eede620607140eab5b7d5382d3c1d2fb1e",
+          "size_bytes": 3290
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/training_history.csv": {
+          "sha256": "a6d711c1faef9a1c883b318b34e364821dfbd891730807452e330771ef387990",
+          "size_bytes": 4998
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_123/validation_predictions.csv": {
+          "sha256": "0639d03d18a7cec6aecfa433d150999143da30ee890574a4e69593d263a539c3",
+          "size_bytes": 1297592
+        }
+      }
+    },
+    {
+      "variant_id": "C1_mean_param_matched",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "fda3359f297b344fe46af169a4d75ab71361c9bc7d0e8e44910224e6b6a903b5",
+      "checkpoint_sha256": "337177fd4cb593cc57f6310b76aef6b527d147af393c86223d1a711a7b8df897",
+      "predictions_sha256": "a8eada2ea603d6eb058036939202873d1dc31abdab11f8723671a31ed763aa4e",
+      "files": {
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/artifact_manifest.json": {
+          "sha256": "1d922fc0665fb379f88667823f7553dcabf8ad50b4aaac30819b700e711779cd",
+          "size_bytes": 2854
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/config.json": {
+          "sha256": "c6c8c6ffc5557a1b582b304e037b2e5d24dca8f968fdc07ec776d28be673032e",
+          "size_bytes": 12570
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/model.pt": {
+          "sha256": "337177fd4cb593cc57f6310b76aef6b527d147af393c86223d1a711a7b8df897",
+          "size_bytes": 89265
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/summary.json": {
+          "sha256": "7ee186abc4c49304c5ea2255af5fc41c88aa8c0c781ae36b0594617aefa49a59",
+          "size_bytes": 3291
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/training_history.csv": {
+          "sha256": "917a9fef6b926b5253d569a8daf47ab03762ff719b739c84cca3bcd2aca6cb8f",
+          "size_bytes": 5740
+        },
+        "experiments/elliptic_pp/gnn/multi_aggr_confirmation/address_a2/C1_mean_param_matched/seed_2024/validation_predictions.csv": {
+          "sha256": "a8eada2ea603d6eb058036939202873d1dc31abdab11f8723671a31ed763aa4e",
+          "size_bytes": 1288901
+        }
+      }
+    }
+  ],
+  "selective_post_confirmation_commit_proposal": {
+    "status": "PROPOSED_ONLY_NOT_STAGED_OR_COMMITTED",
+    "suggested_message": "docs(gnn): freeze Milestone 4.3.1 confirmation results, Notebook 06 Section 22, and roadmap update",
+    "allowlist_files": [
+      "cryptoguard/docs/ROADMAP_DECISION_M4_1.md",
+      "cryptoguard/notebooks/06_elliptic_pp_homogeneous_gnn.ipynb",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/checkpoint_replay_report.md",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/confirmation_artifact_manifest.json",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/confirmation_report.md",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/confirmation_results.csv",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/confirmation_summary.csv",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_manifest.json",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/paired_comparisons.csv",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/per_cutoff_results.csv",
+      "cryptoguard/reports/milestone_4_3_1_confirmation/resource_usage.csv"
+    ],
+    "excluded_categories": [
+      "cryptoguard/experiments/elliptic_pp/gnn/multi_aggr_confirmation/ (model checkpoints, entity-level validation predictions, training histories)",
+      "cryptoguard/experiments/elliptic_pp/gnn/multi_aggr_ablation/ (legacy exploratory checkpoints & predictions)",
+      "cryptoguard/reports/milestone_4_3_1_remediation/second_remediation_report.md (contains personal local filesystem paths)",
+      "cryptoguard/docs/permissions/ (private dataset permission correspondence)",
+      "cryptoguard/data/raw/ and cryptoguard/data/processed/ (raw/processed datasets)",
+      "Unrelated working-tree modifications/untracked artifacts outside Milestone 4.3.1 (e.g., Track A / M4.1\u2013M4.3 docs/scripts/tests, README.md, stray files)"
+    ]
+  }
+}
