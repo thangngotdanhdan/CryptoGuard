@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-12-16T17:40:29.466949+00:00",
+  "checked_count": 9,
+  "all_passed": true,
+  "resource_summary": {
+    "used_verified_mmap_cache": true,
+    "load_sec": 1.9575333000393584,
+    "projected_graph_build_sec": 2.8609215999022126,
+    "projected_graph_storage_mb": 48.93045425415039,
+    "base_19d_extract_and_scale_sec": 0.8802812000503764,
+    "base_19d_scaled_storage_mb": 59.646217346191406,
+    "dse_34cutoffs_build_sec": 31.85128370008897,
+    "dse_train_fit_and_scale_sec": 0.2404222999466583,
+    "dse_34cutoffs_raw_storage_mb": 282.2557258605957,
+    "dse_34cutoffs_scaled_storage_mb": 282.2557258605957,
+    "val_subgraphs_prebuild_sec": 0.19102689996361732,
+    "batches_per_epoch": 163,
+    "current_cpu_rss_mb": 1475.70703125,
+    "peak_cpu_rss_mb": 1670.22265625,
+    "max_peak_cuda_mb": 73.84326171875,
+    "source_code_fingerprint": {
+      "file_count": 13,
+      "combined_sha256": "b9164e6e326bd5104acecae702e378e14f9c45497726a7e2fdea546e3c95b739",
+      "files": {
+        "scripts/run_a2_dse_confirmation.py": "ad4bbf2d3e73b6e7fb287e651cc2eaafc53698181df47458de13424fb3b8371b",
+        "src/cryptoguard/data/elliptic_pp/historical_topology.py": "feca56f65c1bba12f3caa2e1f9b7e64c8dfa725e7d8549149b636d7a8ed5aa21",
+        "src/cryptoguard/data/elliptic_pp/homogeneous_graphs.py": "a715f357974cdc7cdf19f42d4544cf42e792947e14b90f244a730642166f4b5e",
+        "src/cryptoguard/data/elliptic_pp/loader.py": "38d594f5efd513bd24ca03470081075095ddc90d088d91a3507e63f9321d1d38",
+        "src/cryptoguard/data/elliptic_pp/splits.py": "e0c9697a0abd3128cefdbe93d91809b0810b0a593b2d7aab0f571847fcfb2f99",
+        "src/cryptoguard/data/scaling.py": "e68cd9c546b0eaf1a73bcc9e7c2f619ce6e7913383da9c66812e56b2f9a7de79",
+        "src/cryptoguard/evaluation/metrics.py": "a31f603706f4845bb70c2a2e6296dba8184ed4d7de70c952f37705e773acdda5",
+        "src/cryptoguard/evaluation/thresholding.py": "b89c08a10ef2cb24d652b79ed25eaedcfcf020c029ed13d6788d9bdb9560980e",
+        "src/cryptoguard/graph/encodings/__init__.py": "f0d55ecabcd1bcbf718a4d44ff24943ca722699ac50bc51739c4fd34a265511c",
+        "src/cryptoguard/graph/encodings/directed_se.py": "0e979d71908188be5c9e70c4fc3d61bfba34c09d2b8de035df1f085b82aa3f4f",
+        "src/cryptoguard/graph/encodings/pipeline.py": "553f53ed8f8e30dfb470b4db850accd12527d0baaec262750ff243279ae0f617",
+        "src/cryptoguard/models/gnn/__init__.py": "02860b3b2c62898c0c904eebfb8788a2689b51a7b210c0688930d0968fe4de13",
+        "src/cryptoguard/models/gnn/graphsage.py": "01a0736e64e34cfd5742ac75bd15f94906dbcc87091bbd9e95d713838350513b"
+      }
+    },
+    "dse_combined_feature_sha256": "0a3e0717d54f610051f87ececd87ef5deb86a4af06ccbe2380db29e1a3cdc309",
+    "base_preprocessing_metadata": {
+      "fit_sample_count": 474120,
+      "expected_train_addresses": 474120,
+      "scaled": true,
+      "missing_strategy": "train_median",
+      "imputed_columns": {},
+      "constant_columns_in_fit": [
+        "hist_active_steps_count",
+        "hist_prev_active_steps_count",
+        "hist_prev_input_incidence_count",
+        "hist_prev_output_incidence_count",
+        "hist_has_previous_history",
+        "hist_cutoff_step_span",
+        "hist_steps_since_prev_active",
+        "hist_activity_freq_per_step",
+        "hist_delta_interactions_vs_prev_active"
+      ],
+      "scaler_sha256": "2a73eaf1832c8eef8c43b636a2238e1aca90724f1d7156b67567539dcb8b017b",
+      "base_scaled_permitted_sha256": "9ea40720fa66d755045d4c15f3eb8326cc262ea6e69bd6b922d1b05fa8ef5859"
+    },
+    "dse_preprocessing_metadata": {
+      "fit_population_policy": "one_observation_per_eligible_training_address_at_first_appearance_steps_1_to_train_end",
+      "fit_sample_count": 474120,
+      "expected_train_addresses": 474120,
+      "scaled": true,
+      "missing_strategy": "raise",
+      "imputed_columns": {},
+      "constant_columns_in_fit": [],
+      "scaler_sha256": "96301a01eba174c193eadf5da4085d35f9b1cf4ed0699119080e2da94fd4bb55",
+      "dse_raw_combined_sha256": "0a3e0717d54f610051f87ececd87ef5deb86a4af06ccbe2380db29e1a3cdc309"
+    }
+  },
+  "audit_summary": null
+}

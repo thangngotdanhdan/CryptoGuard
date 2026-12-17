@@ -4,18 +4,35 @@ Reproducible Graph Machine Learning research repository for illicit Bitcoin tran
 
 The Python package, documentation, scripts, and test suite reside in [`cryptoguard/`](cryptoguard/README.md).
 
+> **Research Scope & Active Roadmap (Milestone 4.1):** CryptoGuard++ separates its research into three non-interchangeable tracks ([`ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md)):
+> - **Track A — Original Elliptic Archival Validation Benchmark (FROZEN in Milestone 3.9.4):** Controlled comparison of tabular and GNN architectures on the original Elliptic CSVs (`160` unique validation runs recomputed with `0.000e+00` discrepancy; held-out test `35–49` reserved and unscored) under a release-era retrospective cutoff. See [`cryptoguard/reports/track_a/benchmark_summary.md`](cryptoguard/reports/track_a/benchmark_summary.md) and [`cryptoguard/reports/track_a/freeze_decision.md`](cryptoguard/reports/track_a/freeze_decision.md).
+> - **Track B — Elliptic++ Architecture Development & Archival Evaluation (ACTIVE — Milestones 4.1–4.3.2 Complete; 4.3.1 & 4.3.2 Frozen; Next: Milestone 4.4 Heterogeneous GNNs):** Heterogeneous transaction + wallet-address graph learning on the official Elliptic++ release (`203,769` txs, `822,942` addresses, `4` relations; [`cryptoguard/reports/milestone_4_1/integration_summary.md`](cryptoguard/reports/milestone_4_1/integration_summary.md)). **Track B is NOT leakage-free**: it inherits Track A transaction leakage (`F1–F3`), future-dependent `out_txs_degree`, static whole-window wallet features (`0 / 55` change across repeated time steps), and untimestamped `AddrAddr` projections. Directed Structural Encoding (`DSE`) is retained as an optional structural encoding module ([`milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)). Held-out `steps 35–49` have zero experimental participation across all completed milestones (`0` test evaluations).
+> - **Track C — Leakage-Controlled Evaluation & Point-in-Time Reconstruction (DEFERRED to Milestone 6, Unimplemented):** Future point-in-time blockchain reconstruction and Liang-feature controlled evaluation ([`TRACK_B_ROADMAP.md`](cryptoguard/docs/TRACK_B_ROADMAP.md) preserved as historical Milestone 3.9.4 record).
+
 ## Milestone Progress
 
 | Milestone | Scope | Status |
 |---|---|---|
 | **Milestone 1** | Dataset loader, strict `int64` validation, directed PyG graph, chronological split (`1–29` / `30–34` / `35–49`), isolated partitioning, train-only scaling | **Complete** |
 | **Milestone 2.1** | Shared model-agnostic evaluation framework (`cryptoguard.evaluation`: metrics, validation thresholding, temporal evaluation, plots, JSON/CSV serialization) | **Complete** |
-| **Milestone 2.2** | Tabular baselines & controlled `93` vs. `165` feature ablation (validation split `30–34` only; held-out test `35–49` strictly untouched) | **Implemented & Canonical Benchmark Stabilized (Validation Phase)** — All 5 models (Dummy, Logistic Regression, Random Forest, XGBoost, MLP) implemented and verified under the pinned CPU reference environment; held-out test evaluation deferred to post-M3 acceptance |
-| **Milestones 3–4** | Inductive GNNs (GCN, GraphSAGE, GAT) and hybrid GraphSAGE–GAT + XGBoost | **Not started** |
+| **Milestone 2.2** | Tabular baselines & controlled `93` vs. `165` feature ablation (validation split `30–34` only; held-out test `35–49` untouched) | **Complete (Validation Phase, Track A)** — All 5 models (Dummy, Logistic Regression, Random Forest, XGBoost, MLP) verified under pinned CPU reference environment (`17` schema `v2.2.2` bundles) |
+| **Milestones 3.1–3.8** | Euclidean GNN training foundation, GCN, GraphSAGE (`mean`, `mlp_mean`, `pooling`, `lstm`), GAT architectural & capacity ablations, multi-seed robustness (M3.6), graph-structure ablation (M3.7), and direction-aware GraphSAGE ablation (M3.8) | **Complete (Validation Phase, Track A)** — `116` distinct GNN runs preserved on validation (`30–34`); held-out test `35–49` untouched |
+| **Milestone 3.9** | Independent end-to-end data leakage, feature provenance, information-flow, and reproducibility audit (`F1–F11`) | **Complete** — Tracked summary published in [`cryptoguard/reports/milestone_3_9/audit_summary.md`](cryptoguard/reports/milestone_3_9/audit_summary.md) |
+| **Milestone 3.9.1** | Benchmark protocol correction (`EXPERIMENT_PROTOCOL.md` v1.1), provenance & limitations documentation, Track A / Track B split, and bit-for-bit archival preservation | **Complete** — Deliverable summary in [`cryptoguard/reports/milestone_3_9_1/protocol_correction_summary.md`](cryptoguard/reports/milestone_3_9_1/protocol_correction_summary.md) |
+| **Milestone 3.9.2** | Track B feasibility study, Elliptic++ schema/mapping rights audit, Liang pipeline audit, and bounded 150-target pilot design | **Complete (Conditionally Feasible, Rights Blockers Identified)** — [`cryptoguard/reports/milestone_3_9_2/feasibility_report.md`](cryptoguard/reports/milestone_3_9_2/feasibility_report.md) |
+| **Milestone 3.9.3** | Released-feature sensitivity analysis on Track A | **Explicitly Deferred** — Prioritizing leakage-resistant Track B reconstruction over further runs on leaked released features |
+| **Milestone 3.9.4** | **Track A Archival Validation Benchmark Freeze** (`160` unique runs recomputed, `reports/track_a/`, finalized read-only `03_gnn_benchmarks.ipynb`, storage audit, Track B roadmap) | **Complete (Track A Frozen)** — [`cryptoguard/reports/milestone_3_9_4/milestone_summary.md`](cryptoguard/reports/milestone_3_9_4/milestone_summary.md) |
+| **Milestone 4.1** | **Elliptic++ Integration & Temporal Data Audit (Track B)** (`src/cryptoguard/data/elliptic_pp/`, official 8-file acquisition & SHA-256 verification, temporal modes, PyG `Data`/`HeteroData`, `04_elliptic_pp_eda.ipynb`, 12 audit reports) | **Complete** — [`cryptoguard/reports/milestone_4_1/integration_summary.md`](cryptoguard/reports/milestone_4_1/integration_summary.md) |
+| **Milestone 4.2** | **Elliptic++ Transaction & Address Tabular Baselines (Track B)** (`T1–T4` transaction and `A1–A2` address baselines, `19` cutoff-consistent historical topology address features, `05_elliptic_pp_tabular_baselines.ipynb`) | **Complete** — `cryptoguard/reports/milestone_4_2/` |
+| **Milestone 4.3** | **Elliptic++ Homogeneous GNN Baselines (Track B)** (GCN, GraphSAGE-Mean, Dir-GraphSAGE, Standard GAT, GAT-Root-Linear, Self-Only across `T4`/`A1`/`A2`; `06_elliptic_pp_homogeneous_gnn.ipynb`) | **Complete** — `cryptoguard/reports/milestone_4_3/` |
+| **Milestone 4.3.1** | **Multi-Aggregator GraphSAGE Ablation & Multi-Seed Confirmation (Track B)** (`19` exploratory + `15` multi-seed A2 incoming confirmation runs, `15/15` replayed, Notebook 06 Section 22) | **Complete and Frozen** — [`cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md`](cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md) |
+| **Milestone 4.3.2** | **Structural & Positional Encoding — Directed Structural Encoding (`DSE`) (Track B)** (`4` T4 pilot + `30` T4 confirmation + `9` A2 confirmation runs, `43/43` replayed, `07_elliptic_pp_structural_positional_encoding.ipynb`; `DSE` retained as an optional structural encoding module) | **Complete and Frozen** — [`cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md) |
+| **Milestone 4.4** | **Heterogeneous GNNs on Elliptic++ (Track B)** (temporal-ready heterogeneous graph construction & native typed message passing with optional `DSE`) | **Next — Ready** — [`cryptoguard/docs/ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md) |
+| **Milestones 4.5–6** | Track B relational/heterogeneous/temporal/hyperbolic models (M4.5–M5.5) and Track C leakage-controlled evaluation & point-in-time reconstruction (M6) | **Planned** — [`cryptoguard/docs/ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md) |
 
-## Tabular Baseline Status & Canonical Benchmark
+## Tabular Baseline Status & Canonical Benchmark (Track A Archival Scope)
 
-All five Milestone 2.2 tabular model builders are implemented under `cryptoguard/src/cryptoguard/models/tabular/` and verified on the validation split (`30–34`; held-out test `35–49` remains strictly untouched). Note that **model implementation completion** (all 5 models integrated) is distinct from **final Milestone 2 benchmark acceptance** (which requires reproducible canonical reference runs, schema `v2.2.2` artifact/decision verification, and CI verification).
+All five Milestone 2.2 tabular model builders are implemented under `cryptoguard/src/cryptoguard/models/tabular/` and verified on the validation split (`30–34`; held-out test `35–49` remains strictly untouched). Note that **model implementation completion** (all 5 models integrated) is distinct from **final Track A benchmark freeze** (deferred to Milestone 3.9.4).
 
 - **Canonical CPU reference environment:** [`cryptoguard/configs/tabular/environment.cpu.lock.txt`](cryptoguard/configs/tabular/environment.cpu.lock.txt) (Python `3.13.6`, `numpy==2.5.5`, `pandas==3.1.1`, `scikit-learn==1.9.1`, `xgboost==3.4.1`, `matplotlib==3.11.2`). Flexible lower bounds remain in [`cryptoguard/pyproject.toml`](cryptoguard/pyproject.toml) (`[project.optional-dependencies] tabular`).
 - **Canonical benchmark manifest (Git-tracked):** [`cryptoguard/reports/milestone_2_2_canonical_manifest.json`](cryptoguard/reports/milestone_2_2_canonical_manifest.json) records exact runtime/BLAS metadata, dataset SHA-256 checksums, resolved configs (including explicit MLP `batch_size=256` across both controlled and tuned runs), validation metrics, and frozen thresholds.
@@ -39,10 +56,7 @@ All five Milestone 2.2 tabular model builders are implemented under `cryptoguard
 3. **Protocol & scaling policies preserved:**
    - Scaling policy (`MODEL_REQUIRES_SCALING` in `models/tabular/__init__.py`): `random_forest -> False` (unscaled `select_feature_set`), `mlp -> True` (`TrainOnlyStandardScaler` fit on `train_time` `1–29`).
    - Uses the shared hyperparameters and validation tuning grids in [`cryptoguard/configs/tabular/baselines.yaml`](cryptoguard/configs/tabular/baselines.yaml) (held-out test split `35–49` remains untouched).
-4. **Notebook & tests updated:**
-   - Populated Section 8 (Random Forest) and Section 10 (MLP) in `02_tabular_baselines.ipynb` using `ablation_runs` and `ACTIVE_MODELS`.
-   - Un-skipped and verified the Random Forest and MLP tests in [`cryptoguard/tests/test_tabular_models.py`](cryptoguard/tests/test_tabular_models.py) and [`cryptoguard/tests/test_tabular_training.py`](cryptoguard/tests/test_tabular_training.py).
-5. **Run CLI & verification commands (from `cryptoguard/`):**
+4. **Run CLI & verification commands (from `cryptoguard/`):**
    ```bash
    # Partial or single-model runs write into isolated experiments/tabular/partial_runs/<tag>/
    python scripts/train_tabular.py --models random_forest
@@ -60,10 +74,26 @@ All five Milestone 2.2 tabular model builders are implemented under `cryptoguard
 ## Documentation Index
 
 - **Package overview & quickstart:** [cryptoguard/README.md](cryptoguard/README.md)
+- **Feature & label provenance (M3.9.1):** [cryptoguard/docs/DATA_PROVENANCE.md](cryptoguard/docs/DATA_PROVENANCE.md)
+- **Benchmark limitations (M3.9.1):** [cryptoguard/docs/BENCHMARK_LIMITATIONS.md](cryptoguard/docs/BENCHMARK_LIMITATIONS.md)
+- **Track A & Track B definitions (M3.9.1):** [cryptoguard/docs/RESEARCH_TRACKS.md](cryptoguard/docs/RESEARCH_TRACKS.md)
+- **Evaluation protocol (v1.1):** [cryptoguard/docs/EXPERIMENT_PROTOCOL.md](cryptoguard/docs/EXPERIMENT_PROTOCOL.md)
 - **Dataset specification:** [cryptoguard/docs/dataset.md](cryptoguard/docs/dataset.md)
 - **Data leakage & temporal framing:** [cryptoguard/docs/data_leakage.md](cryptoguard/docs/data_leakage.md)
 - **Research methodology:** [cryptoguard/docs/methodology.md](cryptoguard/docs/methodology.md)
 - **Technical architecture:** [cryptoguard/docs/architecture.md](cryptoguard/docs/architecture.md)
-- **Experimental setup & commands:** [cryptoguard/docs/experiments.md](cryptoguard/docs/experiments.md)
-- **Milestone 1 completion report:** [cryptoguard/docs/milestone_1_report.md](cryptoguard/docs/milestone_1_report.md)
-- **Frozen Milestone 1 protocol:** [cryptoguard/docs/EXPERIMENT_PROTOCOL.md](cryptoguard/docs/EXPERIMENT_PROTOCOL.md)
+- **Experimental setup & preserved results:** [cryptoguard/docs/experiments.md](cryptoguard/docs/experiments.md)
+- **Milestone 1 completion report (archived with M3.9.1 addendum):** [cryptoguard/docs/milestone_1_report.md](cryptoguard/docs/milestone_1_report.md)
+- **Milestone 4.1 Elliptic++ Integration & Temporal Audit (Track B):** [cryptoguard/reports/milestone_4_1/integration_summary.md](cryptoguard/reports/milestone_4_1/integration_summary.md)
+- **Elliptic++ EDA Notebook:** [cryptoguard/notebooks/04_elliptic_pp_eda.ipynb](cryptoguard/notebooks/04_elliptic_pp_eda.ipynb)
+- **Milestone 4.3.1 Freeze Summary (Multi-Aggregator GraphSAGE):** [cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md](cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md)
+- **Milestone 4.3.2 Freeze Summary (Structural & Positional Encoding / DSE):** [cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)
+- **Structural & Positional Encoding Notebook (Read-Only Artifacts):** [cryptoguard/notebooks/07_elliptic_pp_structural_positional_encoding.ipynb](cryptoguard/notebooks/07_elliptic_pp_structural_positional_encoding.ipynb)
+- **Active Roadmap Decision Record (Track A/B/C, M4–M6):** [cryptoguard/docs/ROADMAP_DECISION_M4_1.md](cryptoguard/docs/ROADMAP_DECISION_M4_1.md)
+- **Track A Frozen Benchmark Summary (M3.9.4):** [cryptoguard/reports/track_a/benchmark_summary.md](cryptoguard/reports/track_a/benchmark_summary.md)
+- **Track A Freeze Decision (M3.9.4):** [cryptoguard/reports/track_a/freeze_decision.md](cryptoguard/reports/track_a/freeze_decision.md)
+- **Finalized GNN Research Notebook (Read-Only):** [cryptoguard/notebooks/03_gnn_benchmarks.ipynb](cryptoguard/notebooks/03_gnn_benchmarks.ipynb)
+- **Track B Transition Roadmap (Planned, Unimplemented):** [cryptoguard/docs/TRACK_B_ROADMAP.md](cryptoguard/docs/TRACK_B_ROADMAP.md)
+- **Milestone 3.9.4 Freeze Summary & Storage Audit:** [cryptoguard/reports/milestone_3_9_4/milestone_summary.md](cryptoguard/reports/milestone_3_9_4/milestone_summary.md)
+- **Tracked Milestone 3.9 audit summary:** [cryptoguard/reports/milestone_3_9/audit_summary.md](cryptoguard/reports/milestone_3_9/audit_summary.md)
+- **Milestone 3.9.1 protocol correction summary:** [cryptoguard/reports/milestone_3_9_1/protocol_correction_summary.md](cryptoguard/reports/milestone_3_9_1/protocol_correction_summary.md)

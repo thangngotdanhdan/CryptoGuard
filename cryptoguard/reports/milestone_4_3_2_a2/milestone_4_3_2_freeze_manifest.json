@@ -1,0 +1,517 @@
+{
+  "schema_version": "4.3.2-freeze-1.0",
+  "milestone": "Milestone 4.3.2 \u2014 Structural and Positional Encoding (Directed Structural Encoding)",
+  "status": "COMPLETE AND FROZEN",
+  "independent_review_status": "APPROVED_BY_CODEX_NO_MATERIAL_BLOCKERS",
+  "frozen_at_utc": "2026-12-17T03:04:54.125598+00:00",
+  "base_git_checkpoint_sha": "5cb56133817f3049c4e8d213b4929631aa591927",
+  "corrections_applied": {
+    "R01": "Renamed reported cumulative A2 cycle-node counts (2,372 at c=1 to 81,539 at c=34) to Kahn residual node counts and distinguished Kahn topological-peeling residuals (cycle members plus downstream reachable nodes) from strict SCC cycle membership.",
+    "R02": "Replaced unsupported convergence phrasing with accurate validation-AP early-stopping (patience=20) and observed training-efficiency statements.",
+    "R03": "Qualified causal claims regarding DSE, parameter-count controls, exact-shape noise controls, and descriptive subgroup behavior (including out_deg==0 reversal and same-step vs. prior-step context).",
+    "held_out_loading_distinction": "Distinguished physical CSV ingestion by the shared EllipticPlusPlusLoader (reading steps 1-49 during schema validation) from zero experimental participation of held-out steps 35-49 in graph construction, encoding, preprocessing, training, threshold selection, and evaluation."
+  },
+  "source_code_fingerprints": {
+    "historical_t4_confirmation_12_files": "5643fdfcbbedf721cc311db3ee13b27c1adfcebee19efe81f090a2f6cb5cd12d",
+    "a2_production_closure_13_files": "b9164e6e326bd5104acecae702e378e14f9c45497726a7e2fdea546e3c95b739",
+    "preserved_m431_original_46_files_match": true
+  },
+  "dataset_and_encoding_fingerprints": {
+    "raw_elliptic_pp_8_files": {
+      "AddrAddr_edgelist.csv": "ffba894458e262a691e5e4d006f5dc1d0e069fabfe828f443fd157bf7f8393f2",
+      "AddrTx_edgelist.csv": "f5f903f752387f66a1bccaeff54e293b2e8470fcddf5eb56b88aa06fd23a8f3b",
+      "TxAddr_edgelist.csv": "9f5afbdde7bc3d91fb7a4655be55799d6504cd0063ae55a0753a5a41189932b8",
+      "txs_classes.csv": "013a11742969071a906878ded0319571df0657f9b7133e5c6cdb36217bf0d240",
+      "txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
+      "txs_features.csv": "2db326ec8ddb68f1d810c1834e1ff62e0a8300378f0984a1e3b2ca82a439821b",
+      "wallets_classes.csv": "4e5132c99f941666bf1fefd4100a1428d339c9252ec6987909e1adf8eac902f9",
+      "wallets_features.csv": "317daca2810c355ddfdb8c0dab34cf11d1aa90567fe975090c7e5a901386eb77"
+    },
+    "a2_dse_34cutoffs_combined_sha256": "0a3e0717d54f610051f87ececd87ef5deb86a4af06ccbe2380db29e1a3cdc309",
+    "a2_graph_edge_sha256": "19e145a8f27f48522cfab6bd10418019004f58d4bca780fa1eb42aa5be5f0e29",
+    "a2_base_scaler_sha256": "2a73eaf1832c8eef8c43b636a2238e1aca90724f1d7156b67567539dcb8b017b",
+    "a2_dse_scaler_sha256": "96301a01eba174c193eadf5da4085d35f9b1cf4ed0699119080e2da94fd4bb55",
+    "a2_val_cohort_sha256": "de794920a45bfb512dd3aecae2ce9349df1f96d2fa865cf167e7cc72ba8ae033",
+    "t4_dse_feature_sha256": "c42e628e2b3b7c053d528602467f582b8564ff010da5d96047b8f579dd638c7f"
+  },
+  "experimental_inventory_summary": {
+    "total_m432_runs": 43,
+    "t4_pilot_runs": 4,
+    "t4_confirmation_runs": 30,
+    "a2_confirmation_runs": 9,
+    "all_checkpoints_replayed": true,
+    "t4_pilot_max_abs_prob_diff": 1.1920928955078125e-07,
+    "t4_confirmation_max_abs_prob_diff": 2.682209014892578e-07,
+    "a2_confirmation_max_abs_prob_diff": 1.4901161193847656e-07,
+    "a2_confirmation_max_ap_diff": 6.551532043541641e-07,
+    "held_out_test_evaluated": false
+  },
+  "notebook_07_frozen": {
+    "path": "cryptoguard/notebooks/07_elliptic_pp_structural_positional_encoding.ipynb",
+    "sha256": "d0cdca794f0d2cef9e08c743eb95124837ed9af729b72547e918ef54cd6c501e",
+    "size_bytes": 1892960,
+    "cells": 25,
+    "code_cells": 13,
+    "errors": 0,
+    "embedded_pngs": 9,
+    "previous_t4_manifest_sha256": "d7a7330f4b1973b46e6dac8e429c22a3a22994399a5c80d500c68d3047d4b2da",
+    "previous_a2_manifest_sha256": "918cf4f4ba6cfb45031252c021c82939ee659d7dcd9ea1cf5a37899332d88eea"
+  },
+  "preserved_historical_execution_manifests": {
+    "cryptoguard/reports/milestone_4_3_2/pilot_artifact_manifest.json": {
+      "sha256": "2daf96663e83150ddce61518afa18eb78d5e2447d90464f24931a0a9d0ee4593",
+      "size_bytes": 14168
+    },
+    "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_artifact_manifest.json": {
+      "sha256": "2df6b99ae0dd6927d3a51b44c577b5d16a99bbced3b5657b2b239f0e4a9fcdd8",
+      "size_bytes": 72172
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_artifact_manifest.json": {
+      "sha256": "27be702ba9d5bcdc904f5faf2f6269dac94d466ca6227c2d9c6f42bf480a73af",
+      "size_bytes": 37803
+    }
+  },
+  "revised_documents_post_r01_r03": {
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_experiment_protocol.md": {
+      "revised_sha256": "66f1c262b9cf4bf421f93c485cbe3829285b736ccb247a45374b2045f894b85c",
+      "size_bytes": 9231,
+      "previous_manifest_sha256": "014441018fb8f3610988db0ffdd9dd93566966d86852f05e24a7a2345be163c5"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_encoding_specification.md": {
+      "revised_sha256": "8b3929113b1cabfc889d44775b57ce4213e5a50256033fd82ed06dc42f440511",
+      "size_bytes": 14610,
+      "previous_manifest_sha256": "3e2aea10ab259a2c028e1a070cc8a0c999e17f6c9d09723c0b6f5b82cefb75c2"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_temporal_audit.md": {
+      "revised_sha256": "5941fe6c982fd3e97f9716a280e8b4eea87931ea16e3288a2522855f078150e3",
+      "size_bytes": 8687,
+      "previous_manifest_sha256": "c606b8b985910b0b70069f02b9df8d63ebdd84fb7104075b8009dd2179fac051"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_resource_preflight.md": {
+      "revised_sha256": "2a77173f59751d0e77bfa475f014cebce7b9424afac5a5a042681f96d5ce8d55",
+      "size_bytes": 8086,
+      "previous_manifest_sha256": "0aa512719aea9ced6dae332a1b916576618bc5906967b9d79fb48f8d62256136"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_test_report.md": {
+      "revised_sha256": "2ebc1934b2478bcaaa4f17e5d123131ce5545de68a358db11639666de6365a70",
+      "size_bytes": 6111,
+      "previous_manifest_sha256": "491bffbab170a4d8691984895deec286b00d70785493fc8362f9bcdbe5faea9e"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_implementation_report.md": {
+      "revised_sha256": "04886756b22b1284fabf0dc15d9c931c8c17bd4ddfaf5530aaeb67e57e307f9a",
+      "size_bytes": 11213,
+      "previous_manifest_sha256": "f672516bca3b5b8bab44c6efa25920d48ec02f9aeb5a847532bb14a1d14c0bb9"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_checkpoint_replay_report.md": {
+      "revised_sha256": "67c915bbb69633b00375291052f4bf09214e24ef8d4dd86473d250bbb6b2332b",
+      "size_bytes": 4958,
+      "previous_manifest_sha256": "30a5206df8863d066c9445b9d2bad341187728efad3ca7a51626b4460bd6ca2a"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_report.md": {
+      "revised_sha256": "77188b1816acfe4e0df0c52d0143656081f6d4b59386d5eec485d9e1aa2b8832",
+      "size_bytes": 16468,
+      "previous_manifest_sha256": "5ef74a68fa2789746ddc0c9ee5d640de35180fce44afe20c7fefebc05014a6d2"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/cross_task_dse_summary.md": {
+      "revised_sha256": "4dbc3ffc36e251e64849a7485234f204cf4827e31581d153795651bbe0add0bf",
+      "size_bytes": 9519,
+      "previous_manifest_sha256": "840f26d4fbd621c0eac0c56e669aba14ce43daff45095ec6bc6a82125852b42c"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_proposal.md": {
+      "revised_sha256": "ad4df7aaefde2be12c7c0b39c047b94811ce66d4488457da58556640aa22cd38",
+      "size_bytes": 4871,
+      "previous_manifest_sha256": "7f4ec2a02a929c2b0bdaf494d98cda623aeeb9c7d6d922d412bfa5fc9183be46"
+    },
+    "cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md": {
+      "revised_sha256": "77850e3bea9b298dc22cbc8f482276c5db8f7b2506e9a25a915ee79463b33e1a",
+      "size_bytes": 10061,
+      "previous_manifest_sha256": null
+    },
+    "cryptoguard/notebooks/07_elliptic_pp_structural_positional_encoding.ipynb": {
+      "revised_sha256": "d0cdca794f0d2cef9e08c743eb95124837ed9af729b72547e918ef54cd6c501e",
+      "size_bytes": 1892960,
+      "previous_manifest_sha256": "918cf4f4ba6cfb45031252c021c82939ee659d7dcd9ea1cf5a37899332d88eea"
+    },
+    "cryptoguard/docs/ROADMAP_DECISION_M4_1.md": {
+      "revised_sha256": "42ab9d7a62146b484d75e1eb457ef6c40e7df75e2543286b739af412304d3979",
+      "size_bytes": 14668,
+      "previous_manifest_sha256": null
+    },
+    "README.md": {
+      "revised_sha256": "52b0d6e093d65763416a10d91adf14060586dd96be36ab532d9c822882cb7d71",
+      "size_bytes": 15523,
+      "previous_manifest_sha256": null
+    },
+    "cryptoguard/README.md": {
+      "revised_sha256": "33987a194faaec3b0e6c51915eccaea2655122f0c15f0c65f243799fb73489dc",
+      "size_bytes": 8832,
+      "previous_manifest_sha256": null
+    }
+  },
+  "protected_artifact_verification": {
+    "m391_historical_1555": {
+      "matched": 1555,
+      "total": 1555,
+      "passed": true,
+      "diffs": []
+    },
+    "m394_freeze_24": {
+      "matched": 24,
+      "total": 24,
+      "passed": true,
+      "diffs": []
+    },
+    "track_a_ckpt_pred_316": {
+      "matched": 316,
+      "total": 316,
+      "passed": true,
+      "diffs": []
+    },
+    "elliptic_pp_raw_8": {
+      "matched": 8,
+      "total": 8,
+      "passed": true,
+      "diffs": []
+    },
+    "m43_original_144": {
+      "matched": 144,
+      "total": 144,
+      "passed": true,
+      "diffs": [],
+      "manifests": 18
+    },
+    "m431_legacy_76": {
+      "matched": 76,
+      "total": 76,
+      "passed": true,
+      "diffs": []
+    },
+    "m431_confirmation_90": {
+      "matched": 90,
+      "total": 90,
+      "passed": true,
+      "diffs": []
+    },
+    "m431_frozen_reports_9": {
+      "matched": 9,
+      "total": 9,
+      "passed": true,
+      "diffs": []
+    },
+    "m431_source_closure_46": {
+      "matched": 46,
+      "total": 46,
+      "passed": true,
+      "diffs": []
+    },
+    "notebook_06": {
+      "sha256": "4d3c0bf44c4faff194253c3dbc8ed28b846ddb5046d543bb2410f44b921a30f6",
+      "expected": "4d3c0bf44c4faff194253c3dbc8ed28b846ddb5046d543bb2410f44b921a30f6",
+      "passed": true
+    },
+    "m432_t4_pilot_runs_24": {
+      "matched": 24,
+      "total": 24,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_t4_pilot_reports_12": {
+      "matched": 12,
+      "total": 12,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_t4_confirmation_runs_180": {
+      "matched": 180,
+      "total": 180,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_t4_confirmation_reports_10": {
+      "matched": 10,
+      "total": 10,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_t4_runner_matches_t4_manifest": true,
+    "m432_a2_confirmation_runs_54": {
+      "matched": 54,
+      "total": 54,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_a2_source_closure_13": {
+      "matched": 13,
+      "total": 13,
+      "passed": true,
+      "diffs": []
+    },
+    "m432_a2_immutable_csv_json_10": {
+      "matched": 10,
+      "total": 10,
+      "passed": true,
+      "diffs": []
+    },
+    "heldout_prediction_files": [],
+    "zero_heldout_experimental_participation": true
+  },
+  "architectural_decision": {
+    "retained_optional_module": "Directed Structural Encoding (DSE) \u2014 src/cryptoguard/graph/encodings/directed_se.py",
+    "next_milestone": "Milestone 4.4 \u2014 Heterogeneous GNNs",
+    "track_b_archival_framing_preserved": true
+  },
+  "selective_git_commit_allowlist": {
+    "total_files_including_self": 63,
+    "manifest_self_path": "cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_manifest.json",
+    "files_hashed": {
+      "README.md": {
+        "sha256": "52b0d6e093d65763416a10d91adf14060586dd96be36ab532d9c822882cb7d71",
+        "size_bytes": 15523
+      },
+      "cryptoguard/README.md": {
+        "sha256": "33987a194faaec3b0e6c51915eccaea2655122f0c15f0c65f243799fb73489dc",
+        "size_bytes": 8832
+      },
+      "cryptoguard/docs/ROADMAP_DECISION_M4_1.md": {
+        "sha256": "42ab9d7a62146b484d75e1eb457ef6c40e7df75e2543286b739af412304d3979",
+        "size_bytes": 14668
+      },
+      "cryptoguard/notebooks/07_elliptic_pp_structural_positional_encoding.ipynb": {
+        "sha256": "d0cdca794f0d2cef9e08c743eb95124837ed9af729b72547e918ef54cd6c501e",
+        "size_bytes": 1892960
+      },
+      "cryptoguard/reports/milestone_4_3_2/degree_stratified_diagnostic.csv": {
+        "sha256": "63804cee0f13d8c7d127dcf76434377ae074845c63896dfb2d453f975b7f44ba",
+        "size_bytes": 1436
+      },
+      "cryptoguard/reports/milestone_4_3_2/encoding_feature_audit.csv": {
+        "sha256": "2ec038a218d888037030bdeb34c4019666eda0ac696afe4da65291e3e9596e77",
+        "size_bytes": 9216
+      },
+      "cryptoguard/reports/milestone_4_3_2/encoding_resource_usage.csv": {
+        "sha256": "f66b67c61ed2ef4b954654ae66f880bf3f4de6b9219eac5580f3022d6f726ca7",
+        "size_bytes": 580
+      },
+      "cryptoguard/reports/milestone_4_3_2/encoding_specification.md": {
+        "sha256": "f3135dc0bf40ba2f368f7b81fa5263fc8a31f9ad116e3295803ddd7568d033ee",
+        "size_bytes": 4202
+      },
+      "cryptoguard/reports/milestone_4_3_2/next_experiment_proposal.md": {
+        "sha256": "65aa3156b0395739c513e4604b4d50aa45bb705d10fbc6f34286c1db57488845",
+        "size_bytes": 3465
+      },
+      "cryptoguard/reports/milestone_4_3_2/per_cutoff_results.csv": {
+        "sha256": "ca5a3eb72368ff8dc62d9a7a81b58328de8896ae0795abcaef9bb16a6f546a67",
+        "size_bytes": 1893
+      },
+      "cryptoguard/reports/milestone_4_3_2/pilot_artifact_manifest.json": {
+        "sha256": "2daf96663e83150ddce61518afa18eb78d5e2447d90464f24931a0a9d0ee4593",
+        "size_bytes": 14168
+      },
+      "cryptoguard/reports/milestone_4_3_2/pilot_report.md": {
+        "sha256": "54adfa141548f95aea63f6be1b469ca52cfe06b22a3f98f4f826ebfffc3bd822",
+        "size_bytes": 10219
+      },
+      "cryptoguard/reports/milestone_4_3_2/pilot_resource_usage.csv": {
+        "sha256": "0e14f238d192f4f202d18ec2b985290c90c58d93e50a26e9a3d82d15e4c7141d",
+        "size_bytes": 848
+      },
+      "cryptoguard/reports/milestone_4_3_2/pilot_results.csv": {
+        "sha256": "3cfa1fc2c925a053572af8364d67caeb8de3f8f2060a5ab06304403ba4338140",
+        "size_bytes": 2098
+      },
+      "cryptoguard/reports/milestone_4_3_2/spectral_numerical_audit.md": {
+        "sha256": "be21cb438e77d94c551f0562489e52889d5ff1470da048d9a4e1caaff07be512",
+        "size_bytes": 7501
+      },
+      "cryptoguard/reports/milestone_4_3_2/temporal_encoding_audit.md": {
+        "sha256": "4add7718d60a59c837a1901c4250f053be718abd248040f74f3207249a3ae3ee",
+        "size_bytes": 3185
+      },
+      "cryptoguard/reports/milestone_4_3_2/test_report.md": {
+        "sha256": "084008d76c280bfe0064be190db7bb979ba8e1050ecfc0d7fbc542f023f382d0",
+        "size_bytes": 3490
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_audit_summary.json": {
+        "sha256": "876889e7a4aa01126f1a95e8a49f29a9c219aa0e1bcf8cd1494b569a6fc6c39e",
+        "size_bytes": 43318
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_checkpoint_replay_report.md": {
+        "sha256": "67c915bbb69633b00375291052f4bf09214e24ef8d4dd86473d250bbb6b2332b",
+        "size_bytes": 4958
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_artifact_manifest.json": {
+        "sha256": "27be702ba9d5bcdc904f5faf2f6269dac94d466ca6227c2d9c6f42bf480a73af",
+        "size_bytes": 37803
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_report.md": {
+        "sha256": "77188b1816acfe4e0df0c52d0143656081f6d4b59386d5eec485d9e1aa2b8832",
+        "size_bytes": 16468
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_results.csv": {
+        "sha256": "c0aa27c658010c8297cf07c3a137038d2c09ea034f861efeedc5ed39fa58598c",
+        "size_bytes": 6263
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_confirmation_summary.csv": {
+        "sha256": "88fd25ffe28960447c63e5cc27dc31cc029ab6990101e1c26e45265c39e0fe88",
+        "size_bytes": 2186
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_degree_stratified_results.csv": {
+        "sha256": "8818508fabe02ccacc147c596169f88eb71f65632f0c2bafa85f268d56ea25f2",
+        "size_bytes": 17840
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_encoding_audit.csv": {
+        "sha256": "ddfe7b3d136d4a3f56820e3d282c87623beaae08eff03f4937c535b5ed43a724",
+        "size_bytes": 8186
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_encoding_specification.md": {
+        "sha256": "8b3929113b1cabfc889d44775b57ce4213e5a50256033fd82ed06dc42f440511",
+        "size_bytes": 14610
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_experiment_protocol.md": {
+        "sha256": "66f1c262b9cf4bf421f93c485cbe3829285b736ccb247a45374b2045f894b85c",
+        "size_bytes": 9231
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_implementation_report.md": {
+        "sha256": "04886756b22b1284fabf0dc15d9c931c8c17bd4ddfaf5530aaeb67e57e307f9a",
+        "size_bytes": 11213
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_paired_comparisons.csv": {
+        "sha256": "82db2715e2ef20efcf2434bbd64f8f96829d1d89d851fd7da980352e0d79ebbc",
+        "size_bytes": 1123
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_per_cutoff_results.csv": {
+        "sha256": "8884f6db590a111668757d7997a6192b3132be14226f7d58b071df695aadf4bd",
+        "size_bytes": 4450
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_preflight_results.csv": {
+        "sha256": "15ef00dff2970788c373edcd68fd6a749fe36897490b064076582414925d0d48",
+        "size_bytes": 5891
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_preflight_summary.json": {
+        "sha256": "eff9b856e192422467236d1cc871107028d455b3d40ef51dd120ed9c37730a53",
+        "size_bytes": 4183
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_resource_preflight.md": {
+        "sha256": "2a77173f59751d0e77bfa475f014cebce7b9424afac5a5a042681f96d5ce8d55",
+        "size_bytes": 8086
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_resource_usage.csv": {
+        "sha256": "5279e28f157489975ae806e3bd87922c25647470b3149c31750ef29d9134f62a",
+        "size_bytes": 1426
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_temporal_audit.md": {
+        "sha256": "5941fe6c982fd3e97f9716a280e8b4eea87931ea16e3288a2522855f078150e3",
+        "size_bytes": 8687
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/a2_test_report.md": {
+        "sha256": "2ebc1934b2478bcaaa4f17e5d123131ce5545de68a358db11639666de6365a70",
+        "size_bytes": 6111
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/cross_task_dse_summary.md": {
+        "sha256": "4dbc3ffc36e251e64849a7485234f204cf4827e31581d153795651bbe0add0bf",
+        "size_bytes": 9519
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_proposal.md": {
+        "sha256": "ad4df7aaefde2be12c7c0b39c047b94811ce66d4488457da58556640aa22cd38",
+        "size_bytes": 4871
+      },
+      "cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md": {
+        "sha256": "77850e3bea9b298dc22cbc8f482276c5db8f7b2506e9a25a915ee79463b33e1a",
+        "size_bytes": 10061
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/checkpoint_replay_report.md": {
+        "sha256": "5c7207a1167772d8b42e6a0f78dd67809929d5f1c1a3965d5d7b9f5695de2aa6",
+        "size_bytes": 3459
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_artifact_manifest.json": {
+        "sha256": "2df6b99ae0dd6927d3a51b44c577b5d16a99bbced3b5657b2b239f0e4a9fcdd8",
+        "size_bytes": 72172
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_protocol.md": {
+        "sha256": "5c28e7fa1c60a9cbb0c82529e6fa3b062d7aa1c25e158fe4d366223d51a378d4",
+        "size_bytes": 7737
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_report.md": {
+        "sha256": "87963e765f87017d4e006e4c23de0ce10d8bf04871463eb8a4829c71cb114ee6",
+        "size_bytes": 12697
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_results.csv": {
+        "sha256": "09d71ad99294222b3e7a729693da901887c4f505c1b3a7363cbfde4d05175423",
+        "size_bytes": 17308
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/confirmation_summary.csv": {
+        "sha256": "b55a6012360079e138c06ff0ecd7cab40d3453c4c0d783635ef3b19152d332a2",
+        "size_bytes": 3721
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/degree_stratified_results.csv": {
+        "sha256": "29192c42b3c907e5dff741ebf0b6eb5251a011cb3c2e65b1683e02d9de6113d7",
+        "size_bytes": 7476
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/next_experiment_proposal.md": {
+        "sha256": "222bb09ac5b5e0f9896b278f6aba79c6a34ddc64d34f01875c78cf697b4c1783",
+        "size_bytes": 3284
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/paired_comparisons.csv": {
+        "sha256": "fb529f51d828415b4e3219aecea5d8f82430e5d8a5fc132c9c66ebed48e7d79e",
+        "size_bytes": 1697
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/per_cutoff_results.csv": {
+        "sha256": "5782d8de7684b553db53a20d160ae6bbab541d284c6b471abee4a102ea04822a",
+        "size_bytes": 7790
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/resource_usage.csv": {
+        "sha256": "7043f9207e5b76aa175deb674c5556d1042a4f26517eddb5daffcb3158e0b26d",
+        "size_bytes": 4159
+      },
+      "cryptoguard/reports/milestone_4_3_2_confirmation/scientific_addendum_a2_gate.md": {
+        "sha256": "46c55079c45be8593b4ec655ba183e912fbb95d4d46e7effa57bc7b578a6f387",
+        "size_bytes": 4479
+      },
+      "cryptoguard/scripts/run_a2_dse_confirmation.py": {
+        "sha256": "ad4bbf2d3e73b6e7fb287e651cc2eaafc53698181df47458de13424fb3b8371b",
+        "size_bytes": 115827
+      },
+      "cryptoguard/scripts/run_t4_dse_confirmation.py": {
+        "sha256": "540771224536eb9129e385ae7008702ecfabb95e6abde60b50ea7f9e15ac3e40",
+        "size_bytes": 36465
+      },
+      "cryptoguard/scripts/run_t4_encoding_pilot.py": {
+        "sha256": "11f693576882f53ae48ce61e21560840e4c991a1dd5420c90e88bb8e2bfccf3d",
+        "size_bytes": 45380
+      },
+      "cryptoguard/src/cryptoguard/graph/encodings/__init__.py": {
+        "sha256": "f0d55ecabcd1bcbf718a4d44ff24943ca722699ac50bc51739c4fd34a265511c",
+        "size_bytes": 2367
+      },
+      "cryptoguard/src/cryptoguard/graph/encodings/anchor_pe.py": {
+        "sha256": "e9f19d4d68f2e16e329cd823a55d257a9123647e0237835c0061067bf3d24110",
+        "size_bytes": 11785
+      },
+      "cryptoguard/src/cryptoguard/graph/encodings/directed_se.py": {
+        "sha256": "0e979d71908188be5c9e70c4fc3d61bfba34c09d2b8de035df1f085b82aa3f4f",
+        "size_bytes": 13421
+      },
+      "cryptoguard/src/cryptoguard/graph/encodings/laplacian_pe.py": {
+        "sha256": "5b4303da335f51f778c7d6ff7b29cf9a5ae01452fca7ae10dfaf38e2edb505eb",
+        "size_bytes": 21539
+      },
+      "cryptoguard/src/cryptoguard/graph/encodings/pipeline.py": {
+        "sha256": "553f53ed8f8e30dfb470b4db850accd12527d0baaec262750ff243279ae0f617",
+        "size_bytes": 17818
+      },
+      "cryptoguard/tests/test_a2_dse_extension.py": {
+        "sha256": "6b5008be2642e465311228c4fb04ff8cf5aa3851cd3aa55d56f11bfc596bb62e",
+        "size_bytes": 37921
+      },
+      "cryptoguard/tests/test_dse_confirmation.py": {
+        "sha256": "9db9671e813cb9976c8bddef309f9fbe2017b6a8252754605b1384473c903249",
+        "size_bytes": 9978
+      },
+      "cryptoguard/tests/test_structural_positional_encodings.py": {
+        "sha256": "996219f2f0832359b8c7e2c0a41e54206345042b519d7676b98ee0b9b8d28303",
+        "size_bytes": 30019
+      }
+    }
+  }
+}

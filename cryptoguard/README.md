@@ -2,19 +2,36 @@
 
 Reproducible Graph Machine Learning research platform for explainable illicit Bitcoin transaction screening on the Elliptic dataset.
 
-> **Status:** Milestone 1 (Data Foundation) and Milestone 2.1 (Shared Evaluation Framework) complete. Milestone 2.2 (Tabular Baselines) has all five models (Dummy, Logistic Regression, Random Forest, XGBoost, MLP) implemented and benchmarked on validation (`30–34`) under the canonical CPU reference environment ([configs/tabular/environment.cpu.lock.txt](configs/tabular/environment.cpu.lock.txt)); held-out test split (`35–49`) remains strictly untouched and Milestones 3–4 have not started.
+> **Status & Scope (Milestone 4.3.2 Frozen — Next: Milestone 4.4 Heterogeneous GNNs):** **Track A** (original Elliptic archival validation benchmark) is **FROZEN** (`160` unique validation runs recomputed; [reports/track_a/benchmark_summary.md](reports/track_a/benchmark_summary.md)). Under **Track B (Elliptic++)**, Milestones `4.1–4.3.2` are complete, with **Milestone 4.3.1** ([milestone_4_3_1_freeze_summary.md](reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md)) and **Milestone 4.3.2 — Structural & Positional Encoding** ([milestone_4_3_2_freeze_summary.md](reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md), [notebooks/07_elliptic_pp_structural_positional_encoding.ipynb](notebooks/07_elliptic_pp_structural_positional_encoding.ipynb)) **COMPLETE AND FROZEN**. Directed Structural Encoding (`DSE`, `src/cryptoguard/graph/encodings/directed_se.py`) is retained as an optional structural encoding module as the project advances to **Milestone 4.4 — Heterogeneous GNNs**. Held-out test partitions (`steps 35–49`) have zero experimental participation across all completed milestones (`0` test evaluations).
+>
+> Neither Track A nor Track B is leakage-free; Track B evaluates heterogeneous, temporal, and geometric architectures on the official Elliptic++ archival release, while full point-in-time blockchain reconstruction is deferred to **Track C (Milestone 6)** ([docs/ROADMAP_DECISION_M4_1.md](docs/ROADMAP_DECISION_M4_1.md)).
 
 ## Documentation
 
 | Document | Scope |
 |---|---|
-| [docs/dataset.md](docs/dataset.md) | Elliptic dataset schema, labels, feature sets (`local_only` / `local_plus_aggregated`), validation contract, and dataset limitations. |
-| [docs/data_leakage.md](docs/data_leakage.md) | Chronological splitting, partition-first graph isolation, train-only scaling, retrospective snapshot framing, and unresolved leakage caveats. |
-| [docs/methodology.md](docs/methodology.md) | Problem formulation, mathematical definitions, preprocessing pipeline, and planned modeling/evaluation methodology. |
+| [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md) | Reconstructed Elliptic feature groups (`1–21`, `22–93` fixed block `575,059`, `94–129`, `130–165`), upstream z-scoring, label provenance, and `15` unresolved columns. |
+| [docs/BENCHMARK_LIMITATIONS.md](docs/BENCHMARK_LIMITATIONS.md) | Confirmed temporal leakage channels (`F1–F9`), permitted vs. prohibited claims, directional message-passing caveats, and open risks. |
+| [docs/RESEARCH_TRACKS.md](docs/RESEARCH_TRACKS.md) | Formal separation of Track A (active archival benchmark) and Track B (planned, unimplemented prospective benchmark). |
+| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Binding v1.1 evaluation, isolation, and Track A / Track B protocol. |
+| [docs/dataset.md](docs/dataset.md) | Elliptic dataset schema, labels, canonical feature sets (`local_only` / `local_plus_aggregated`), validation contract, and dataset limitations. |
+| [docs/data_leakage.md](docs/data_leakage.md) | Application-side partition isolation (`F10`), train-only scaling, and dataset-inherent temporal leakage channels (`F1–F9`). |
+| [docs/methodology.md](docs/methodology.md) | Problem formulation, mathematical definitions, preprocessing pipeline, and modeling/evaluation methodology. |
 | [docs/architecture.md](docs/architecture.md) | Repository layout, module responsibilities, Mermaid data-flow diagram, dependency strategy, and key design trade-offs. |
-| [docs/experiments.md](docs/experiments.md) | Verified Milestone 1 split counts, configuration conventions, planned model comparisons, and verification commands. |
-| [docs/milestone_1_report.md](docs/milestone_1_report.md) | Final Milestone 1 completion report, verified dataset/EDA statistics, blocked checks, and Milestone 2 readiness. |
-| [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | Frozen v1.0 Milestone 1 evaluation and leakage-prevention protocol. |
+| [docs/experiments.md](docs/experiments.md) | Verified split counts, preserved Milestone 2.2 & 3.1–3.8 validation summaries, configuration conventions, and verification commands. |
+| [docs/milestone_1_report.md](docs/milestone_1_report.md) | Preserved Milestone 1 completion report (with Milestone 3.9.1 Historical Scope Addendum). |
+| [docs/ROADMAP_DECISION_M4_1.md](docs/ROADMAP_DECISION_M4_1.md) | Active Track A / Track B / Track C roadmap decision record (Milestones `4–6`), M4.3.1 & M4.3.2 freeze addenda, and M4.4 handoff. |
+| [reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md](reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md) | Milestone 4.3.1 freeze summary (`19` exploratory + `15` multi-seed A2 confirmation runs) and freeze manifest. |
+| [reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md](reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md) | Milestone 4.3.2 freeze summary (`4` T4 pilot + `30` T4 confirmation + `9` A2 confirmation runs), cross-task DSE decision, and freeze manifest. |
+| [notebooks/07_elliptic_pp_structural_positional_encoding.ipynb](notebooks/07_elliptic_pp_structural_positional_encoding.ipynb) | Executed Structural & Positional Encoding research notebook (`T4` pilot, `T4` confirmation, and `A2` confirmation; dynamically loaded, zero retraining). |
+| [reports/milestone_4_1/integration_summary.md](reports/milestone_4_1/integration_summary.md) | Milestone 4.1 Elliptic++ integration summary, schema/alignment/temporal/split audits, leakage risk matrix, and resource usage. |
+| [notebooks/04_elliptic_pp_eda.ipynb](notebooks/04_elliptic_pp_eda.ipynb) | Executed Elliptic++ EDA & temporal integrity notebook importing `cryptoguard.data.elliptic_pp` (zero training, held-out labels withheld). |
+| [reports/track_a/benchmark_summary.md](reports/track_a/benchmark_summary.md) | Frozen Track A validation benchmark summary (`160` unique runs recomputed), canonical CSVs, 8 figures, and [freeze_decision.md](reports/track_a/freeze_decision.md). |
+| [notebooks/03_gnn_benchmarks.ipynb](notebooks/03_gnn_benchmarks.ipynb) | Finalized read-only Track A GNN research notebook executing from verified saved artifacts without retraining. |
+| [docs/TRACK_B_ROADMAP.md](docs/TRACK_B_ROADMAP.md) | Planned (unimplemented) Track B temporal heterogeneous Elliptic++ roadmap (Milestones `4.1–5.3`) and rights/pilot gates. |
+| [reports/milestone_3_9_4/milestone_summary.md](reports/milestone_3_9_4/milestone_summary.md) | Milestone 3.9.4 freeze summary, verification report, storage inventory, Track B handoff, and remaining blockers. |
+| [reports/milestone_3_9/audit_summary.md](reports/milestone_3_9/audit_summary.md) | Git-tracked Milestone 3.9 independent leakage audit summary (`F1–F11`), provenance tables, and SHA-256 references to local audit artifacts. |
+| [reports/milestone_3_9_1/protocol_correction_summary.md](reports/milestone_3_9_1/protocol_correction_summary.md) | Milestone 3.9.1 protocol correction deliverables, documentation change log, and bit-for-bit archival integrity verification. |
 | [docs/RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) | Research hypotheses, planned ablations, and paper outline. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branch workflow, research integrity rules, and PR checklist. |
 
@@ -46,7 +63,7 @@ python -m pip install -r configs/tabular/environment.cpu.lock.txt && python -m p
 python -m pip install -e ".[ml,dev]"
 ```
 
-Verified local environment: Python `3.13.6`, `numpy 2.5.5`, `pandas 3.1.1`, `scikit-learn 1.9.1`, `torch 2.15.0+cpu`, `torch-geometric 2.8.1`, `pytest 9.2.0`. See [docs/architecture.md](docs/architecture.md) for the upstream PyG `torch.jit.script` `FutureWarning` note.
+Verified local environment: Python `3.13.6`, `numpy 2.5.5`, `pandas 3.1.1`, `scikit-learn 1.9.1`, `torch`, `torch-geometric`, `pytest 9.2.0`. See [docs/architecture.md](docs/architecture.md) for the upstream PyG `torch.jit.script` `FutureWarning` note.
 
 ### 3. Canonical Partition-First Pipeline
 
@@ -83,4 +100,4 @@ python scripts/check_graph.py
 
 ## Responsible Use
 
-Predicted illicit probabilities are **risk-screening signals** for analyst triage on historical snapshots, not proof of wrongdoing or a production AML compliance system.
+Predicted illicit probabilities under Track A are **release-era archival risk-screening signals** for controlled academic benchmarking on historical Elliptic data—not prospective real-time AML detection, not proof of wrongdoing, and not a production compliance system.

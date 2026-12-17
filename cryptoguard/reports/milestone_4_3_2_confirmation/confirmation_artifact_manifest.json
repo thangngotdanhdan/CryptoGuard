@@ -1,0 +1,1216 @@
+{
+  "schema_version": "4.3.2-dse-confirmation-1.0",
+  "milestone": "Milestone 4.3.2 \u2014 Controlled Multi-Seed T4 DSE Confirmation (NOT Frozen/Complete)",
+  "generated_at_utc": "2026-12-16T16:00:50.566739+00:00",
+  "git_base_checkpoint_sha": "5cb56133817f3049c4e8d213b4929631aa591927",
+  "source_code_fingerprint": {
+    "file_count": 12,
+    "combined_sha256": "5643fdfcbbedf721cc311db3ee13b27c1adfcebee19efe81f090a2f6cb5cd12d",
+    "files": {
+      "scripts/run_t4_dse_confirmation.py": "540771224536eb9129e385ae7008702ecfabb95e6abde60b50ea7f9e15ac3e40",
+      "src/cryptoguard/data/elliptic_pp/feature_sets.py": "7de6eb208e479ed347cd123fadebf3bc436a2dd1958e4affcb68daee8e03cfaa",
+      "src/cryptoguard/data/elliptic_pp/homogeneous_graphs.py": "a715f357974cdc7cdf19f42d4544cf42e792947e14b90f244a730642166f4b5e",
+      "src/cryptoguard/data/elliptic_pp/loader.py": "38d594f5efd513bd24ca03470081075095ddc90d088d91a3507e63f9321d1d38",
+      "src/cryptoguard/data/elliptic_pp/splits.py": "e0c9697a0abd3128cefdbe93d91809b0810b0a593b2d7aab0f571847fcfb2f99",
+      "src/cryptoguard/evaluation/metrics.py": "a31f603706f4845bb70c2a2e6296dba8184ed4d7de70c952f37705e773acdda5",
+      "src/cryptoguard/evaluation/thresholding.py": "b89c08a10ef2cb24d652b79ed25eaedcfcf020c029ed13d6788d9bdb9560980e",
+      "src/cryptoguard/graph/encodings/__init__.py": "f0d55ecabcd1bcbf718a4d44ff24943ca722699ac50bc51739c4fd34a265511c",
+      "src/cryptoguard/graph/encodings/directed_se.py": "7aff87aa3825c8a35d9291d90d4637b04b320b44a724497c9e9ae3a324342900",
+      "src/cryptoguard/graph/encodings/pipeline.py": "703364d6e940ea316ee288d06e08ff7574fc543bf5462da9cc736ea27eee2e86",
+      "src/cryptoguard/models/gnn/__init__.py": "02860b3b2c62898c0c904eebfb8788a2689b51a7b210c0688930d0968fe4de13",
+      "src/cryptoguard/models/gnn/graphsage.py": "01a0736e64e34cfd5742ac75bd15f94906dbcc87091bbd9e95d713838350513b"
+    }
+  },
+  "dse_feature_sha256": "c42e628e2b3b7c053d528602467f582b8564ff010da5d96047b8f579dd638c7f",
+  "total_runs_planned": 30,
+  "total_runs_completed": 30,
+  "total_runs_failed": 0,
+  "test_set_evaluated": false,
+  "checkpoint_replay_summary": {
+    "runs_replayed": 30,
+    "max_abs_prob_diff": 2.682209014892578e-07,
+    "max_ap_diff": 1.1102230246251565e-16
+  },
+  "notebook_07": {
+    "path": "notebooks/07_elliptic_pp_structural_positional_encoding.ipynb",
+    "sha256": "d7a7330f4b1973b46e6dac8e429c22a3a22994399a5c80d500c68d3047d4b2da",
+    "size_bytes": 1200671,
+    "cells": 19,
+    "code_cells": 9,
+    "errors": 0,
+    "embedded_pngs": 6
+  },
+  "protected_artifact_verification": {
+    "track_a": {
+      "passed": true,
+      "output": "Integrity verification: PASS | matched=1555/1555 | missing=0 | mismatched=0"
+    },
+    "elliptic_pp_raw": {
+      "matched": 8,
+      "total": 8,
+      "passed": true
+    },
+    "m43_original": {
+      "manifests": 18,
+      "matched": 144,
+      "total": 144,
+      "passed": true
+    },
+    "m431_exploratory_76": {
+      "matched": 76,
+      "total": 76,
+      "passed": true
+    },
+    "m431_confirmation_90": {
+      "matched": 90,
+      "total": 90,
+      "passed": true
+    },
+    "notebook_06": {
+      "sha256": "4d3c0bf44c4faff194253c3dbc8ed28b846ddb5046d543bb2410f44b921a30f6",
+      "expected": "4d3c0bf44c4faff194253c3dbc8ed28b846ddb5046d543bb2410f44b921a30f6",
+      "passed": true
+    },
+    "m431_frozen_reports": {
+      "matched": 9,
+      "total": 9,
+      "passed": true
+    },
+    "m432_pilot_runs": {
+      "matched": 24,
+      "total": 24,
+      "passed": true
+    },
+    "m432_pilot_reports": {
+      "matched": 12,
+      "total": 12,
+      "passed": true
+    },
+    "heldout_prediction_files": [],
+    "zero_heldout": true
+  },
+  "confirmation_runs": [
+    {
+      "variant_id": "C0_dir_baseline",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "29a584680d7b402300d302b03ac1b3d73fbf6e2e48d29a6b7692a101e41616cc",
+      "checkpoint_sha256": "182b9cd2f158b38823715b4c401f42b78e1b055300c7b8c8e5bf80b4bb1e5f65",
+      "predictions_sha256": "66ebf8ebf9259e18cd7a55d57832467fbed35032bcafaaa420c4a8e88cf3636f",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/artifact_manifest.json": {
+          "sha256": "81865aeaab6d7d0c81cac056809026a206cc46d299b6df48743a05e13723ef69",
+          "size_bytes": 1873
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/config.json": {
+          "sha256": "5b1dc363a8173c1d58ada051b53d6eb9fd476840b1eb777d66db64179fa6564b",
+          "size_bytes": 4871
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/model.pt": {
+          "sha256": "182b9cd2f158b38823715b4c401f42b78e1b055300c7b8c8e5bf80b4bb1e5f65",
+          "size_bytes": 67109
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/summary.json": {
+          "sha256": "00d5cfa438f92f8ade250dc70911c193c292c63416007dbc3c0e25cb36326c97",
+          "size_bytes": 1035
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/training_history.csv": {
+          "sha256": "ac36bbdea444e33d8a118de4a90d488dd4627c59f4ee314a673c49624588292d",
+          "size_bytes": 12405
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_42/validation_predictions.csv": {
+          "sha256": "66ebf8ebf9259e18cd7a55d57832467fbed35032bcafaaa420c4a8e88cf3636f",
+          "size_bytes": 139947
+        }
+      }
+    },
+    {
+      "variant_id": "C0_dir_baseline",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "33cdeabcb4f68a11845271a5e2f6ed188b42839cc006679b94267fa1615b5aa4",
+      "checkpoint_sha256": "35461e04d97658bd53b06515927b3c2a503a1ca02649967b2c4f5fb6857d687b",
+      "predictions_sha256": "81f48304b31f992ee8a49953a9f18aca58fe5494182f79890dabf3f0cf6d8f60",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/artifact_manifest.json": {
+          "sha256": "de0732b790e7ecdea0bb20cdd38c5d4091e81c19dabddc84fed2553a88a21528",
+          "size_bytes": 1879
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/config.json": {
+          "sha256": "796a27af920b559d6f0145ccbf6e1220e537d0eb157406a9ea2647c56a7b8084",
+          "size_bytes": 4872
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/model.pt": {
+          "sha256": "35461e04d97658bd53b06515927b3c2a503a1ca02649967b2c4f5fb6857d687b",
+          "size_bytes": 67109
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/summary.json": {
+          "sha256": "7e542a9f4ead3b5d693f871c87376ff503e6868c33617df66f27c7d14d26c940",
+          "size_bytes": 1029
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/training_history.csv": {
+          "sha256": "62128dcfd882cbbadb68f4ffa13fb11fe1a6ac8b32e41b9f0ccb2d9c5429ea26",
+          "size_bytes": 12405
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_123/validation_predictions.csv": {
+          "sha256": "81f48304b31f992ee8a49953a9f18aca58fe5494182f79890dabf3f0cf6d8f60",
+          "size_bytes": 139886
+        }
+      }
+    },
+    {
+      "variant_id": "C0_dir_baseline",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "c519dd6f34bfa5bc5eec880547dd56fd908261398de7d631d4e4cf340aa63da4",
+      "checkpoint_sha256": "3ccc0cd329466acdaf6562627c368082b7adc395717b70478f82aff0e9073821",
+      "predictions_sha256": "b4da4caca29a5c990d8bccfd1eb1a1af5c9132e1473e17e4d38e190f6dde9fa1",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/artifact_manifest.json": {
+          "sha256": "ab5105dec59e03ce010b14d304f6750cdb4dccef64974c4afd181d3b25ac1c12",
+          "size_bytes": 1884
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/config.json": {
+          "sha256": "4dba52da18bc6ac4272aacdd80d86dfee6b9ddde99b8d112b7dd6ec1ec234e03",
+          "size_bytes": 4873
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/model.pt": {
+          "sha256": "3ccc0cd329466acdaf6562627c368082b7adc395717b70478f82aff0e9073821",
+          "size_bytes": 67109
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/summary.json": {
+          "sha256": "21195910878a789d0974d76e7744f733502982050bc55de978628e7f0b4f168e",
+          "size_bytes": 1025
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/training_history.csv": {
+          "sha256": "36cba8829f4c8d21d717331d52e4795c940b950fe47466655a0ae79b548139b7",
+          "size_bytes": 1942
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_2024/validation_predictions.csv": {
+          "sha256": "b4da4caca29a5c990d8bccfd1eb1a1af5c9132e1473e17e4d38e190f6dde9fa1",
+          "size_bytes": 139535
+        }
+      }
+    },
+    {
+      "variant_id": "C0_dir_baseline",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "c7412b110037235f49265df8cd21493b660e12823b66848632d1c840fab8c932",
+      "checkpoint_sha256": "11db430b77a636bef3c71de5cd2e06ff7354afc09a2daae43d98d56634352211",
+      "predictions_sha256": "1a2158f2eedc10b64256a8b0d437cc39b44d4c7cd353453f08a697b528d1e406",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/artifact_manifest.json": {
+          "sha256": "ca94f033b0a13bac8e19c759d9deb4b427b73aaa0909bcedccfd3308a0012b1d",
+          "size_bytes": 1885
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/config.json": {
+          "sha256": "dea8bae22d8ebd745696493dae01cba2da2e87e118e5c1eee8b347dfcc03bf16",
+          "size_bytes": 4873
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/model.pt": {
+          "sha256": "11db430b77a636bef3c71de5cd2e06ff7354afc09a2daae43d98d56634352211",
+          "size_bytes": 67109
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/summary.json": {
+          "sha256": "06e8fd4eb8679c91cc483554e0d164d28aef317a0da82a0cd6e8106d0cb792a5",
+          "size_bytes": 1031
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/training_history.csv": {
+          "sha256": "c5c9da89919be3e8589169eb0334759c010455664606322b6fded3acb23dfde5",
+          "size_bytes": 12406
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_3407/validation_predictions.csv": {
+          "sha256": "1a2158f2eedc10b64256a8b0d437cc39b44d4c7cd353453f08a697b528d1e406",
+          "size_bytes": 139911
+        }
+      }
+    },
+    {
+      "variant_id": "C0_dir_baseline",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "f86cacb79bead3503e673f42d1ade34182d66e82aeff17ec153014cf039af53a",
+      "checkpoint_sha256": "a94eb052537ca6ce392926b70e2bba62783c4d8a5839ebc6cecc3063aee8df08",
+      "predictions_sha256": "1d801f954dadaa95f32bd9b45278407924974eddacc69e74e453a2af2124a2a9",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/artifact_manifest.json": {
+          "sha256": "9b0afc534da2cef8dc400b10418ddd4c6dad19d540063ee6705a24046f40216f",
+          "size_bytes": 1884
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/config.json": {
+          "sha256": "a073af10d6ab226df1574a2a21ae7ae2509c8bb4a6e88bde6b5de7154a5ac328",
+          "size_bytes": 4873
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/model.pt": {
+          "sha256": "a94eb052537ca6ce392926b70e2bba62783c4d8a5839ebc6cecc3063aee8df08",
+          "size_bytes": 67109
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/summary.json": {
+          "sha256": "7e76f89cf698d8680785e41df2585ee3412b83a6e56a82dc949dd8c37f69cbc9",
+          "size_bytes": 1035
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/training_history.csv": {
+          "sha256": "b6a6b0512653ecb8203d2c26cc8ccf901b7a1f58abd15e5195e267fb45679e2c",
+          "size_bytes": 8547
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C0_dir_baseline/seed_7777/validation_predictions.csv": {
+          "sha256": "1d801f954dadaa95f32bd9b45278407924974eddacc69e74e453a2af2124a2a9",
+          "size_bytes": 139488
+        }
+      }
+    },
+    {
+      "variant_id": "C1_dir_dse",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "d4e2799306982f79da89900e60a51d99e5f9f11de3af81667d9e1b1553ec482f",
+      "checkpoint_sha256": "7be25565605aeb3d6b665bb379d1cabe73cddfdd07bb008804c7699d4c03a072",
+      "predictions_sha256": "c4f6595e5760f03a5529d16b59c4478368b45c3273f3954edd4b383cae573b0d",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/artifact_manifest.json": {
+          "sha256": "d81d946b0121f515e1481fcbfa9d75bd15b145cbe518e3da994a4e3267960dd0",
+          "size_bytes": 1843
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/config.json": {
+          "sha256": "80e4181336970b23e8dc18ee7a800a1c3a8e39426acbba8199d3a11092a6ee67",
+          "size_bytes": 5462
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/model.pt": {
+          "sha256": "7be25565605aeb3d6b665bb379d1cabe73cddfdd07bb008804c7699d4c03a072",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/summary.json": {
+          "sha256": "eadbc1c602e5aad0e0b3a99f81341d91d5c488ee3dd726bdcbf6bb460a9a7807",
+          "size_bytes": 1053
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/training_history.csv": {
+          "sha256": "0ecd9a79d64caf674da0f1ece7fbef35c457bcc272bf06a1802d53f62fce4e7e",
+          "size_bytes": 12419
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_42/validation_predictions.csv": {
+          "sha256": "c4f6595e5760f03a5529d16b59c4478368b45c3273f3954edd4b383cae573b0d",
+          "size_bytes": 139852
+        }
+      }
+    },
+    {
+      "variant_id": "C1_dir_dse",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "c87088cc8e08886af6dfa96f8a5eb7274f2cf67d60248b9da26a0f95a3044631",
+      "checkpoint_sha256": "ffc7ac56b00b0281483e9508cc5fc78da8934c0c456d9d64e246c79be8a4a6b0",
+      "predictions_sha256": "e69f480aef6f9fda6ace8c2823731741149f02430a3a16869471f637b11bb112",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/artifact_manifest.json": {
+          "sha256": "1ffcc19f10d7b43dc520f5578ee92839f39adb9a4814560ffd9615da87e65210",
+          "size_bytes": 1849
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/config.json": {
+          "sha256": "bec74bca7d883b5542bf104276abe3691b4e8b8d9f4122c6e7c618560d044038",
+          "size_bytes": 5463
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/model.pt": {
+          "sha256": "ffc7ac56b00b0281483e9508cc5fc78da8934c0c456d9d64e246c79be8a4a6b0",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/summary.json": {
+          "sha256": "9e0e66273360190e0cb0b60281c89d095f4c0875a5352a612e420105290c4835",
+          "size_bytes": 1054
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/training_history.csv": {
+          "sha256": "d4d9f678421179bd40d54503e4a6e8f6250bd85a4e073450ed46242c32064691",
+          "size_bytes": 12429
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_123/validation_predictions.csv": {
+          "sha256": "e69f480aef6f9fda6ace8c2823731741149f02430a3a16869471f637b11bb112",
+          "size_bytes": 139825
+        }
+      }
+    },
+    {
+      "variant_id": "C1_dir_dse",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "bd8e77df909ea0300e149376090d95ae42cc28844c17dd405da81d8ad2ff84df",
+      "checkpoint_sha256": "83785cb352276954a6344dd70b2530c6994bb00a8035fef55f7a442493ecde73",
+      "predictions_sha256": "dcf63f6b030ab87e3287564e72d03d1fe427adbb08fe2a611a764bf1399cf02b",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/artifact_manifest.json": {
+          "sha256": "d75cc023200db85d85d484d169b1d61011ad0d37a29a2044313544421e892e7a",
+          "size_bytes": 1855
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/config.json": {
+          "sha256": "616f416dc4dfdff0219161aa1ecd694b965a9df8e2ff7ab5ed9a5272f334b6a1",
+          "size_bytes": 5464
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/model.pt": {
+          "sha256": "83785cb352276954a6344dd70b2530c6994bb00a8035fef55f7a442493ecde73",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/summary.json": {
+          "sha256": "83c4150c5cfcd64ea127d99a7a3204ec3fdec4bf0a7e657370041b0a5c9317eb",
+          "size_bytes": 1054
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/training_history.csv": {
+          "sha256": "15e5b71cc367774b7ddd7fa6b48f46d4867a7a7982329b4be4f727d8fdb58bf2",
+          "size_bytes": 12406
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_2024/validation_predictions.csv": {
+          "sha256": "dcf63f6b030ab87e3287564e72d03d1fe427adbb08fe2a611a764bf1399cf02b",
+          "size_bytes": 139842
+        }
+      }
+    },
+    {
+      "variant_id": "C1_dir_dse",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "8a07e67ca9aeb9e5affaadd6821f2f14d4394cbcf08e46a46a9e7063175ad7c6",
+      "checkpoint_sha256": "36f6e2ac9e9d7f30757b27fbeac0c4bb3b4a9fd39fa0b17e34302ca619565107",
+      "predictions_sha256": "c8890d40e24d1056b93701bd35491d5a3c2fff34706395ea2bc3fedb67096c1f",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/artifact_manifest.json": {
+          "sha256": "bb48d05fb94e5bc50aceda32e9b9b56c7c1160a48380d3ebe629cf4acd452ae2",
+          "size_bytes": 1855
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/config.json": {
+          "sha256": "61ca9d809d03dc75c23bc6606bcd6c40f9882d02a29ff803131fe1d6aac1c0c0",
+          "size_bytes": 5464
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/model.pt": {
+          "sha256": "36f6e2ac9e9d7f30757b27fbeac0c4bb3b4a9fd39fa0b17e34302ca619565107",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/summary.json": {
+          "sha256": "36d0f0ed7c493a70bb4188bb2441a724819d48ef7deb5037f24b9f55011d7c33",
+          "size_bytes": 1057
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/training_history.csv": {
+          "sha256": "9d9dbf46050e60b3d20bb32dab4c9b3772adacf5b95b3ee13d5cf61d51652ba0",
+          "size_bytes": 12422
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_3407/validation_predictions.csv": {
+          "sha256": "c8890d40e24d1056b93701bd35491d5a3c2fff34706395ea2bc3fedb67096c1f",
+          "size_bytes": 139950
+        }
+      }
+    },
+    {
+      "variant_id": "C1_dir_dse",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "51406d40f9a95e43dfa07c5e78e43a6183b35779621c55806cc526c5ecdec949",
+      "checkpoint_sha256": "8a2bfed1f901a78f0176d2731033cf660bf8798393f1b406a359d7f13d830ab7",
+      "predictions_sha256": "5f1718a07372a1772df89e6fc4e5bdac1ffe7328e9cc337e52d43b6219c0c4d8",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/artifact_manifest.json": {
+          "sha256": "d897db420a6718169a27e1d7acbaa51dc60837d9b7fe6bcfc2e60375759b3935",
+          "size_bytes": 1855
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/config.json": {
+          "sha256": "38e0152123b49197cbf316d1ba585da86805920023500a3d1d02e16ddca660e7",
+          "size_bytes": 5464
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/model.pt": {
+          "sha256": "8a2bfed1f901a78f0176d2731033cf660bf8798393f1b406a359d7f13d830ab7",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/summary.json": {
+          "sha256": "c37d5a3f30df5588b393038560a22589ae390cba2713663a4bf8bc442649428a",
+          "size_bytes": 1053
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/training_history.csv": {
+          "sha256": "ec3926eb384278cd0be7b24f6d594d50ccd5aab6e2482c20d8bbc90d25ad838a",
+          "size_bytes": 12443
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C1_dir_dse/seed_7777/validation_predictions.csv": {
+          "sha256": "5f1718a07372a1772df89e6fc4e5bdac1ffe7328e9cc337e52d43b6219c0c4d8",
+          "size_bytes": 139695
+        }
+      }
+    },
+    {
+      "variant_id": "C2_dir_param_matched",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "143b3b86b220b4ce1c686d3e22a224db427a4ddbf198bee2c79df6be7a207356",
+      "checkpoint_sha256": "59137181d03a1a5a7cbfdfc6ffe36e92a045340ea08ed8a0bfc168529e9d5de1",
+      "predictions_sha256": "38e24f7b03259aaa6db907430cc4f32ce97a4337851e37f40c502d5cf6ee743f",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/artifact_manifest.json": {
+          "sha256": "6d5b8fc16e3133dadea13740f22774615d987a5057a2de93a7b1f417c4092b71",
+          "size_bytes": 1902
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/config.json": {
+          "sha256": "86a10c03bb552689f7df35d2a757d0f3eef04f76bafe0935c5c3035f031bf2b2",
+          "size_bytes": 4903
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/model.pt": {
+          "sha256": "59137181d03a1a5a7cbfdfc6ffe36e92a045340ea08ed8a0bfc168529e9d5de1",
+          "size_bytes": 72869
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/summary.json": {
+          "sha256": "778d6af6b7f84a6bf7c9689b513c2c557d3bd734a4ae8441c61766682acfbcd7",
+          "size_bytes": 1028
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/training_history.csv": {
+          "sha256": "97bfe7b31b9c24882e591fec12458fb3cad665dd421f24757236ce0ec1b9ace4",
+          "size_bytes": 1865
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_42/validation_predictions.csv": {
+          "sha256": "38e24f7b03259aaa6db907430cc4f32ce97a4337851e37f40c502d5cf6ee743f",
+          "size_bytes": 139257
+        }
+      }
+    },
+    {
+      "variant_id": "C2_dir_param_matched",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "1fcb70d2916cdd4c049c3e841475a86e78292f55309c5a2849f22361bddb4da5",
+      "checkpoint_sha256": "1d8060d6b1bbf39265c07aec36d8ee4cbff7c0e9aec98e1785782e236c157206",
+      "predictions_sha256": "d6ebcc718688cbfd046d5e75dd0c16956d7cdaf33b2b69196d70a1246636dfef",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/artifact_manifest.json": {
+          "sha256": "535428f19af323ca237ce8d00a6c6451bc1f826baf3b780f473dcb23edf28996",
+          "size_bytes": 1909
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/config.json": {
+          "sha256": "caf9353f7b8223f0809cc4c1fc9ad8868fb2d4b75306592f34742ba3dec511f6",
+          "size_bytes": 4904
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/model.pt": {
+          "sha256": "1d8060d6b1bbf39265c07aec36d8ee4cbff7c0e9aec98e1785782e236c157206",
+          "size_bytes": 72869
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/summary.json": {
+          "sha256": "63aaa4feb59e03394acfe12927d82b66b8c983b4a346fcfc7b97473382dadee8",
+          "size_bytes": 1042
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/training_history.csv": {
+          "sha256": "55eec84fd45966cebc5b05722b8723a2da1ec99f42741a9dc826da72c7818992",
+          "size_bytes": 12443
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_123/validation_predictions.csv": {
+          "sha256": "d6ebcc718688cbfd046d5e75dd0c16956d7cdaf33b2b69196d70a1246636dfef",
+          "size_bytes": 139919
+        }
+      }
+    },
+    {
+      "variant_id": "C2_dir_param_matched",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "a05999cb33e9cb22e39488cbd82e85a68f0598752fd12c06fca8e1e1eb9e8fc6",
+      "checkpoint_sha256": "b1e27409737c88a003f30f8685dd88aedc8786725a70912838304cb5e4d6e992",
+      "predictions_sha256": "e438548c9a8d10ab4a8b5b91b2eaf4d38fbd55172f85ae0baab68431708e44e4",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/artifact_manifest.json": {
+          "sha256": "044137a4d1f72754b746a35231c0c44f8d740b9048deb04d85784fd98984f50d",
+          "size_bytes": 1915
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/config.json": {
+          "sha256": "dd4d40d5798114c9f2a762a053d7e662175675d121736ce0b65c72a13a12f227",
+          "size_bytes": 4905
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/model.pt": {
+          "sha256": "b1e27409737c88a003f30f8685dd88aedc8786725a70912838304cb5e4d6e992",
+          "size_bytes": 72869
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/summary.json": {
+          "sha256": "e371b97938010e49b66a73c69c8cbdd4dd84f73056d6d15ccbc37beb206cedb1",
+          "size_bytes": 1044
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/training_history.csv": {
+          "sha256": "a65837f0f774cbf2906bd9cd916ee2b9bf62970f6391c0d641e1b7528341cc03",
+          "size_bytes": 12427
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_2024/validation_predictions.csv": {
+          "sha256": "e438548c9a8d10ab4a8b5b91b2eaf4d38fbd55172f85ae0baab68431708e44e4",
+          "size_bytes": 139886
+        }
+      }
+    },
+    {
+      "variant_id": "C2_dir_param_matched",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "e37d3633ee11f312fe4232b93947c417ae1f74016a719d8c18feaffd75792c36",
+      "checkpoint_sha256": "083f736399f31870609d064b70fe96fed3af5759c3ff41000b05c31c54b96ab3",
+      "predictions_sha256": "4948a506a2c93af22880035fe85c496a99bc3dc6a960a34d189920ece8ef2ae4",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/artifact_manifest.json": {
+          "sha256": "398a07498d77dffcb28de8e735759d300049d7732e29b4c8d27b22b95d1eae84",
+          "size_bytes": 1914
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/config.json": {
+          "sha256": "a6f34a7d7905940d7e04266cf3ddad54ab4ea908cb37d440ee3bf8c62071b2f4",
+          "size_bytes": 4905
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/model.pt": {
+          "sha256": "083f736399f31870609d064b70fe96fed3af5759c3ff41000b05c31c54b96ab3",
+          "size_bytes": 72869
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/summary.json": {
+          "sha256": "9b4c4ec65713f3e65a80e4b8e5ac207b7e9d26a68884e4933382c841c28c5c89",
+          "size_bytes": 1042
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/training_history.csv": {
+          "sha256": "d5abe97a6b0de6c4e56b1403d5d9fb355a90de885ea1335caba08b185ad93e73",
+          "size_bytes": 8729
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_3407/validation_predictions.csv": {
+          "sha256": "4948a506a2c93af22880035fe85c496a99bc3dc6a960a34d189920ece8ef2ae4",
+          "size_bytes": 140698
+        }
+      }
+    },
+    {
+      "variant_id": "C2_dir_param_matched",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "3702a30fd320324c3fb3c83de07f73a71b5cb6ad2cf1163c288490b508050710",
+      "checkpoint_sha256": "30401079e312b97247481e2ae084e745539d27fbdeb86acddc1dd8ab32049d21",
+      "predictions_sha256": "865466617fe33bba89478db95d823e8480e22e62b0d54d8366a2ac860556c9a3",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/artifact_manifest.json": {
+          "sha256": "92c4b880d10cf26b1cf3787fba1b62e0ca5c1a2de955a3e2c5395292d30aaf2a",
+          "size_bytes": 1914
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/config.json": {
+          "sha256": "52be3764ad22e92027499174b9eeab94f2ac88b4b9d8dd5c2dd270e8f1a52d02",
+          "size_bytes": 4905
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/model.pt": {
+          "sha256": "30401079e312b97247481e2ae084e745539d27fbdeb86acddc1dd8ab32049d21",
+          "size_bytes": 72869
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/summary.json": {
+          "sha256": "42859cd999bbb108cc27bae50add9123c10020123bd2b50fd8e1005b58ad6685",
+          "size_bytes": 1044
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/training_history.csv": {
+          "sha256": "6d3ed6e86b2b6a67b1e346755110d8b24c5aec8d8d868eae4898ab8a2b8973ff",
+          "size_bytes": 8238
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C2_dir_param_matched/seed_7777/validation_predictions.csv": {
+          "sha256": "865466617fe33bba89478db95d823e8480e22e62b0d54d8366a2ac860556c9a3",
+          "size_bytes": 140680
+        }
+      }
+    },
+    {
+      "variant_id": "C3_dir_noise_control",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "7bf3a93c7449aba9954fcc6f3b4787f35eda939274ae3b47c591a96f8b2f612d",
+      "checkpoint_sha256": "a3dafbfd91c5d836244e56d91ed793f3658202ab5d21419f4fd9a1ba7436189e",
+      "predictions_sha256": "e15d916d90f3af9ad594df94480dfd037d65d587fdb1e3da6e4725235cf8083f",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/artifact_manifest.json": {
+          "sha256": "dc4e8a45f095e8f22e58834c36ccfce60d795486c19ef068ac4e9a62ee4cbe55",
+          "size_bytes": 1903
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/config.json": {
+          "sha256": "f8c57175b75580d0a78b941295959d9e959dbf667ed6b8dadb53f6dd7015d75d",
+          "size_bytes": 5373
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/model.pt": {
+          "sha256": "a3dafbfd91c5d836244e56d91ed793f3658202ab5d21419f4fd9a1ba7436189e",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/summary.json": {
+          "sha256": "9a5ae78be99c242af7e8806ffb17b25afa7c9e0209ac17aa0c1ef86feaf47c4a",
+          "size_bytes": 1066
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/training_history.csv": {
+          "sha256": "78cf62774ae50ec46ff61c4bc0840c20a1bcda3186235eb011b56ba2637c9a1b",
+          "size_bytes": 12423
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_42/validation_predictions.csv": {
+          "sha256": "e15d916d90f3af9ad594df94480dfd037d65d587fdb1e3da6e4725235cf8083f",
+          "size_bytes": 139567
+        }
+      }
+    },
+    {
+      "variant_id": "C3_dir_noise_control",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "5073fe16480ba9e0241ce8056f80a7145db1ce1ebe17ebf3783be3e36910de2b",
+      "checkpoint_sha256": "722e7f35b204716ad3ff3ba0ac65159ee786bc7e697319ca322f8011d51c9f71",
+      "predictions_sha256": "22c03e6964e424a9ae85c2b06d5811b6faff670f4533c9a8c7c0889444143433",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/artifact_manifest.json": {
+          "sha256": "63881074d943e939d6c2de4f0d3069af1de06e6f403bbc8a819bffa2af6d4c4d",
+          "size_bytes": 1909
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/config.json": {
+          "sha256": "22e5c3542f7b8a7085e9fbdf67c68ca07ab25f7e32753d15e2970b0efd302790",
+          "size_bytes": 5375
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/model.pt": {
+          "sha256": "722e7f35b204716ad3ff3ba0ac65159ee786bc7e697319ca322f8011d51c9f71",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/summary.json": {
+          "sha256": "c927a9ee6b2657606c7d8b3d4c5aec659e5e032edf96ad39e6e34a77f900c256",
+          "size_bytes": 1065
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/training_history.csv": {
+          "sha256": "c4061e112bf05e300d548874c24ddeecb64c6f381922f3b5e4a5c9a01f913af4",
+          "size_bytes": 12432
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_123/validation_predictions.csv": {
+          "sha256": "22c03e6964e424a9ae85c2b06d5811b6faff670f4533c9a8c7c0889444143433",
+          "size_bytes": 139580
+        }
+      }
+    },
+    {
+      "variant_id": "C3_dir_noise_control",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "a217f5b38baf65888ace3e284110482f5649c9531145bac4045e319bab156f55",
+      "checkpoint_sha256": "1c80d1604381c499df5321eab396732c428486fa55961dabc5e849243de3e9bb",
+      "predictions_sha256": "e57769269f24edc16ce3f6e20296eac4f5d622d99e3eba0118dc70335878ecfa",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/artifact_manifest.json": {
+          "sha256": "38d21f1074a41a614d8494506b7a78d38586eb4364b3bc68247929962489ef4e",
+          "size_bytes": 1915
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/config.json": {
+          "sha256": "ec454f8a102112d13abe18381ac2dfa2b8e85bf449e5344f8acbbdae65e0fe09",
+          "size_bytes": 5377
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/model.pt": {
+          "sha256": "1c80d1604381c499df5321eab396732c428486fa55961dabc5e849243de3e9bb",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/summary.json": {
+          "sha256": "a7595a51fa7dc93a7c229d695d7fdaf5792ef11675053d56dfa95b75d698422f",
+          "size_bytes": 1070
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/training_history.csv": {
+          "sha256": "775558748cb24cf8a7dfa042632cba2c95d70267ea26ab5c92cd73fb2d4fd942",
+          "size_bytes": 12435
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_2024/validation_predictions.csv": {
+          "sha256": "e57769269f24edc16ce3f6e20296eac4f5d622d99e3eba0118dc70335878ecfa",
+          "size_bytes": 139638
+        }
+      }
+    },
+    {
+      "variant_id": "C3_dir_noise_control",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "3e60e91502f7fd6fc12dd9d57d1827ac945f4acc26a667438e7f5b3467f8d286",
+      "checkpoint_sha256": "7545bdee5831f8386db93e3c7e77be15c6b710f52d4c68e8ec49830e8e9a58b6",
+      "predictions_sha256": "26b26fe04f9cd4804d2b7c26cd16410ea16927c22cd51396236d6f41384d54a9",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/artifact_manifest.json": {
+          "sha256": "4990532e158cda38ad9d20c0082305a74da6b89d6127633d4b9f79b72681fffc",
+          "size_bytes": 1915
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/config.json": {
+          "sha256": "5dc44728af20eb1835cee9cbbaa0d53961a2ca08ed049a5dd74af7dbebf3390a",
+          "size_bytes": 5377
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/model.pt": {
+          "sha256": "7545bdee5831f8386db93e3c7e77be15c6b710f52d4c68e8ec49830e8e9a58b6",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/summary.json": {
+          "sha256": "139f8645e45ba89562b5017747d4596cc66278f2b07fcd05476d304f2b49ac1f",
+          "size_bytes": 1066
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/training_history.csv": {
+          "sha256": "246b74562556433eac98e0752613611ef4abdebc090351f68d7a5831569e614a",
+          "size_bytes": 12440
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_3407/validation_predictions.csv": {
+          "sha256": "26b26fe04f9cd4804d2b7c26cd16410ea16927c22cd51396236d6f41384d54a9",
+          "size_bytes": 139556
+        }
+      }
+    },
+    {
+      "variant_id": "C3_dir_noise_control",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "542c9301f9a8c8b3fbb694a123e34e615308f543517719dfe0d2672582994d72",
+      "checkpoint_sha256": "92ac7c8a35f80d04b9ff07b41cabdbb3f5e414d2e7f7a5d8ccddab714f286706",
+      "predictions_sha256": "88a302e33257583907c813d5fe3d48620b4caa5392425310404e6648b57062ca",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/artifact_manifest.json": {
+          "sha256": "e032ca77662ac53a0187b150053bdae4f0e6687a9bf568068287cad5f5ce2426",
+          "size_bytes": 1915
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/config.json": {
+          "sha256": "ed23c572ad4056417833e156e208895ee3cb78da2f9f41c09fc659e9fde67087",
+          "size_bytes": 5377
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/model.pt": {
+          "sha256": "92ac7c8a35f80d04b9ff07b41cabdbb3f5e414d2e7f7a5d8ccddab714f286706",
+          "size_bytes": 71717
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/summary.json": {
+          "sha256": "a56d819c5480704072003420dc7136684986f7161887ad50a3519eabd9bdba85",
+          "size_bytes": 1066
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/training_history.csv": {
+          "sha256": "d5092606039b5c07d0b2928570b802b1ba72a654f8e8bdaae98c4c4990657179",
+          "size_bytes": 12431
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C3_dir_noise_control/seed_7777/validation_predictions.csv": {
+          "sha256": "88a302e33257583907c813d5fe3d48620b4caa5392425310404e6648b57062ca",
+          "size_bytes": 139240
+        }
+      }
+    },
+    {
+      "variant_id": "C4_self_only_baseline",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "a56584c0815edcc0a78f014a55b18f7075c9789fe28544d1e4bfdf189ba71379",
+      "checkpoint_sha256": "15c323c8d4b2c6fee862e0f7238bcc9bd135ef74d721f5648c0d765eccca35c2",
+      "predictions_sha256": "8de1f9f44fa26daa89375dc74ebce359a49b4a7331dd662f057adad477aa5d65",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/artifact_manifest.json": {
+          "sha256": "d471acafe648e05be5665f803bcc1ddd1ca27773682fc591349de1c1c07ff657",
+          "size_bytes": 1907
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/config.json": {
+          "sha256": "d5e43ea591d778fc9d76eae008b7838bfbb316864d82629f55a96cc6622b7380",
+          "size_bytes": 4980
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/model.pt": {
+          "sha256": "15c323c8d4b2c6fee862e0f7238bcc9bd135ef74d721f5648c0d765eccca35c2",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/summary.json": {
+          "sha256": "027c65b4971b99a12bc25f61750e9c2da1087854a645dd0d9c3cbe7ee821b1ae",
+          "size_bytes": 992
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/training_history.csv": {
+          "sha256": "36180faed24c4f561ca00c5291467bf6d60b0f123a4f22aa6e86db9626877ec9",
+          "size_bytes": 6107
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_42/validation_predictions.csv": {
+          "sha256": "8de1f9f44fa26daa89375dc74ebce359a49b4a7331dd662f057adad477aa5d65",
+          "size_bytes": 139964
+        }
+      }
+    },
+    {
+      "variant_id": "C4_self_only_baseline",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "7de547e77c6fcbb30de922ae2d05a26e9304212965c22786c359a8399d6fdd04",
+      "checkpoint_sha256": "640ca517d7517518ceddb16f39d89b2ab7eff33363e43696fb66a5df4a418a20",
+      "predictions_sha256": "252210466f60359fe2e8ae675da6bb94183e911c286fb81bfdaa33f0f5db2543",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/artifact_manifest.json": {
+          "sha256": "64339a75526a05d008336b3f610e33a2e5f85dc04ff5301a69875aa22759471e",
+          "size_bytes": 1913
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/config.json": {
+          "sha256": "078e7a87d124cb1e8e6ac3230f9c94cb3622d6038b47b24a2c0dbc558449c82d",
+          "size_bytes": 4981
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/model.pt": {
+          "sha256": "640ca517d7517518ceddb16f39d89b2ab7eff33363e43696fb66a5df4a418a20",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/summary.json": {
+          "sha256": "fa6fbfce77f20678590b9185fdf66af921ac7db46ca5d84c5ddc5d081d4fe7ad",
+          "size_bytes": 986
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/training_history.csv": {
+          "sha256": "d540086a78541363d1f075dd23e56715b63535b557e95a8d2722dc27738718e6",
+          "size_bytes": 2174
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_123/validation_predictions.csv": {
+          "sha256": "252210466f60359fe2e8ae675da6bb94183e911c286fb81bfdaa33f0f5db2543",
+          "size_bytes": 138219
+        }
+      }
+    },
+    {
+      "variant_id": "C4_self_only_baseline",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "f969a41069838e8a4c6d78fc5f2b628e040151b4392a1c5c9a5e3df258a0831b",
+      "checkpoint_sha256": "5799ddb60f8ded0f775b94daa0bf11f1b14e56f225c0d43e0f2b82bf3247c179",
+      "predictions_sha256": "35f8af50eda8a7aff180fca175483d24aa07496d2ef52fead7fc574650aa7f24",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/artifact_manifest.json": {
+          "sha256": "ec9be990f74518cffda313b6ea3cbde68f14f34ffc4c4ab45da17b4dd234453d",
+          "size_bytes": 1919
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/config.json": {
+          "sha256": "d78628741cc9557ee9bb0fe36a6032ac4dc27b900c569aca62df9254d4b7d96c",
+          "size_bytes": 4982
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/model.pt": {
+          "sha256": "5799ddb60f8ded0f775b94daa0bf11f1b14e56f225c0d43e0f2b82bf3247c179",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/summary.json": {
+          "sha256": "918268d2fa8ad4574ccbbb770061a3a29194f1575b2e0b104d7813ceda739569",
+          "size_bytes": 995
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/training_history.csv": {
+          "sha256": "393f89fd6382873867d3e7c5f598d8aed3f94a1d74f771d342353b52abfa62e8",
+          "size_bytes": 5382
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_2024/validation_predictions.csv": {
+          "sha256": "35f8af50eda8a7aff180fca175483d24aa07496d2ef52fead7fc574650aa7f24",
+          "size_bytes": 139917
+        }
+      }
+    },
+    {
+      "variant_id": "C4_self_only_baseline",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "43be37a184452a3fb892343aabd2c3c99400c06b809eeb55a1e82a1860ba735f",
+      "checkpoint_sha256": "c931c0fbf13e6b0fd7a443ba9c7a232b91c0946de2497374850ddbc9986f6a1c",
+      "predictions_sha256": "48495ac54cb2fa5010bef240e0aa0c83f0b3381c9ae5c53968867b20af78966c",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/artifact_manifest.json": {
+          "sha256": "4905749c30a6d37eb7a3ff2d375f6e0d42ca9d3aaa92272f6d61f0df3a840b58",
+          "size_bytes": 1919
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/config.json": {
+          "sha256": "505b879cc68ed9da7d121fe5c6da8c7ee35e38514c43b0755774679786f8d461",
+          "size_bytes": 4982
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/model.pt": {
+          "sha256": "c931c0fbf13e6b0fd7a443ba9c7a232b91c0946de2497374850ddbc9986f6a1c",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/summary.json": {
+          "sha256": "1ff6259c0e3e22824190eebd93dbed72e823bfedddd68536b24fd57dc747ab08",
+          "size_bytes": 994
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/training_history.csv": {
+          "sha256": "af749694e7ade77f4a57773b6d7046ecdc9db57087cb6137de887b5bc73dc80e",
+          "size_bytes": 3703
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_3407/validation_predictions.csv": {
+          "sha256": "48495ac54cb2fa5010bef240e0aa0c83f0b3381c9ae5c53968867b20af78966c",
+          "size_bytes": 138429
+        }
+      }
+    },
+    {
+      "variant_id": "C4_self_only_baseline",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "8790dc30a65fabbd7f925455a17ae4c33727ecab65f427630cd9b02418e43afb",
+      "checkpoint_sha256": "a379fd0efe6974e209d4996fd16b91e1a9c239427c35e8e0bb8b4522025f8034",
+      "predictions_sha256": "0288f5b3aeab50df0aed40a41264d205ddfea74d66ecddf721e78774f008590b",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/artifact_manifest.json": {
+          "sha256": "aca22cbd5bbb96f0f24d22537aa13f0b8f4be4ec5f7b844c7ce784d6b94b7e67",
+          "size_bytes": 1919
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/config.json": {
+          "sha256": "25d1e60df581945cf1d1ca936505c8722ac97b1f6eac44296046b90e321809db",
+          "size_bytes": 4982
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/model.pt": {
+          "sha256": "a379fd0efe6974e209d4996fd16b91e1a9c239427c35e8e0bb8b4522025f8034",
+          "size_bytes": 45745
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/summary.json": {
+          "sha256": "23b54ae7661b45b8cbba446f044e32b1ffff75fa05678d7a22b46f68e773bc2e",
+          "size_bytes": 995
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/training_history.csv": {
+          "sha256": "403d4d9fbb8a9d7873afa991e1a8b4df4ef08969876f378fc26dec043fe6e460",
+          "size_bytes": 1739
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C4_self_only_baseline/seed_7777/validation_predictions.csv": {
+          "sha256": "0288f5b3aeab50df0aed40a41264d205ddfea74d66ecddf721e78774f008590b",
+          "size_bytes": 138023
+        }
+      }
+    },
+    {
+      "variant_id": "C5_self_only_dse",
+      "seed": 42,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "9c4815992d9f2992cd964dcaf42b7b8d1a78700d5a0b414e8a3ff7be04c3ac31",
+      "checkpoint_sha256": "fe4ae4f8de7958df6df029527f032ec86a3f94fb354082a7be6a2cd1fb5c6722",
+      "predictions_sha256": "9ad19ec851d147a0685b13a5cd3e473d620d5d7368a44b10ba12f7057941eaa3",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/artifact_manifest.json": {
+          "sha256": "f5f01136bfaaf1bd44a58e5246c7def4b6d61ed00dc797475cfad990c560ce02",
+          "size_bytes": 1878
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/config.json": {
+          "sha256": "bf893ac4f7c9fb0c84d301b8c4dde5b4380cebdb80f75063243a32a999eeb830",
+          "size_bytes": 5556
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/model.pt": {
+          "sha256": "fe4ae4f8de7958df6df029527f032ec86a3f94fb354082a7be6a2cd1fb5c6722",
+          "size_bytes": 48817
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/summary.json": {
+          "sha256": "4cb0b7586cf2d9febcbe6b80309ef1630966211d9638d91bd07515a5f576ce02",
+          "size_bytes": 1035
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/training_history.csv": {
+          "sha256": "ad9a13786ca0e82c831ee8eaaa884b6305d04807c3080909ce8fa48debfb3b70",
+          "size_bytes": 1623
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_42/validation_predictions.csv": {
+          "sha256": "9ad19ec851d147a0685b13a5cd3e473d620d5d7368a44b10ba12f7057941eaa3",
+          "size_bytes": 138066
+        }
+      }
+    },
+    {
+      "variant_id": "C5_self_only_dse",
+      "seed": 123,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "6ce3bba66a032c0e32066d1300367e82edd5c76e166d9fb68e0ebb3b6bd8546b",
+      "checkpoint_sha256": "295749b5b016eb9278d7220a491fec60be5c09370356b1fbe10058f8d942ae31",
+      "predictions_sha256": "f0edb8c901593456e827b10cfa747a423e40d8fc946394004bfaebebcfdcb15e",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/artifact_manifest.json": {
+          "sha256": "51cea41d1b16f62e28162cbdb230f1e46a9fad5f621f4f3a9efb1b008acb2cd2",
+          "size_bytes": 1884
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/config.json": {
+          "sha256": "9beb863512689dc9a30e2ba4b47ca0cd62094660b7cae4fdb35fa1aca01d61c3",
+          "size_bytes": 5557
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/model.pt": {
+          "sha256": "295749b5b016eb9278d7220a491fec60be5c09370356b1fbe10058f8d942ae31",
+          "size_bytes": 48817
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/summary.json": {
+          "sha256": "bc7bbb3346a46f72d52b9806f8f54375f507f4e55023251ba9f9316d51164924",
+          "size_bytes": 1017
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/training_history.csv": {
+          "sha256": "cf38592f576c31efcbed8bab48097e919d1597586216c1b66445422e3ec66e19",
+          "size_bytes": 1990
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_123/validation_predictions.csv": {
+          "sha256": "f0edb8c901593456e827b10cfa747a423e40d8fc946394004bfaebebcfdcb15e",
+          "size_bytes": 138056
+        }
+      }
+    },
+    {
+      "variant_id": "C5_self_only_dse",
+      "seed": 2024,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "49af6fae923a82a0a1db72cf3b976b654a5ecd97c39fa007bcf7407f1cbd9e12",
+      "checkpoint_sha256": "af2ca04b0ac0864153402269db1737bfb0184c38af59bd00250f0403f836907b",
+      "predictions_sha256": "2f1ec9d21295f4968e13d8eec4f43c5db0e362f063b65c57a36ecea241a147bc",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/artifact_manifest.json": {
+          "sha256": "f748bbaf8075861516d6145dce5f432c140bdd1781e51bdbc3c8c56c4cfdc92b",
+          "size_bytes": 1890
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/config.json": {
+          "sha256": "1c6c33940604602673c212f8301e13208f622b0fe565a56d6fb572d43b24b3c8",
+          "size_bytes": 5558
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/model.pt": {
+          "sha256": "af2ca04b0ac0864153402269db1737bfb0184c38af59bd00250f0403f836907b",
+          "size_bytes": 48817
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/summary.json": {
+          "sha256": "893e5b55ef985d4f9f77fee5f8c2b7f42d0096ec28d8dbf1dbb0c6e5faf281e5",
+          "size_bytes": 1018
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/training_history.csv": {
+          "sha256": "c47c4fab5de28da445c47ce0939c2e0014348763dd64fdab54b3b169f9aeff1c",
+          "size_bytes": 5516
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_2024/validation_predictions.csv": {
+          "sha256": "2f1ec9d21295f4968e13d8eec4f43c5db0e362f063b65c57a36ecea241a147bc",
+          "size_bytes": 139890
+        }
+      }
+    },
+    {
+      "variant_id": "C5_self_only_dse",
+      "seed": 3407,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "47dc128beed66aad4f26b9c0994e1eaabed9a0359e9cb807ed84e589301d0f35",
+      "checkpoint_sha256": "8fa3c0ce3f0d4050e52a46622358397b3302f4fe53b52ff0ed12ff3bf1ecd5a2",
+      "predictions_sha256": "99b5fcb53e295eb15abb4ce0766a4b526b68a1596259b1dbbcc02db348b81e74",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/artifact_manifest.json": {
+          "sha256": "5e6a4427ae8b740f3b0a3f766d80d55078ac5cb2ff1753c0663486739fdf2246",
+          "size_bytes": 1890
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/config.json": {
+          "sha256": "63c1fa344b856a7e40c16c46822aa4e0d43f09c388ceae081cc07c902895d14d",
+          "size_bytes": 5558
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/model.pt": {
+          "sha256": "8fa3c0ce3f0d4050e52a46622358397b3302f4fe53b52ff0ed12ff3bf1ecd5a2",
+          "size_bytes": 48817
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/summary.json": {
+          "sha256": "34a680008de8e3a358616bec19bc07b8cecbadec03456a420290161938466aa5",
+          "size_bytes": 1016
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/training_history.csv": {
+          "sha256": "29c1b2eaba3362d745675b4f16e0948bf7d7c834227038a651355060dc77becf",
+          "size_bytes": 2243
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_3407/validation_predictions.csv": {
+          "sha256": "99b5fcb53e295eb15abb4ce0766a4b526b68a1596259b1dbbcc02db348b81e74",
+          "size_bytes": 138169
+        }
+      }
+    },
+    {
+      "variant_id": "C5_self_only_dse",
+      "seed": 7777,
+      "directory": "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777",
+      "execution_status": "completed",
+      "test_set_evaluated": false,
+      "config_canonical_sha256": "e6e26415d8afdf567d381bd827b5845cd2fcd7bc5b60e7b27d4e4b2839ae1a74",
+      "checkpoint_sha256": "06d59e43b68bd5d41cb0b8f5961cfa3ca8d845c04f0e193c4944904d468f9ed0",
+      "predictions_sha256": "9889d4829288f96288d57b9611dce5bdc8974a09461f14269cd8bc209f1a1572",
+      "files": {
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/artifact_manifest.json": {
+          "sha256": "03fa0e8ca805a8741db441c15a55b307049406328d5ad5f7a1c6d82ccd11979d",
+          "size_bytes": 1890
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/config.json": {
+          "sha256": "f89a645ea12977d6df20789e050aa5101e2600e3d127ad5babd54e08dc62b986",
+          "size_bytes": 5558
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/model.pt": {
+          "sha256": "06d59e43b68bd5d41cb0b8f5961cfa3ca8d845c04f0e193c4944904d468f9ed0",
+          "size_bytes": 48817
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/summary.json": {
+          "sha256": "9e15290150180122a799c1e01176b22322d3966a75e9549c2eb0fc2731775416",
+          "size_bytes": 1018
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/training_history.csv": {
+          "sha256": "bf5610218795051ba248473391dc8e0aa31e42e340f5362be2f9c1a3221a97c4",
+          "size_bytes": 2608
+        },
+        "experiments/elliptic_pp/gnn/structural_positional_confirmation/transaction_t4/C5_self_only_dse/seed_7777/validation_predictions.csv": {
+          "sha256": "9889d4829288f96288d57b9611dce5bdc8974a09461f14269cd8bc209f1a1572",
+          "size_bytes": 138384
+        }
+      }
+    }
+  ],
+  "report_deliverables": {
+    "reports/milestone_4_3_2_confirmation/checkpoint_replay_report.md": {
+      "sha256": "5c7207a1167772d8b42e6a0f78dd67809929d5f1c1a3965d5d7b9f5695de2aa6",
+      "size_bytes": 3459
+    },
+    "reports/milestone_4_3_2_confirmation/confirmation_protocol.md": {
+      "sha256": "5c28e7fa1c60a9cbb0c82529e6fa3b062d7aa1c25e158fe4d366223d51a378d4",
+      "size_bytes": 7737
+    },
+    "reports/milestone_4_3_2_confirmation/confirmation_report.md": {
+      "sha256": "87963e765f87017d4e006e4c23de0ce10d8bf04871463eb8a4829c71cb114ee6",
+      "size_bytes": 12697
+    },
+    "reports/milestone_4_3_2_confirmation/confirmation_results.csv": {
+      "sha256": "09d71ad99294222b3e7a729693da901887c4f505c1b3a7363cbfde4d05175423",
+      "size_bytes": 17308
+    },
+    "reports/milestone_4_3_2_confirmation/confirmation_summary.csv": {
+      "sha256": "b55a6012360079e138c06ff0ecd7cab40d3453c4c0d783635ef3b19152d332a2",
+      "size_bytes": 3721
+    },
+    "reports/milestone_4_3_2_confirmation/degree_stratified_results.csv": {
+      "sha256": "29192c42b3c907e5dff741ebf0b6eb5251a011cb3c2e65b1683e02d9de6113d7",
+      "size_bytes": 7476
+    },
+    "reports/milestone_4_3_2_confirmation/next_experiment_proposal.md": {
+      "sha256": "222bb09ac5b5e0f9896b278f6aba79c6a34ddc64d34f01875c78cf697b4c1783",
+      "size_bytes": 3284
+    },
+    "reports/milestone_4_3_2_confirmation/paired_comparisons.csv": {
+      "sha256": "fb529f51d828415b4e3219aecea5d8f82430e5d8a5fc132c9c66ebed48e7d79e",
+      "size_bytes": 1697
+    },
+    "reports/milestone_4_3_2_confirmation/per_cutoff_results.csv": {
+      "sha256": "5782d8de7684b553db53a20d160ae6bbab541d284c6b471abee4a102ea04822a",
+      "size_bytes": 7790
+    },
+    "reports/milestone_4_3_2_confirmation/resource_usage.csv": {
+      "sha256": "7043f9207e5b76aa175deb674c5556d1042a4f26517eddb5daffcb3158e0b26d",
+      "size_bytes": 4159
+    }
+  }
+}
