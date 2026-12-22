@@ -1,0 +1,203 @@
+# Milestone 4.4.1 — Heterogeneous GraphSAGE Reference Configuration
+# Archival Track B development benchmark with temporal cutoff controls.
+# Held-out test partition (time steps 35-49) is strictly excluded from all
+# experimental graph construction, preprocessing, training, checkpoint selection,
+# and validation evaluation.
+
+schema_version: "4.4.1-hetero-graphsage-1.0"
+
+experiment:
+  name: milestone_4_4_1_hetero_graphsage
+  seed: 42
+  output_root: experiments/elliptic_pp/gnn/hetero_graphsage
+  report_dir: reports/milestone_4_4_1
+  permission_basis_doc: docs/permissions/elliptic_pp_permission.md
+  device: cuda
+
+split:
+  train_end: 29
+  val_end: 34
+  test_end: 49
+  address_protocol: first_appearance_cohort
+  held_out_excluded_from_experiments: true
+
+features:
+  transaction:
+    feature_set: tx_provenance_restricted_18
+    expected_dim: 18
+    provenance_note: >
+      T4 retains 18 independently recovered transaction-scoped features from
+      Local_feature_1..21 excluding unresolved indices {3, 7, 15}. Still subject
+      to upstream whole-release standardization (F3) and external dictionary
+      recovery (F6); NOT certified transaction-arrival causal.
+  address:
+    feature_set: address_historical_topology
+    expected_dim: 19
+    cutoff_policy: first_appearance_step_close
+    provenance_note: >
+      A2 computes 19 step-close historical topology features exclusively from
+      timestamped AddrTx and TxAddr edges at <= first_seen_step. Never reads
+      wallets_features.csv (55 static features) or untimestamped AddrAddr_edgelist.csv.
+  constant_auxiliary_policy: constant_ones_no_scaling
+  preprocessing:
+    scale: true
+    missing_strategy: train_median
+    fit_scope: train_steps_1_to_29_only
+
+graph:
+  temporal_mode: cumulative_prefix
+  exclude_untimestamped_addr_addr: true
+  separate_reverse_relations: true
+  remove_same_type_self_loops: true
+  duplicate_edge_policy: collapse_to_earliest_step
+  projected_control_source: reconstructed_timestamped_AddrTx_TxAddr
+
+model:
+  name: hetero_graphsage
+  hidden_dim: 64
+  num_layers: 2
+  activation: relu
+  dropout: 0.3
+  aggregation: mean
+  relation_aggregation: nonempty_mean
+  self_loops: false
+
+training:
+  optimizer: Adam
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  loss: BCEWithLogitsLoss
+  pos_weight: none
+  max_epochs: 200
+  patience: 20
+  batch_size: 1024
+  fanouts: [15, 10]
+  fanout_policy: total_budget_waterfill
+  val_inference_mode: exact_2hop_per_cutoff
+
+variants:
+  transaction:
+    - variant_id: HTX_T0_tx_only
+      short_code: T0
+      label: "HTX-T0: Tx-Only Directional GraphSAGE Control"
+      relations:
+        - [transaction, spends_to, transaction]
+        - [transaction, rev_spends_to, transaction]
+      auxiliary_feature_mode: none
+      pilot_recommended: true
+      control_role: "Transaction-only directional baseline under unified hetero architecture & protocol"
+
+    - variant_id: HTX_T1_bipartite
+      short_code: T1
+      label: "HTX-T1: Bipartite Tx-Addr GraphSAGE (no tx-tx)"
+      relations:
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: real
+      pilot_recommended: true
+      control_role: "Tests bipartite tx-address message passing without direct tx-tx edges (RQ1, RQ3)"
+
+    - variant_id: HTX_T1c_bipartite_const_addr
+      short_code: T1c
+      label: "HTX-T1c: Bipartite Tx-Addr (constant 19d addr features)"
+      relations:
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: constant_ones
+      pilot_recommended: false
+      control_role: "Separates bipartite structural connectivity from A2 address attribute signal (RQ1)"
+
+    - variant_id: HTX_T2_full_hetero
+      short_code: T2
+      label: "HTX-T2: Full 6-Relation Heterogeneous GraphSAGE"
+      relations:
+        - [transaction, spends_to, transaction]
+        - [transaction, rev_spends_to, transaction]
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: real
+      pilot_recommended: true
+      control_role: "Tests combining direct tx-tx spend edges with bipartite tx-address structure (RQ1, RQ4)"
+
+    - variant_id: HTX_T2c_full_const_addr
+      short_code: T2c
+      label: "HTX-T2c: Full 6-Relation Hetero (constant 19d addr features)"
+      relations:
+        - [transaction, spends_to, transaction]
+        - [transaction, rev_spends_to, transaction]
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: constant_ones
+      pilot_recommended: true
+      control_role: "Separates full hetero graph topology from A2 address feature contribution (RQ1)"
+
+  address:
+    - variant_id: HADDR_A0_proj_only
+      short_code: A0
+      label: "HADDR-A0: Projected Addr-Addr Directional Control"
+      relations:
+        - [address, proj_interacts_to, address]
+        - [address, rev_proj_interacts_to, address]
+      auxiliary_feature_mode: none
+      pilot_recommended: true
+      control_role: "Timestamped projected address-address directional baseline under compatible hetero protocol (RQ2, RQ3)"
+
+    - variant_id: HADDR_A1_bipartite
+      short_code: A1
+      label: "HADDR-A1: Bipartite Tx-Addr GraphSAGE (A2 + T4)"
+      relations:
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: real
+      pilot_recommended: true
+      control_role: "Tests original bipartite tx-address message passing with T4 tx features (RQ2, RQ3)"
+
+    - variant_id: HADDR_A1c_bipartite_const_tx
+      short_code: A1c
+      label: "HADDR-A1c: Topology-Only Bipartite (constant 18d tx features)"
+      relations:
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: constant_ones
+      pilot_recommended: true
+      control_role: "Isolates bipartite graph structure without introducing T4 transaction provenance into A2 (RQ2, RQ3)"
+
+    - variant_id: HADDR_A2_full_hetero
+      short_code: A2
+      label: "HADDR-A2: Full 6-Relation Heterogeneous GraphSAGE (A2 + T4)"
+      relations:
+        - [transaction, spends_to, transaction]
+        - [transaction, rev_spends_to, transaction]
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: real
+      pilot_recommended: true
+      control_role: "Tests adding direct tx-tx context in Layer 0 to bipartite address classification (RQ2, RQ4)"
+
+    - variant_id: HADDR_A2c_full_const_tx
+      short_code: A2c
+      label: "HADDR-A2c: Full 6-Relation Hetero (constant 18d tx features)"
+      relations:
+        - [transaction, spends_to, transaction]
+        - [transaction, rev_spends_to, transaction]
+        - [address, input_to, transaction]
+        - [transaction, rev_input_to, address]
+        - [transaction, output_to, address]
+        - [address, rev_output_to, transaction]
+      auxiliary_feature_mode: constant_ones
+      pilot_recommended: false
+      control_role: "Isolates full 6-relation topology without introducing T4 transaction attributes into A2 (RQ2)"
