@@ -9,8 +9,9 @@ This overview summarizes the CryptoGuard Track B heterogeneous graph neural netw
 | M4.4.1 | Heterogeneous GraphSAGE | ACCEPTED AND FROZEN | 24 runs |
 | M4.4.2 | R-GCN | CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED | 36 runs |
 | M4.4.3 | HGT | ACCEPTED AND FROZEN | 18 runs |
+| M4.4.4 | Directed structural encoding | ACCEPTED AND FROZEN | 36 runs |
 
-The scope ends at M4.4.3. The findings concern retrospective classification.
+The scope ends at M4.4.4. The findings concern retrospective classification.
 
 ## Validation Protocol and Methodological Boundaries
 
@@ -26,7 +27,7 @@ Evaluations use three seeds (42, 123, 2024), with the pilot counted once. Repeat
 
 ## Public Release Scope, Data Access, and Citation
 
-This public release is a sanitized derivative whose reported quantitative summaries are limited to rounded validation AP means and sample SD, with no per-seed metrics or threshold detail.
+This sanitized release includes rounded validation run summaries for M4.4.1–4.4.3 and three-seed aggregate tables for M4.4.4. Individual predictions and fitted thresholds are excluded.
 
 No Elliptic++ data are redistributed here; readers need independent permission for real data.
 
@@ -81,3 +82,17 @@ The public tests use fixtures without restricted datasets. Type validation in so
 | HGT | [Model](../src/cryptoguard/models/gnn/hgt.py), [configuration and metrics](../scripts/hgt_study.py), [pilot fit](../scripts/hgt_pilot_fit.py), [verification](../scripts/hgt_pilot_verify.py) |
 
 These are research utilities. The model-specific entry points take different inputs. The GraphSAGE real-data runner requires local permission documentation. The HGT pilot fit helper is restricted to the pilot seed. Private experiment supervisors, authorizations and freeze verifiers are not distributed. Only the reusable validation controls are retained in the [GraphSAGE verification helper](../scripts/verify_m441.py). Keep real-data outputs and permission documents private. See the [original publication](https://doi.org/10.1145/3580305.3599803) and the authors' [dataset repository](https://github.com/git-disl/EllipticPlusPlus).
+
+## M4.4.4 · Directed structural encoding
+
+**Accepted and frozen under the validation-only protocol.** The study crossed GraphSAGE (GS) and HGT with transaction (T1) and first-appearance address (A1) classification. Three input conditions and seeds 42, 123 and 2024 yielded 36 fits. Training used steps 1–29. Steps 30–34 were reused for validation and model selection. Steps 35–49 remained sealed.
+
+C0 uses the original features. C1 adds incoming and outgoing walk counts of lengths one through three from auxiliary directed graphs. Counts use log1p and training-period standardization. The auxiliary graphs add information beyond the four bipartite message-passing relations. C2 adds six standard-normal channels to match C1's width. Both add 768 parameters over C0. Differences across backbones also reflect unequal parameter counts.
+
+HGT on addresses gained 0.0371 mean AP against C0 and 0.0518 against C2, winning all three seeds against each control. GraphSAGE on addresses beat C0 in three seeds and C2 in two. On transactions both backbones lost mean AP against C0. GraphSAGE lost to both controls in all three seeds. Three seeds and repeated validation use limit generalization. This retrospective analysis cannot establish arrival-time performance or a causal effect.
+
+All 108 CUDA reloads reproduced the archived logits, probabilities and decisions under the prescribed stack. CPU FP64 changed 20 decisions across 20 runs at the frozen validation optimum. No paired AP sign reversed. Reoptimizing the threshold recovered decision agreement but leaves the original sensitivity finding intact.
+
+[Notebook 11](../notebooks/11_elliptic_pp_heterogeneous_dse.ipynb) reads the [12 configuration summaries](../reports/heterogeneous/dse/validation_ap.csv) and [14 paired summaries](../reports/heterogeneous/dse/paired_ap.csv). These tables report raw AP units rounded to six decimals, with sample SD across three seeds. Contrasts use unrounded within-seed differences. Positive counts exclude ties. Interactions compare HGT's C1 minus C0 change with GraphSAGE's. The notebook reproduces aggregate views only.
+
+See the [design](../configs/gnn/heterogeneous_dse_v1.json), [walk construction](../scripts/m444_walks.py), [model inputs](../scripts/m444_model.py) and [verification](../scripts/m444_replay.py). The private execution ledger and experiment bundles are excluded. Run `python -m pytest -q tests -k m444` in the cryptoguard directory with the graph dependencies installed to exercise synthetic fixtures.

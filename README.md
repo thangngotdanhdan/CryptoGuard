@@ -2,13 +2,14 @@
 
 ## Elliptic++ heterogeneous models
 
-[Notebook index](cryptoguard/notebooks/README.md) | [Roadmap and reproduction guide](cryptoguard/docs/HETEROGENEOUS_RELEASE.md) · [Validation AP table](cryptoguard/reports/heterogeneous/validation_ap.csv) · [Comparison figure](cryptoguard/reports/heterogeneous/validation_ap.svg)
+[Notebook index](cryptoguard/notebooks/README.md) | [Roadmap and reproduction guide](cryptoguard/docs/HETEROGENEOUS_RELEASE.md) · [M4.4.1–3 validation AP table](cryptoguard/reports/heterogeneous/validation_ap.csv) · [M4.4.1–3 comparison figure](cryptoguard/reports/heterogeneous/validation_ap.svg)
 
 | Track B milestone | Scientific status |
 | --- | --- |
 | [4.4.1 Heterogeneous GraphSAGE](cryptoguard/notebooks/08_graphsage_public.ipynb) | ACCEPTED AND FROZEN |
 | [4.4.2 R-GCN](cryptoguard/notebooks/09_elliptic_pp_rgcn.ipynb) | CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED |
 | [4.4.3 HGT](cryptoguard/notebooks/10_elliptic_pp_hgt.ipynb) | ACCEPTED AND FROZEN |
+| [4.4.4 Directed structural encoding](cryptoguard/notebooks/11_elliptic_pp_heterogeneous_dse.ipynb) | ACCEPTED AND FROZEN |
 
 This release provides research code and rounded validation summaries. It omits private evidence and cannot reproduce the full freeze byte for byte. Steps 35–49 remain sealed. See [Elmougy and Liu, KDD 2023](https://doi.org/10.1145/3580305.3599803) for Elliptic++.
 
@@ -20,7 +21,7 @@ The Python package, documentation, scripts, and test suite reside in [`cryptogua
 
 > **Research scope and historical roadmap (Milestone 4.1):** CryptoGuard++ separates its research into three non-interchangeable tracks ([`ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md)):
 > - **Track A — Original Elliptic Archival Validation Benchmark (FROZEN in Milestone 3.9.4):** Controlled comparison of tabular and GNN architectures on the original Elliptic CSVs (`160` unique validation runs recomputed with `0.000e+00` discrepancy; held-out test `35–49` reserved and unscored) under a release-era retrospective cutoff. See `cryptoguard/reports/track_a/benchmark_summary.md` *(archive only)* and `cryptoguard/reports/track_a/freeze_decision.md` *(archive only)*.
-> - **Track B — Elliptic++ Architecture Development & Archival Evaluation (validation studies through M4.4.3):** Heterogeneous transaction + wallet-address graph learning on the official Elliptic++ release (`203,769` txs, `822,942` addresses, `4` relations; `cryptoguard/reports/milestone_4_1/integration_summary.md` *(archive only)*). **Track B is NOT leakage-free**: it inherits Track A transaction leakage (`F1–F3`), future-dependent `out_txs_degree`, static whole-window wallet features (`0 / 55` change across repeated time steps), and untimestamped `AddrAddr` projections. Directed Structural Encoding (`DSE`) is retained as an optional structural encoding module ([`milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)). Held-out `steps 35–49` have zero experimental participation across all completed milestones (`0` test evaluations).
+> - **Track B — Elliptic++ Architecture Development & Archival Evaluation (validation studies through M4.4.4):** Heterogeneous transaction + wallet-address graph learning on the official Elliptic++ release (`203,769` txs, `822,942` addresses, `4` relations; `cryptoguard/reports/milestone_4_1/integration_summary.md` *(archive only)*). **Track B is NOT leakage-free**: it inherits Track A transaction leakage (`F1–F3`), future-dependent `out_txs_degree`, static whole-window wallet features (`0 / 55` change across repeated time steps), and untimestamped `AddrAddr` projections. Directed Structural Encoding (`DSE`) is retained as an optional structural encoding module ([`milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)). Held-out `steps 35–49` have zero experimental participation across all completed milestones (`0` test evaluations).
 > - **Track C — Leakage-Controlled Evaluation & Point-in-Time Reconstruction (DEFERRED to Milestone 6, Unimplemented):** Future point-in-time blockchain reconstruction and Liang-feature controlled evaluation (`TRACK_B_ROADMAP.md` *(archive only)* preserved as historical Milestone 3.9.4 record).
 
 ## Milestone Progress

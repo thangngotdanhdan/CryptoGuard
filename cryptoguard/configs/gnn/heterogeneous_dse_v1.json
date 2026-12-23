@@ -1,0 +1,518 @@
+{
+  "analysis": {
+    "capacity_control": "C2-C0 descriptive",
+    "complementarity": "C1>C0 and C1>C2",
+    "failure": "stop and retain evidence, no substitutions or incomplete confirmation",
+    "interaction": "delta(C1-C0) HGT minus GS by task descriptive",
+    "metrics": [
+      "validation_AP",
+      "ROC_AUC",
+      "F1@0.5",
+      "F1@opt",
+      "precision",
+      "recall",
+      "MCC",
+      "Brier",
+      "duration",
+      "GPU allocated and reserved",
+      "parameters",
+      "best epoch",
+      "updates"
+    ],
+    "publish_subgroup_rows": false,
+    "quartiles": "train_only",
+    "real_time_claims": false,
+    "report": "per seed, mean and sample SD, seed-paired differences in raw AP (multiply by 100 for pp), strictly positive counts",
+    "selection": false,
+    "subgroups": {
+      "context": "prior vs same cutoff, adjacent and co-input address reuse",
+      "degree_bins": [
+        "0",
+        "1",
+        "2-4",
+        "5-15",
+        "16+"
+      ],
+      "isolates": "total degree zero",
+      "low_total_max": 4,
+      "steps": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "undefined": "null AP for empty or one-class; no public subgroup rows",
+      "walks": "training first-appearance in3+out3 inverted_cdf quartiles, unknown included"
+    }
+  },
+  "cohort_policy": {
+    "addresses": "first_appearance",
+    "features": "T4_18_A2_19",
+    "fitting": "training first appearances including unknowns, separate typed scalers",
+    "inference": "exact two-hop per cutoff in global target order",
+    "message_passing": "four directed bipartite relations, cumulative per cutoff",
+    "sealed_steps": [
+      35,
+      49
+    ],
+    "unknown": "context_only",
+    "validation_steps": [
+      30,
+      34
+    ]
+  },
+  "conditions": {
+    "C0_BASE": {
+      "addr": "first_app_A2(19)",
+      "tx": "T4(18)"
+    },
+    "C1_DSE": {
+      "addr_aux": "cumulative_timestamped_addr_proj_per_cutoff",
+      "alternating_dse": false,
+      "beyond_bipartite": true,
+      "extra_dim": 6,
+      "scaler": "type_specific_incl_unknown_1..29_fixed",
+      "tx_aux": "same_step_tx_spends_at_own_step",
+      "walks": "binary_loopless_directed_in123_out123_log1p"
+    },
+    "C2_NOISE": {
+      "dist": "standard_normal",
+      "dtype": "float32",
+      "extra_dim": 6,
+      "rng": "numpy_PCG64",
+      "row_scope": "fixed_global_row_per_typed_node",
+      "seed_seq": "SeedSequence([444,seed,typeIndex])",
+      "type_index": {
+        "address": 1,
+        "transaction": 0
+      }
+    }
+  },
+  "configs": {
+    "GS": {
+      "activation": "ReLU",
+      "aggregation": "nonempty_mean",
+      "backbone": "GS",
+      "batch_size": 1024,
+      "checkpoint": "earliest_best_AP",
+      "dropout": 0.3,
+      "fanouts": [
+        15,
+        10
+      ],
+      "hidden_dim": 64,
+      "loss": "unweighted_bce",
+      "lr": 0.001,
+      "max_epochs": 200,
+      "max_step": 34,
+      "num_layers": 2,
+      "optimizer": "Adam",
+      "patience": 20,
+      "residual": false,
+      "root": "single_per_destination_type",
+      "sampler": "waterfill",
+      "train_steps": [
+        1,
+        29
+      ],
+      "weight_decay": 0.0005
+    },
+    "HGT": {
+      "activation": "GELU",
+      "aggregation": "incoming_softmax_per_head",
+      "backbone": "HGT",
+      "batch_size": 1024,
+      "checkpoint": "earliest_best_AP",
+      "dropout": 0.3,
+      "fanouts": [
+        15,
+        10
+      ],
+      "hidden_dim": 64,
+      "loss": "unweighted_bce",
+      "lr": 0.001,
+      "max_epochs": 200,
+      "max_step": 34,
+      "num_heads": 4,
+      "num_layers": 2,
+      "optimizer": "Adam",
+      "patience": 20,
+      "relation": "per_head_message_attention_and_prior",
+      "residual": "typed_sigmoid_after_dropout",
+      "sampler": "waterfill",
+      "train_steps": [
+        1,
+        29
+      ],
+      "weight_decay": 0.0005
+    }
+  },
+  "contrasts": {
+    "interaction": [
+      {
+        "contrast": "delta(C1-C0)_HGT_minus_GS",
+        "gs_delta": [
+          "GS_T1_C1_DSE",
+          "GS_T1_C0_BASE"
+        ],
+        "hgt_delta": [
+          "HGT_T1_C1_DSE",
+          "HGT_T1_C0_BASE"
+        ],
+        "id": "DELTA_C1-C0_HGT_MINUS_GS_T1",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "role": "descriptive_interaction",
+        "task": "T1"
+      },
+      {
+        "contrast": "delta(C1-C0)_HGT_minus_GS",
+        "gs_delta": [
+          "GS_A1_C1_DSE",
+          "GS_A1_C0_BASE"
+        ],
+        "hgt_delta": [
+          "HGT_A1_C1_DSE",
+          "HGT_A1_C0_BASE"
+        ],
+        "id": "DELTA_C1-C0_HGT_MINUS_GS_A1",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "role": "descriptive_interaction",
+        "task": "A1"
+      }
+    ],
+    "within_cell": [
+      {
+        "backbone": "GS",
+        "contrast": "C1-C0",
+        "id": "GS_T1_C1-C0",
+        "lhs": "GS_T1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_T1_C0_BASE",
+        "role": "positive_complementarity",
+        "task": "T1"
+      },
+      {
+        "backbone": "GS",
+        "contrast": "C1-C2",
+        "id": "GS_T1_C1-C2",
+        "lhs": "GS_T1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_T1_C2_NOISE",
+        "role": "positive_complementarity",
+        "task": "T1"
+      },
+      {
+        "backbone": "GS",
+        "contrast": "C2-C0",
+        "id": "GS_T1_C2-C0",
+        "lhs": "GS_T1_C2_NOISE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_T1_C0_BASE",
+        "role": "descriptive_capacity_control",
+        "task": "T1"
+      },
+      {
+        "backbone": "GS",
+        "contrast": "C1-C0",
+        "id": "GS_A1_C1-C0",
+        "lhs": "GS_A1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_A1_C0_BASE",
+        "role": "positive_complementarity",
+        "task": "A1"
+      },
+      {
+        "backbone": "GS",
+        "contrast": "C1-C2",
+        "id": "GS_A1_C1-C2",
+        "lhs": "GS_A1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_A1_C2_NOISE",
+        "role": "positive_complementarity",
+        "task": "A1"
+      },
+      {
+        "backbone": "GS",
+        "contrast": "C2-C0",
+        "id": "GS_A1_C2-C0",
+        "lhs": "GS_A1_C2_NOISE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "GS_A1_C0_BASE",
+        "role": "descriptive_capacity_control",
+        "task": "A1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C1-C0",
+        "id": "HGT_T1_C1-C0",
+        "lhs": "HGT_T1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_T1_C0_BASE",
+        "role": "positive_complementarity",
+        "task": "T1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C1-C2",
+        "id": "HGT_T1_C1-C2",
+        "lhs": "HGT_T1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_T1_C2_NOISE",
+        "role": "positive_complementarity",
+        "task": "T1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C2-C0",
+        "id": "HGT_T1_C2-C0",
+        "lhs": "HGT_T1_C2_NOISE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_T1_C0_BASE",
+        "role": "descriptive_capacity_control",
+        "task": "T1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C1-C0",
+        "id": "HGT_A1_C1-C0",
+        "lhs": "HGT_A1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_A1_C0_BASE",
+        "role": "positive_complementarity",
+        "task": "A1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C1-C2",
+        "id": "HGT_A1_C1-C2",
+        "lhs": "HGT_A1_C1_DSE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_A1_C2_NOISE",
+        "role": "positive_complementarity",
+        "task": "A1"
+      },
+      {
+        "backbone": "HGT",
+        "contrast": "C2-C0",
+        "id": "HGT_A1_C2-C0",
+        "lhs": "HGT_A1_C2_NOISE",
+        "metric": "AP",
+        "paired_seeds": [
+          42,
+          123,
+          2024
+        ],
+        "rhs": "HGT_A1_C0_BASE",
+        "role": "descriptive_capacity_control",
+        "task": "A1"
+      }
+    ]
+  },
+  "operations": {
+    "approval": "empty trusted stage set; separate hash-bound approvals required",
+    "failures_stop": true,
+    "forbid": [
+      "held_out_evaluation",
+      "performance_elimination",
+      "additional_seeds",
+      "tuning",
+      "historical_edits"
+    ],
+    "gpu": {
+      "exclusive": true,
+      "memory_mib": 6144
+    },
+    "immutable_hash_receipts": true,
+    "partial_stages": "preserved",
+    "preflight_updates": 0,
+    "private_artifacts": [
+      "best.pt",
+      "history.jsonl",
+      "vectors.npz",
+      "metrics.json",
+      "resources.json",
+      "receipt.json"
+    ],
+    "quota": {
+      "buffer_s": 120,
+      "pct": [
+        5,
+        1
+      ],
+      "spec": "5/1%"
+    },
+    "recovery": "verify bound receipts, reject duplicate or unverified outputs and preserve partial stages",
+    "sequential": true
+  },
+  "parameters": {
+    "GS_A1_C0_BASE": 39617,
+    "GS_A1_C1_DSE": 40385,
+    "GS_A1_C2_NOISE": 40385,
+    "GS_T1_C0_BASE": 39617,
+    "GS_T1_C1_DSE": 40385,
+    "GS_T1_C2_NOISE": 40385,
+    "HGT_A1_C0_BASE": 64796,
+    "HGT_A1_C1_DSE": 65564,
+    "HGT_A1_C2_NOISE": 65564,
+    "HGT_T1_C0_BASE": 64796,
+    "HGT_T1_C1_DSE": 65564,
+    "HGT_T1_C2_NOISE": 65564
+  },
+  "stages": {
+    "A": {
+      "authorized": false,
+      "role": "pilot",
+      "run_count": 12,
+      "seeds": [
+        42
+      ],
+      "status": "blocked"
+    },
+    "B": {
+      "authorized": false,
+      "role": "confirmation",
+      "run_count": 24,
+      "seeds": [
+        123,
+        2024
+      ],
+      "status": "blocked"
+    }
+  },
+  "verification": {
+    "backend": "match pinned preflight environment",
+    "cpu_fp64": {
+      "separate": true,
+      "sign_reversal": "inconclusive"
+    },
+    "cuda_reloads": {
+      "count": 3,
+      "match": "exact_bitwise"
+    },
+    "final": "independent validation metric recomputation and scientific approval",
+    "frozen_decisions": {
+      "fixed_ge": 0.5,
+      "match": "exact_bitwise",
+      "pooled_f1_ge_highest_within": 1e-12
+    },
+    "independent_frozen_flips": 0,
+    "independent_traversal": {
+      "metrics_le": 1e-10,
+      "probability_le": 1e-05,
+      "threshold_le": 1e-10
+    },
+    "prior_to_confirmation": "12 verified pilot receipts plus distinct stage authorization",
+    "same_stack": "bitwise archived logits and probabilities, zero frozen decision discrepancies",
+    "threshold_ties_and_nextafter": true,
+    "training_deterministic_from_initialization": true,
+    "validate_finite_loss_gradients": true,
+    "verify_complete_cohort_and_input_hashes": true,
+    "verify_execution_pins_before_work": true
+  },
+  "version": "m444-v1",
+  "walk_bank": {
+    "attrs": [
+      "scalers",
+      "nbytes",
+      "digest"
+    ],
+    "builder": "m444_walks.build(ctx)",
+    "conditions": [
+      "C1",
+      "C2"
+    ],
+    "ctx": {
+      "arrays": [
+        "tx_steps",
+        "addr_first_step"
+      ],
+      "names": [
+        "tx_feature_names",
+        "addr_feature_names"
+      ],
+      "store": "HeteroTemporalGraphStore",
+      "x_addr_scaled": [
+        19,
+        "float32"
+      ],
+      "x_tx_scaled": [
+        18,
+        "float32"
+      ]
+    },
+    "extra": "bank.extra(kind,c,ids,condition,seed) float32 Nx6",
+    "kinds": [
+      "transaction",
+      "address"
+    ],
+    "no_participation_after_step": 34,
+    "raw": "bank.raw(kind,c,ids) float64 Nx6 in123 out123",
+    "scalers": "sklearn StandardScaler log1p first-app train 1..29"
+  }
+}

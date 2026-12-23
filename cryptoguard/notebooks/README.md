@@ -14,7 +14,8 @@ Track A concerns the original Elliptic release. Track B concerns Elliptic++ arch
 | 08 | [Heterogeneous GraphSAGE](08_graphsage_public.ipynb) | Establish typed message-passing baselines | Elliptic++ | Relation means and temporal graph controls | M4.4.1 ACCEPTED AND FROZEN |
 | 09 | [Relational graph convolution](09_elliptic_pp_rgcn.ipynb) | Test relation weighting and numerical stability | Elliptic++ | R-GCN with independent, tied and basis weights | M4.4.2 CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED |
 | 10 | [Heterogeneous graph transformer](10_elliptic_pp_hgt.ipynb) | Test attention and graph structure | Elliptic++ | Learned and uniform HGT, matched GraphSAGE | M4.4.3 ACCEPTED AND FROZEN |
+| 11 | [Directed structural encoding](11_elliptic_pp_heterogeneous_dse.ipynb) | Compare walk counts with baseline and matched noise | Elliptic++ | GraphSAGE and HGT | M4.4.4 ACCEPTED AND FROZEN |
 
-Notebooks 03, 04 and 05 are historical prerequisites outside this publication tree. No download is implied. The public views for 08, 09 and 10 use only the accompanying aggregate reports. Readers can open them without the restricted dataset. No held-out score is reported.
+Notebooks 03, 04 and 05 are historical prerequisites outside this publication tree. No download is implied. The public views for 08, 09, 10 and 11 use only the accompanying aggregate reports. Readers can open them without the restricted dataset. No held-out score is reported.
 
-See the [research guide](../docs/HETEROGENEOUS_RELEASE.md) and [source mapping](../reports/heterogeneous/provenance.json).
+See the [research guide](../docs/HETEROGENEOUS_RELEASE.md) and [08–10 source mapping](../reports/heterogeneous/provenance.json).
