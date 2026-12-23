@@ -257,9 +257,7 @@ def _direction_metadata_summary(
     trainable_params: int,
 ) -> dict[str, Any]:
     """Summarize effective direction policy, normalization, weight sharing, and edge counts."""
-    train_in = int(
-        getattr(train_graph, "edge_index_in", train_graph.directed_edge_index).shape[1]
-    )
+    train_in = int(getattr(train_graph, "edge_index_in", train_graph.directed_edge_index).shape[1])
     train_out = int(
         getattr(train_graph, "edge_index_out", train_graph.directed_edge_index).shape[1]
     )

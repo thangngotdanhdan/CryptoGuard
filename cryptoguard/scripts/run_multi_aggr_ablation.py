@@ -600,7 +600,14 @@ def collect_dataset_provenance(
     # (EllipticPlusPlusLoader.load(load_addr_addr=False) always loads transactions, addresses, and
     # tx_edgelist, addr_tx_edgelist, tx_addr_edgelist).
     shared_loader_keys = sorted(
-        ["tx_features", "tx_classes", "tx_edgelist", "addr_tx_edgelist", "tx_addr_edgelist", *wallet_keys]
+        [
+            "tx_features",
+            "tx_classes",
+            "tx_edgelist",
+            "addr_tx_edgelist",
+            "tx_addr_edgelist",
+            *wallet_keys,
+        ]
     )
     if task == "transaction":
         task_scientific_keys = ["tx_classes", "tx_edgelist", "tx_features"]

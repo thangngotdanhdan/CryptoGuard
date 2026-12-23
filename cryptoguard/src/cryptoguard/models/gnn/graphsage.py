@@ -679,9 +679,7 @@ def extract_directional_contribution_norms(
 
     with torch.inference_mode():
         h = x
-        for layer_idx, (conv, act) in enumerate(
-            zip(model.convs, model.activations, strict=True)
-        ):
+        for layer_idx, (conv, act) in enumerate(zip(model.convs, model.activations, strict=True)):
             root_term, in_eff, out_eff, bias = conv.forward_components(
                 h, edge_index_in, edge_index_out
             )

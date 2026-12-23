@@ -512,7 +512,9 @@ def compute_graph_structure_diagnostics(
     overlap_ratio: float | None = None
     if reference_graph is not None:
         ref_edges = set(
-            extract_unique_undirected_edges(reference_graph.edge_index, int(reference_graph.num_nodes))
+            extract_unique_undirected_edges(
+                reference_graph.edge_index, int(reference_graph.num_nodes)
+            )
         )
         overlap_count = len(set(edges) & ref_edges)
         overlap_ratio = float(overlap_count / len(ref_edges)) if len(ref_edges) > 0 else 0.0
@@ -576,9 +578,7 @@ def compute_graph_structure_diagnostics(
         "num_li_edges": li_edges,
         "edge_homophily_labeled_pairs": homophily,
         "p_neighbor_illicit_given_illicit": (
-            float((2 * ii_edges) / illicit_labeled_deg_sum)
-            if illicit_labeled_deg_sum > 0
-            else None
+            float((2 * ii_edges) / illicit_labeled_deg_sum) if illicit_labeled_deg_sum > 0 else None
         ),
         "p_neighbor_licit_given_illicit": (
             float(li_edges / illicit_labeled_deg_sum) if illicit_labeled_deg_sum > 0 else None

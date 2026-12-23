@@ -66,9 +66,7 @@ def resolve_direction_policy(
 
     if direction_mode is None:
         resolved_edge: EdgeDirectionPolicy = edge_direction or "undirected"
-        resolved_mode: DirectionMode = (
-            "undirected" if resolved_edge == "undirected" else "incoming"
-        )
+        resolved_mode: DirectionMode = "undirected" if resolved_edge == "undirected" else "incoming"
         return resolved_edge, resolved_mode
 
     if edge_direction is not None:
