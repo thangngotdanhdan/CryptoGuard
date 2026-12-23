@@ -1,0 +1,225 @@
+{
+  "did_not_export": [
+    "Individual scores, decisions, logits, identities and per-cutoff breakdowns",
+    "Optimal cutoffs and margins, confusion matrices and profiles of tied scores",
+    "Checkpoint files, raw data, local permissions and historical notebook output metadata"
+  ],
+  "public_sha256": {
+    "notebooks/09_elliptic_pp_rgcn.ipynb": "7bffacc92cea9bf85e7ec817297ae9bc5f3380c704570c6a5db8c2168f1eaef3",
+    "notebooks/10_elliptic_pp_hgt.ipynb": "8d583597b6176100e7386f04dc81f783f925efed50c2dc0f97f66358f554c9f9",
+    "reports/heterogeneous/contrasts.csv": "ed6b5871ed92901c7345705fbee727e243277eeed31d994a14425b90aa357cee",
+    "reports/heterogeneous/validation_ap.csv": "3332ea75b13111da92484a980e73d9f662ba321f20bdf1fb755301a4e085f7fe",
+    "reports/heterogeneous/validation_runs.csv": "fdb176468ecf9b0b7b0d01d7ec6c943e7111308cbd4d6fba0b69502858465825"
+  },
+  "reports": [
+    {
+      "historical_report": "M4.4.2 production_plan.json",
+      "target": "09 sections 2-5",
+      "use": "Twelve configurations, directed relation sets, repeated seeds and training design"
+    },
+    {
+      "historical_report": "M4.4.2 replay_aggregate.json and saved run summaries",
+      "target": "09 sections 5-9",
+      "use": "Thirty-six original validation records and sixteen contrasts. Original scores take precedence over diagnostic replay."
+    },
+    {
+      "historical_report": "M4.4.2 numerical_investigation_v1.md, numerical_verification_v1_0.md and archival_summary_v1.md",
+      "target": "09 sections 10-12",
+      "use": "Aggregate-only historical discrepancies, revised replay tests and blocked verdict"
+    },
+    {
+      "historical_report": "M4.4.3 production_plan_v1.json",
+      "target": "10 sections 2-5",
+      "use": "Typed relations, uniform control, pilot and confirmation design"
+    },
+    {
+      "historical_report": "M4.4.3 results_v1/summary.json and timed fit receipts",
+      "target": "10 sections 5-9",
+      "use": "All eighteen validation runs, eight contrasts and cost measurements"
+    },
+    {
+      "historical_report": "M4.4.3 scientific_review_v1.md and freeze_manifest_v1.json",
+      "target": "10 sections 10-12",
+      "use": "Validation-only acceptance, cross-precision limits, scientific freeze"
+    },
+    {
+      "historical_report": "M4.4.1 recovery runs.csv and aggregate.csv",
+      "target": "09 and 10 sections 6-8",
+      "use": "Accepted paired GraphSAGE controls"
+    }
+  ],
+  "schema": "public-notebook-provenance-v1",
+  "scope": "New publication derivatives. Historical hashes and private run evidence retained separately. Cell ranges use one-based numbering in the source notebooks. SHA-256 here applies to the public files after LF normalization.",
+  "sources": [
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "original": "09_elliptic_pp_rgcn.ipynb",
+      "scope": "Design and plan identity. Local file checks replaced by published summaries.",
+      "sections": "01-03,05",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        4,
+        7
+      ],
+      "original": "09_elliptic_pp_rgcn.ipynb",
+      "scope": "Architecture, condition roster and cost context. Actual run totals replace forecasts.",
+      "sections": "04-05,09",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        1,
+        4
+      ],
+      "original": "09_elliptic_pp_rgcn_results.ipynb",
+      "scope": "Validation metrics and resources from saved runs.",
+      "sections": "05-07,09",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        5,
+        8
+      ],
+      "original": "09_elliptic_pp_rgcn_results.ipynb",
+      "scope": "Prespecified AP contrasts and figures.",
+      "sections": "06-08",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        9,
+        10
+      ],
+      "original": "09_elliptic_pp_rgcn_results.ipynb",
+      "scope": "Cohort protocol only. Cutoff support and class counts withheld.",
+      "sections": "02",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        11,
+        12
+      ],
+      "original": "09_elliptic_pp_rgcn_results.ipynb",
+      "scope": "Aggregate replay outcomes only.",
+      "sections": "10-11",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        13,
+        13
+      ],
+      "original": "09_elliptic_pp_rgcn_results.ipynb",
+      "scope": "Reconciled with final archival decision.",
+      "sections": "12",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        1,
+        4
+      ],
+      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
+      "scope": "Deterministic repetition and original acceptance gates.",
+      "sections": "10-11",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        5,
+        6
+      ],
+      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
+      "scope": "Signed contrasts and replay sensitivity.",
+      "sections": "08,10",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        7,
+        8
+      ],
+      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
+      "scope": "Aggregate boundary explanation. Per-run ties, margins and thresholds withheld.",
+      "sections": "10-11",
+      "target": "09_elliptic_pp_rgcn.ipynb"
+    },
+    {
+      "cells": [
+        1,
+        2
+      ],
+      "original": "10_elliptic_pp_hgt.ipynb",
+      "scope": "Model rationale, directed graph, attention and limitations.",
+      "sections": "01-04,12",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        3,
+        6
+      ],
+      "original": "10_elliptic_pp_hgt.ipynb",
+      "scope": "Design and resource interpretation. Final measurements replace preflight plots.",
+      "sections": "05,09",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "original": "10_elliptic_pp_hgt_results_v1.ipynb",
+      "scope": "Final confirmation scope and aggregate data access.",
+      "sections": "01-02,05",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        4,
+        6
+      ],
+      "original": "10_elliptic_pp_hgt_results_v1.ipynb",
+      "scope": "All three seeds and frozen GraphSAGE controls.",
+      "sections": "06-07",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        7,
+        11
+      ],
+      "original": "10_elliptic_pp_hgt_results_v1.ipynb",
+      "scope": "Eight prespecified paired AP contrasts and visualizations.",
+      "sections": "06-08",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        12,
+        14
+      ],
+      "original": "10_elliptic_pp_hgt_results_v1.ipynb",
+      "scope": "Aggregate CPU FP64 sensitivity separated from mandatory CUDA replay.",
+      "sections": "10-11",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "cells": [
+        15,
+        17
+      ],
+      "original": "10_elliptic_pp_hgt_results_v1.ipynb",
+      "scope": "Size, elapsed time, memory and update counts.",
+      "sections": "04,09",
+      "target": "10_elliptic_pp_hgt.ipynb"
+    }
+  ]
+}

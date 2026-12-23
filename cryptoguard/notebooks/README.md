@@ -1,0 +1,20 @@
+# CryptoGuard research notebooks
+
+Track A concerns the original Elliptic release. Track B concerns Elliptic++ archival validation. The last three entries are sanitized derivatives of the corresponding studies. Only notebooks present in this publication candidate are linked.
+
+| No. | Title | Objective | Dataset | Approach | Scientific status |
+| --- | --- | --- | --- | --- | --- |
+| 01 | [Elliptic exploratory analysis](01_elliptic_eda.ipynb) | Examine activity, label coverage and topology | Elliptic | Directed graph and time-series exploration | Completed exploration, Track A |
+| 02 | [Tabular baselines](02_tabular_baselines.ipynb) | Compare classifier families and feature sets | Elliptic | Dummy, logistic regression, random forest, XGBoost and MLP | Frozen archival validation, Track A |
+| 03 | GNN benchmark synthesis *(unpublished)* | Compare graph baselines and assess leakage | Elliptic | GCN, GraphSAGE and GAT | Frozen archival validation, Track A |
+| 04 | Elliptic++ data audit *(unpublished)* | Check temporal availability, quality and relations | Elliptic++ | Schema and temporal audit | Completed audit, Track B |
+| 05 | Transaction and address baselines *(unpublished)* | Establish tabular reference results | Elliptic++ | Feature ablations and tabular models | Completed archival validation, Track B |
+| 06 | [Homogeneous graph models](06_elliptic_pp_homogeneous_gnn.ipynb) | Measure direction and aggregation effects | Elliptic++ | GCN, GraphSAGE, GAT and controls | M4.3 complete, M4.3.1 frozen |
+| 07 | [Structural and positional encoding](07_elliptic_pp_structural_positional_encoding.ipynb) | Test structural descriptors on directed graphs | Elliptic++ | Directed structural encoding and controls | M4.3.2 frozen |
+| 08 | [Heterogeneous GraphSAGE](08_graphsage_public.ipynb) | Establish typed message-passing baselines | Elliptic++ | Relation means and temporal graph controls | M4.4.1 ACCEPTED AND FROZEN |
+| 09 | [Relational graph convolution](09_elliptic_pp_rgcn.ipynb) | Test relation weighting and numerical stability | Elliptic++ | R-GCN with independent, tied and basis weights | M4.4.2 CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED |
+| 10 | [Heterogeneous graph transformer](10_elliptic_pp_hgt.ipynb) | Test attention and graph structure | Elliptic++ | Learned and uniform HGT, matched GraphSAGE | M4.4.3 ACCEPTED AND FROZEN |
+
+Notebooks 03, 04 and 05 are historical prerequisites outside this publication tree. No download is implied. The public views for 08, 09 and 10 use only the accompanying aggregate reports. Readers can open them without the restricted dataset. No held-out score is reported.
+
+See the [research guide](../docs/HETEROGENEOUS_RELEASE.md) and [source mapping](../reports/heterogeneous/provenance.json).

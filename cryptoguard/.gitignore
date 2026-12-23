@@ -52,3 +52,10 @@ kaggle.json
 Thumbs.db
 .idea/
 .vscode/
+
+# Local research permissions, orchestration and diagnostic artifacts
+/docs/permissions/
+/.agent_state/
+*.npz
+*.npy
+/reports/milestone_4_4_*/

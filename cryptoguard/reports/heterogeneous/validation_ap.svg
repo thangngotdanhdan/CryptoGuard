@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 1030" role="img" aria-labelledby="title desc">
+<title id="title">Elliptic++ validation Average Precision by configuration</title>
+<desc id="desc">Three-seed means with sample standard deviations on validation steps 30 to 34. R-GCN is archival only. The accompanying table provides the same values.</desc>
+<rect width="930" height="1030" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#172d3e" font-size="15">
+<text x="28" y="36" font-size="23" font-weight="bold">Elliptic++   /   Validation Average Precision</text>
+<text x="28" y="63" >Three seeds   |   Mean and sample SD   |   Steps 30-34   |   Separate targets, no pooled ranking</text>
+<text x="28" y="94" fill="#185e92" font-weight="bold">Transaction</text>
+<text x="148" y="94" fill="#096b63" font-weight="bold">Address</text>
+<text x="265" y="95" text-anchor="middle">0.0</text>
+<path stroke="#d8e1e5" d="M265 105V977"/>
+<text x="365" y="95" text-anchor="middle">0.2</text>
+<path stroke="#d8e1e5" d="M365 105V977"/>
+<text x="465" y="95" text-anchor="middle">0.4</text>
+<path stroke="#d8e1e5" d="M465 105V977"/>
+<text x="565" y="95" text-anchor="middle">0.6</text>
+<path stroke="#d8e1e5" d="M565 105V977"/>
+<text x="665" y="95" text-anchor="middle">0.8</text>
+<path stroke="#d8e1e5" d="M665 105V977"/>
+<text x="765" y="95" text-anchor="middle">1.0</text>
+<path stroke="#d8e1e5" d="M765 105V977"/>
+<text x="795" y="95" >Mean +/- SD</text>
+<text x="28" y="133" font-weight="bold">GraphSAGE   |   Accepted and frozen</text>
+<text x="28" y="162" fill="#185e92">T0</text>
+<text x="184" y="162" fill="#185e92">TX</text>
+<rect x="265" y="150" width="410.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M671.5 157h7.0 M671.5 152v10 M678.5 152v10"/>
+<text x="795" y="162" >0.820 +/- 0.007</text>
+<text x="28" y="191" fill="#185e92">T1</text>
+<text x="184" y="191" fill="#185e92">TX</text>
+<rect x="265" y="179" width="468.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M730.5 186h6.0 M730.5 181v10 M736.5 181v10"/>
+<text x="795" y="191" >0.937 +/- 0.006</text>
+<text x="28" y="220" fill="#185e92">T2</text>
+<text x="184" y="220" fill="#185e92">TX</text>
+<rect x="265" y="208" width="457.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M721.0 215h2.0 M721.0 210v10 M723.0 210v10"/>
+<text x="795" y="220" >0.914 +/- 0.002</text>
+<text x="28" y="249" fill="#185e92">T2c</text>
+<text x="184" y="249" fill="#185e92">TX</text>
+<rect x="265" y="237" width="406.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M667.5 244h8.0 M667.5 239v10 M675.5 239v10"/>
+<text x="795" y="249" >0.813 +/- 0.008</text>
+<text x="28" y="278" fill="#096b63">A0</text>
+<text x="184" y="278" fill="#096b63">ADDR</text>
+<rect x="265" y="266" width="374.5" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M635.0 273h9.0 M635.0 268v10 M644.0 268v10"/>
+<text x="795" y="278" >0.749 +/- 0.009</text>
+<text x="28" y="307" fill="#096b63">A1</text>
+<text x="184" y="307" fill="#096b63">ADDR</text>
+<rect x="265" y="295" width="410.5" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M659.5 302h32.0 M659.5 297v10 M691.5 297v10"/>
+<text x="795" y="307" >0.821 +/- 0.032</text>
+<text x="28" y="336" fill="#096b63">A1c</text>
+<text x="184" y="336" fill="#096b63">ADDR</text>
+<rect x="265" y="324" width="372.5" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M633.5 331h8.0 M633.5 326v10 M641.5 326v10"/>
+<text x="795" y="336" >0.745 +/- 0.008</text>
+<text x="28" y="365" fill="#096b63">A2</text>
+<text x="184" y="365" fill="#096b63">ADDR</text>
+<rect x="265" y="353" width="398.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M655.5 360h15.0 M655.5 355v10 M670.5 355v10"/>
+<text x="795" y="365" >0.796 +/- 0.015</text>
+<text x="28" y="402" font-weight="bold">R-GCN   |   Archival only, acceptance blocked</text>
+<text x="28" y="431" fill="#185e92">T0 independent</text>
+<text x="184" y="431" fill="#185e92">TX</text>
+<rect x="265" y="419" width="411.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M673.0 426h7.0 M673.0 421v10 M680.0 421v10"/>
+<text x="795" y="431" >0.823 +/- 0.007</text>
+<text x="28" y="460" fill="#185e92">T1 independent</text>
+<text x="184" y="460" fill="#185e92">TX</text>
+<rect x="265" y="448" width="466.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M729.5 455h4.0 M729.5 450v10 M733.5 450v10"/>
+<text x="795" y="460" >0.933 +/- 0.004</text>
+<text x="28" y="489" fill="#185e92">T2 independent</text>
+<text x="184" y="489" fill="#185e92">TX</text>
+<rect x="265" y="477" width="466.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M729.0 484h5.0 M729.0 479v10 M734.0 479v10"/>
+<text x="795" y="489" >0.933 +/- 0.005</text>
+<text x="28" y="518" fill="#185e92">T2c independent</text>
+<text x="184" y="518" fill="#185e92">TX</text>
+<rect x="265" y="506" width="424.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M682.5 513h13.0 M682.5 508v10 M695.5 508v10"/>
+<text x="795" y="518" >0.848 +/- 0.013</text>
+<text x="28" y="547" fill="#096b63">A0 independent</text>
+<text x="184" y="547" fill="#096b63">ADDR</text>
+<rect x="265" y="535" width="375.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M637.0 542h6.0 M637.0 537v10 M643.0 537v10"/>
+<text x="795" y="547" >0.750 +/- 0.006</text>
+<text x="28" y="576" fill="#096b63">A1 independent</text>
+<text x="184" y="576" fill="#096b63">ADDR</text>
+<rect x="265" y="564" width="402.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M663.5 571h7.0 M663.5 566v10 M670.5 566v10"/>
+<text x="795" y="576" >0.804 +/- 0.007</text>
+<text x="28" y="605" fill="#096b63">A2 independent</text>
+<text x="184" y="605" fill="#096b63">ADDR</text>
+<rect x="265" y="593" width="401.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M644.0 600h44.0 M644.0 595v10 M688.0 595v10"/>
+<text x="795" y="605" >0.802 +/- 0.044</text>
+<text x="28" y="634" fill="#096b63">A1c independent</text>
+<text x="184" y="634" fill="#096b63">ADDR</text>
+<rect x="265" y="622" width="378.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M639.5 629h7.0 M639.5 624v10 M646.5 624v10"/>
+<text x="795" y="634" >0.756 +/- 0.007</text>
+<text x="28" y="663" fill="#185e92">T2 tied</text>
+<text x="184" y="663" fill="#185e92">TX</text>
+<rect x="265" y="651" width="461.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M724.0 658h4.0 M724.0 653v10 M728.0 653v10"/>
+<text x="795" y="663" >0.922 +/- 0.004</text>
+<text x="28" y="692" fill="#185e92">T2 basis</text>
+<text x="184" y="692" fill="#185e92">TX</text>
+<rect x="265" y="680" width="463.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M719.5 687h18.0 M719.5 682v10 M737.5 682v10"/>
+<text x="795" y="692" >0.927 +/- 0.018</text>
+<text x="28" y="721" fill="#096b63">A2 tied</text>
+<text x="184" y="721" fill="#096b63">ADDR</text>
+<rect x="265" y="709" width="366.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M611.0 716h40.0 M611.0 711v10 M651.0 711v10"/>
+<text x="795" y="721" >0.732 +/- 0.040</text>
+<text x="28" y="750" fill="#096b63">A2 basis</text>
+<text x="184" y="750" fill="#096b63">ADDR</text>
+<rect x="265" y="738" width="390.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M637.5 745h35.0 M637.5 740v10 M672.5 740v10"/>
+<text x="795" y="750" >0.780 +/- 0.035</text>
+<text x="28" y="787" font-weight="bold">HGT   |   Accepted and frozen</text>
+<text x="28" y="816" fill="#185e92">H-T1</text>
+<text x="184" y="816" fill="#185e92">TX</text>
+<rect x="265" y="804" width="461.5" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M719.5 811h14.0 M719.5 806v10 M733.5 806v10"/>
+<text x="795" y="816" >0.923 +/- 0.014</text>
+<text x="28" y="845" fill="#096b63">H-A1</text>
+<text x="184" y="845" fill="#096b63">ADDR</text>
+<rect x="265" y="833" width="423.0" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M654.0 840h68.0 M654.0 835v10 M722.0 835v10"/>
+<text x="795" y="845" >0.846 +/- 0.068</text>
+<text x="28" y="874" fill="#185e92">H-T2</text>
+<text x="184" y="874" fill="#185e92">TX</text>
+<rect x="265" y="862" width="424.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M649.5 869h79.0 M649.5 864v10 M728.5 864v10"/>
+<text x="795" y="874" >0.848 +/- 0.079</text>
+<text x="28" y="903" fill="#096b63">H-A2</text>
+<text x="184" y="903" fill="#096b63">ADDR</text>
+<rect x="265" y="891" width="414.5" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M650.5 898h58.0 M650.5 893v10 M708.5 893v10"/>
+<text x="795" y="903" >0.829 +/- 0.058</text>
+<text x="28" y="932" fill="#185e92">U-T1</text>
+<text x="184" y="932" fill="#185e92">TX</text>
+<rect x="265" y="920" width="446.0" height="13" rx="2" fill="#185e92" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M706.0 927h10.0 M706.0 922v10 M716.0 922v10"/>
+<text x="795" y="932" >0.892 +/- 0.010</text>
+<text x="28" y="961" fill="#096b63">U-A1</text>
+<text x="184" y="961" fill="#096b63">ADDR</text>
+<rect x="265" y="949" width="379.5" height="13" rx="2" fill="#096b63" fill-opacity=".72"/>
+<path stroke="#162940" stroke-width="2" d="M624.5 956h40.0 M624.5 951v10 M664.5 951v10"/>
+<text x="795" y="961" >0.759 +/- 0.040</text>
+<text x="28" y="1008" >Source: Elmougy and Liu, KDD 2023. Rounded validation summaries only. No held-out evaluation.</text>
+</g>
+</svg>
