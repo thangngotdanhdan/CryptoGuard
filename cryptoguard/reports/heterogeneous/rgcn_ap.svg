@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img">
+<title>R-GCN | Corrective v2</title>
+<desc>Validation AP by task. Points show three-seed means and lines show one sample standard deviation either side.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" font-size="16" fill="#132d46">
+<text x="22" y="32" font-size="22" font-weight="bold">R-GCN | Corrective v2</text>
+<text x="22" y="57">Validation average precision · mean ± sample SD across three seeds · descriptive only</text>
+<text x="22" y="90" fill="#00695c" font-weight="bold">TRANSACTIONS</text>
+<text x="345" y="90" text-anchor="middle">0.6</text>
+<text x="448" y="90" text-anchor="middle">0.7</text>
+<text x="551" y="90" text-anchor="middle">0.8</text>
+<text x="654" y="90" text-anchor="middle">0.9</text>
+<text x="757" y="90" text-anchor="middle">1.0</text>
+<text x="795" y="90">Mean ± SD</text>
+<text x="22" y="124">R-GCN v2  /  T0_independent</text>
+<path d="M345 118H757" stroke="#dae3eb"/>
+<path d="M564.166 118H581.363" stroke="#00695c" stroke-width="3"/>
+<circle cx="572.765" cy="118" r="5" fill="#00695c"/>
+<text x="795" y="124">0.821131 ± 0.008348</text>
+<text x="22" y="158">R-GCN v2  /  T1_independent</text>
+<path d="M345 152H757" stroke="#dae3eb"/>
+<path d="M686.783 152H689.195" stroke="#00695c" stroke-width="3"/>
+<circle cx="687.989" cy="152" r="5" fill="#00695c"/>
+<text x="795" y="158">0.932999 ± 0.001171</text>
+<text x="22" y="192">R-GCN v2  /  T2_independent</text>
+<path d="M345 186H757" stroke="#dae3eb"/>
+<path d="M684.332 186H690.733" stroke="#00695c" stroke-width="3"/>
+<circle cx="687.533" cy="186" r="5" fill="#00695c"/>
+<text x="795" y="192">0.932556 ± 0.003107</text>
+<text x="22" y="226">R-GCN v2  /  T2c_independent</text>
+<path d="M345 220H757" stroke="#dae3eb"/>
+<path d="M595.914 220H618.319" stroke="#00695c" stroke-width="3"/>
+<circle cx="607.116" cy="220" r="5" fill="#00695c"/>
+<text x="795" y="226">0.854482 ± 0.010876</text>
+<text x="22" y="260">R-GCN v2  /  T2_tied</text>
+<path d="M345 254H757" stroke="#dae3eb"/>
+<path d="M677.027 254H683.301" stroke="#00695c" stroke-width="3"/>
+<circle cx="680.164" cy="254" r="5" fill="#00695c"/>
+<text x="795" y="260">0.925402 ± 0.003046</text>
+<text x="22" y="294">R-GCN v2  /  T2_basis</text>
+<path d="M345 288H757" stroke="#dae3eb"/>
+<path d="M661.751 288H693.650" stroke="#00695c" stroke-width="3"/>
+<circle cx="677.700" cy="288" r="5" fill="#00695c"/>
+<text x="795" y="294">0.923010 ± 0.015485</text>
+<text x="22" y="329" fill="#7339a6" font-weight="bold">ADDRESSS</text>
+<text x="345" y="329" text-anchor="middle">0.6</text>
+<text x="448" y="329" text-anchor="middle">0.7</text>
+<text x="551" y="329" text-anchor="middle">0.8</text>
+<text x="654" y="329" text-anchor="middle">0.9</text>
+<text x="757" y="329" text-anchor="middle">1.0</text>
+<text x="795" y="329">Mean ± SD</text>
+<text x="22" y="363">R-GCN v2  /  A0_independent</text>
+<path d="M345 357H757" stroke="#dae3eb"/>
+<path d="M495.767 357H523.903" stroke="#7339a6" stroke-width="3"/>
+<circle cx="509.835" cy="357" r="5" fill="#7339a6"/>
+<text x="795" y="363">0.760034 ± 0.013658</text>
+<text x="22" y="397">R-GCN v2  /  A1_independent</text>
+<path d="M345 391H757" stroke="#dae3eb"/>
+<path d="M500.207 391H572.134" stroke="#7339a6" stroke-width="3"/>
+<circle cx="536.170" cy="391" r="5" fill="#7339a6"/>
+<text x="795" y="397">0.785602 ± 0.034916</text>
+<text x="22" y="431">R-GCN v2  /  A2_independent</text>
+<path d="M345 425H757" stroke="#dae3eb"/>
+<path d="M503.115 425H555.882" stroke="#7339a6" stroke-width="3"/>
+<circle cx="529.499" cy="425" r="5" fill="#7339a6"/>
+<text x="795" y="431">0.779125 ± 0.025615</text>
+<text x="22" y="465">R-GCN v2  /  A1c_independent</text>
+<path d="M345 459H757" stroke="#dae3eb"/>
+<path d="M505.238 459H523.793" stroke="#7339a6" stroke-width="3"/>
+<circle cx="514.515" cy="459" r="5" fill="#7339a6"/>
+<text x="795" y="465">0.764578 ± 0.009007</text>
+<text x="22" y="499">R-GCN v2  /  A2_tied</text>
+<path d="M345 493H757" stroke="#dae3eb"/>
+<path d="M441.892 493H464.838" stroke="#7339a6" stroke-width="3"/>
+<circle cx="453.365" cy="493" r="5" fill="#7339a6"/>
+<text x="795" y="499">0.705209 ± 0.011139</text>
+<text x="22" y="533">R-GCN v2  /  A2_basis</text>
+<path d="M345 527H757" stroke="#dae3eb"/>
+<path d="M494.255 527H573.178" stroke="#7339a6" stroke-width="3"/>
+<circle cx="533.717" cy="527" r="5" fill="#7339a6"/>
+<text x="795" y="533">0.783220 ± 0.038312</text>
+</g></svg>

@@ -1,0 +1,17 @@
+left,right,mean,sd,fp64_mean,status
+T0_independent,T0_frozen,0.000965,0.000879,0.000965,STABLE
+T1_independent,T1_frozen,-0.003948,0.005264,-0.003948,STABLE
+T2_independent,T2_frozen,0.018072,0.002098,0.018636,STABLE
+T2c_independent,T2c_frozen,0.041069,0.016278,0.041067,STABLE
+A0_independent,A0_frozen,0.010573,0.022221,0.010517,STABLE
+A1_independent,A1_frozen,-0.034983,0.065877,-0.034985,STABLE
+A2_independent,A2_frozen,-0.016861,0.012489,-0.017238,STABLE
+A1c_independent,A1c_frozen,0.019650,0.010423,0.019606,STABLE
+T2_independent,T1_independent,-0.000443,0.003118,0.000121,INCONCLUSIVE
+A2_independent,A1_independent,-0.006477,0.016421,-0.006856,STABLE
+T2_independent,T2c_independent,0.078074,0.009607,0.078641,STABLE
+A1_independent,A1c_independent,0.021024,0.043517,0.021029,STABLE
+T2_independent,T2_tied,0.007155,0.005116,0.007719,STABLE
+A2_independent,A2_tied,0.073916,0.027025,0.073580,STABLE
+T2_basis,T2_independent,-0.009546,0.017431,-0.010110,STABLE
+A2_basis,A2_independent,0.004095,0.056962,0.004474,STABLE

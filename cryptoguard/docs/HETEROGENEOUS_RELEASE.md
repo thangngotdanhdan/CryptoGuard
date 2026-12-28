@@ -2,12 +2,14 @@
 
 ## Overview and Milestone Status
 
-This overview summarizes the CryptoGuard Track B heterogeneous graph neural network (GNN) roadmap and research status on Elliptic++ for academic readers. The three studies below were evaluated under a validation-only protocol.
+**M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
+
+The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded.
 
 | Milestone | Model | Status | Runs |
 | --- | --- | --- | --- |
 | M4.4.1 | Heterogeneous GraphSAGE | ACCEPTED AND FROZEN | 24 runs |
-| M4.4.2 | R-GCN | CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED | 36 runs |
+| M4.4.2 | [R-GCN Corrective v2](RGCN_CORRECTIVE_V2.md) | ACCEPTED AND FROZEN | 36 runs |
 | M4.4.3 | HGT | ACCEPTED AND FROZEN | 18 runs |
 | M4.4.4 | Directed structural encoding | ACCEPTED AND FROZEN | 36 runs |
 
@@ -21,13 +23,14 @@ Evaluations use three seeds (42, 123, 2024), with the pilot counted once. Repeat
 
 ## Model-Specific Explanations and Validation Findings
 
-- **M4.4.1 Heterogeneous GraphSAGE (ACCEPTED AND FROZEN, 24 runs):** Aggregates neighbor representations per relation type across heterogeneous transaction and address interactions. GraphSAGE won all six matched transaction AP (Average Precision) comparisons.
-- **M4.4.2 R-GCN (CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED, 36 runs):** A Relational Graph Convolutional Network that applies relation-specific linear message-passing transformations across typed edges. Although R-GCN saved artifacts and deterministic replay passed, historical frozen optimal decision parity failed near ties despite probability tolerance passing, leaving formal numerical certification inconclusive. T2 vs T1 and A0 vs GraphSAGE A0 are preserved as numerically inconclusive, and there are no certified R-GCN comparisons.
+- **M4.4.1 Heterogeneous GraphSAGE (ACCEPTED AND FROZEN, 24 runs):** Aggregates neighbor representations per relation type across heterogeneous transaction and address interactions.
+- **M4.4.2 R-GCN Corrective v2.** Independent T1 reached 0.932999 transaction AP. Its difference from T2 changed sign across precisions. A1 reached 0.785602 address AP. The historical execution failed frozen decision replay and stays closed with limitations. Only corrected results enter this benchmark.
 - **M4.4.3 HGT (ACCEPTED AND FROZEN, 18 runs):** A Heterogeneous Graph Transformer that applies type-dependent attention over typed nodes and relations. Learned HGT achieved higher mean address AP than GraphSAGE, with substantial variability. Within HGT, learned attention over uniform attention and bipartite HGT over full HGT each won six of six comparisons, but both are descriptive only due to parameter-count confounding. HGT CUDA reproducibility passed, while CPU FP64 sensitivity is separate.
 
 ## Public Release Scope, Data Access, and Citation
 
-This sanitized release includes rounded validation run summaries for M4.4.1–4.4.3 and three-seed aggregate tables for M4.4.4. Individual predictions and fitted thresholds are excluded.
+The release includes summary rows for all four studies. Legacy run and contrast files now contain HGT only. The original HGT report excluded the failed historical R-GCN execution. The corrected study uses frozen GraphSAGE controls independently.
+Individual predictions and fitted thresholds are excluded.
 
 No Elliptic++ data are redistributed here; readers need independent permission for real data.
 
@@ -39,16 +42,16 @@ The publication branch provides the model implementations and a data-free way to
 
 ### Public inputs and interpretation
 
-- [Validation table](../reports/heterogeneous/validation_ap.csv) contains 26 configurations. Each row summarizes three validation AP values. We calculated the arithmetic mean and sample standard deviation (denominator two) before rounding both to three decimals. The R-GCN rows summarize the archived original scores. They are not accepted baselines.
+- [Validation table](../reports/heterogeneous/validation_ap.csv) covers 38 configurations. GraphSAGE and HGT retain three-decimal summaries. Corrective v2 and DSE use six decimals. Each reports mean AP and sample SD across three seeds. Capacity, graph support, attention, feature width and numerical protocols differ across studies. Same-looking controls in separate fits are distinct runs.
 - [Comparison chart](../reports/heterogeneous/validation_ap.svg) uses only the rounded table. Error bars show sample SD, not confidence intervals. Compare configurations within a target only. Transaction and address tasks differ in prevalence and evaluation cohort.
 - T denotes transaction classification. A denotes address classification using the first-appearance cohort. The control labeled 0 is single-type. Structure 1 uses bipartite edges and 2 uses the full schema. Lowercase c marks constant auxiliary features. R-GCN suffixes name relation weight sharing choices. HGT prefixes H and U mean learned and uniform attention respectively.
-- [Notebook 08](../notebooks/08_graphsage_public.ipynb) reads the configuration summary. Notebooks 09 and 10 read the [54 validation summaries](../reports/heterogeneous/validation_runs.csv) and [24 paired AP contrasts](../reports/heterogeneous/contrasts.csv). See the [cell crosswalk and publication hashes](../reports/heterogeneous/provenance.json) and [notebook index](../notebooks/README.md). The historical notebooks remain preserved separately. Individual predictions, optimal thresholds, confusion deltas, checkpoints and data-bearing intermediate outputs are excluded.
+- [Notebook 08](../notebooks/08_graphsage_public.ipynb) reads GraphSAGE summaries. Notebook 09 reads [corrected metrics](../reports/heterogeneous/rgcn_metrics.csv) and [16 paired AP differences](../reports/heterogeneous/rgcn_pairs.csv) in raw AP units. Notebook 10 reads [18 HGT runs](../reports/heterogeneous/validation_runs.csv) and [eight HGT contrasts](../reports/heterogeneous/contrasts.csv). Notebook 11 uses the DSE tables below. See [provenance](../reports/heterogeneous/provenance.json).
 
 ![Validation AP by model, configuration and task](../reports/heterogeneous/validation_ap.svg)
 
 ### Numerical interpretation
 
-F1 and MCC are calculated at the validation-selected operating point. Each is rounded to two decimals in the public run table. AP and ROC-AUC use five and four decimals respectively. Sample deviations use two degrees of freedom. A signed contrast is 100 times the within-seed AP difference calculated before rounding. Columns d42, d123 and d2024 are expressed in percentage points. The suffix _frozen and prefix G- name the M4.4.1 controls. The reported elapsed seconds describe the fit stage including validation. HGT's additional audit and checkpoint replay time is excluded. Timings depend on the execution environment.
+For the HGT run table only, F1 and MCC are calculated at the validation-selected operating point. Each is rounded to two decimals in the public run table. AP and ROC-AUC use five and four decimals respectively. Sample deviations use two degrees of freedom. A signed contrast is 100 times the within-seed AP difference calculated before rounding. Columns d42, d123 and d2024 are expressed in percentage points. The prefix G- names the M4.4.1 controls. The reported elapsed seconds describe the fit stage including validation. HGT's additional audit and checkpoint replay time is excluded. Timings depend on the execution environment.
 
 ### Inspect the aggregate charts
 
@@ -65,20 +68,21 @@ The commands stream results without changing the notebooks. For interactive view
 
 ### Check the research code
 
-Install a compatible PyTorch build for your platform first, then run from the repository root.
+Use the [tested CPU setup](RGCN_CORRECTIVE_V2.md) for this release. From the repository root run the following commands.
 
 ```text
-python -m pip install -e "./cryptoguard[ml,dev]" psutil
+python -m pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e "./cryptoguard[ml,dev]"
 python -m pytest -q cryptoguard/tests
 ```
 
-The public tests use fixtures without restricted datasets. Type validation in some public HGT helpers raises `TypeError` for malformed input. The synthetic corruption test checks for a specific bitwise replay rejection. Neither change alters the acceptance tolerances. A CUDA-specific test requires a CUDA device. The publication checks used Python 3.13.6, PyTorch 2.15.0+cu132 and PyG 2.8.1. These describe the verification environment and do not specify an exact training environment.
+The public tests use fixtures without restricted datasets. Type validation in some public HGT helpers raises `TypeError` for malformed input. The synthetic corruption test checks for a specific bitwise replay rejection. Neither change alters the acceptance tolerances. A CUDA-specific test requires a CUDA device. The earlier publication checks used Python 3.13.6, PyTorch 2.15.0+cu132 and PyG 2.8.1. These describe the verification environment and do not specify an exact training environment.
 
 | Component | Public source |
 | --- | --- |
 | Temporal graph assembly | [Cutoff-aware graph store and sampling](../src/cryptoguard/data/elliptic_pp/heterogeneous_graphs.py) |
 | GraphSAGE | [Model](../src/cryptoguard/models/gnn/hetero_graphsage.py), [configuration](../configs/gnn/hetero_graphsage.yaml), [runner](../scripts/run_heterogeneous_graphsage.py) |
-| R-GCN | [Model](../src/cryptoguard/models/gnn/rgcn.py), [design](../scripts/rgcn_study.py), [fit](../scripts/rgcn_fit.py), [replay](../scripts/rgcn_replay.py) |
+| R-GCN | [Typed layers](../src/cryptoguard/models/gnn/rgcn.py), [deterministic model](../scripts/rgcn_v2_core.py), [design](../scripts/rgcn_study.py), [fit](../scripts/rgcn_v2_fit.py), [audit](../scripts/rgcn_v2_audit.py) |
 | HGT | [Model](../src/cryptoguard/models/gnn/hgt.py), [configuration and metrics](../scripts/hgt_study.py), [pilot fit](../scripts/hgt_pilot_fit.py), [verification](../scripts/hgt_pilot_verify.py) |
 
 These are research utilities. The model-specific entry points take different inputs. The GraphSAGE real-data runner requires local permission documentation. The HGT pilot fit helper is restricted to the pilot seed. Private experiment supervisors, authorizations and freeze verifiers are not distributed. Only the reusable validation controls are retained in the [GraphSAGE verification helper](../scripts/verify_m441.py). Keep real-data outputs and permission documents private. See the [original publication](https://doi.org/10.1145/3580305.3599803) and the authors' [dataset repository](https://github.com/git-disl/EllipticPlusPlus).

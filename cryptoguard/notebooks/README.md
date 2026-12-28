@@ -1,5 +1,9 @@
 # CryptoGuard research notebooks
 
+**M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
+
+The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded. [Numerical verification and reproduction](../docs/RGCN_CORRECTIVE_V2.md)
+
 Track A concerns the original Elliptic release. Track B concerns Elliptic++ archival validation. The last three entries are sanitized derivatives of the corresponding studies. Only notebooks present in this publication candidate are linked.
 
 | No. | Title | Objective | Dataset | Approach | Scientific status |
@@ -12,7 +16,7 @@ Track A concerns the original Elliptic release. Track B concerns Elliptic++ arch
 | 06 | [Homogeneous graph models](06_elliptic_pp_homogeneous_gnn.ipynb) | Measure direction and aggregation effects | Elliptic++ | GCN, GraphSAGE, GAT and controls | M4.3 complete, M4.3.1 frozen |
 | 07 | [Structural and positional encoding](07_elliptic_pp_structural_positional_encoding.ipynb) | Test structural descriptors on directed graphs | Elliptic++ | Directed structural encoding and controls | M4.3.2 frozen |
 | 08 | [Heterogeneous GraphSAGE](08_graphsage_public.ipynb) | Establish typed message-passing baselines | Elliptic++ | Relation means and temporal graph controls | M4.4.1 ACCEPTED AND FROZEN |
-| 09 | [Relational graph convolution](09_elliptic_pp_rgcn.ipynb) | Test relation weighting and numerical stability | Elliptic++ | R-GCN with independent, tied and basis weights | M4.4.2 CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED |
+| 09 | [Relational graph convolution](09_elliptic_pp_rgcn.ipynb) | Test relation weighting and numerical stability | Elliptic++ | R-GCN with independent, tied and basis weights | M4.4.2 Corrective v2 ACCEPTED AND FROZEN |
 | 10 | [Heterogeneous graph transformer](10_elliptic_pp_hgt.ipynb) | Test attention and graph structure | Elliptic++ | Learned and uniform HGT, matched GraphSAGE | M4.4.3 ACCEPTED AND FROZEN |
 | 11 | [Directed structural encoding](11_elliptic_pp_heterogeneous_dse.ipynb) | Compare walk counts with baseline and matched noise | Elliptic++ | GraphSAGE and HGT | M4.4.4 ACCEPTED AND FROZEN |
 

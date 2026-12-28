@@ -21,6 +21,8 @@ tabular = [
   "matplotlib>=3.8",
 ]
 ml = [
+  "joblib>=1.3",
+  "psutil>=5.9",
   "pandas>=2.0",
   "scikit-learn>=1.3",
   "xgboost>=2.0",
@@ -28,7 +30,9 @@ ml = [
   "pyyaml>=6.0",
   "matplotlib>=3.8",
   "torch-geometric>=2.5",
+  "torch>=2.5,<2.16",
 ]
+notebooks = ["nbconvert>=7", "ipykernel>=6"]
 dev = ["pytest>=8", "ruff>=0.8"]
 
 [tool.setuptools.packages.find]

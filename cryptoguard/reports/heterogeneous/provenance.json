@@ -1,32 +1,62 @@
 {
+  "production_fit_sha256": "480f228b799d01249ac0313a7921b74734174321e427bd91201052e70545ab04",
+  "schema": "heterogeneous-release-v2",
+  "scope": "Accepted validation summaries, 38 configurations and 114 runs. Historical R-GCN excluded.",
   "did_not_export": [
     "Individual scores, decisions, logits, identities and per-cutoff breakdowns",
     "Optimal cutoffs and margins, confusion matrices and profiles of tied scores",
     "Checkpoint files, raw data, local permissions and historical notebook output metadata"
   ],
+  "hash_policy": "Public paths relative to cryptoguard with CRLF normalized to LF. Frozen source hashes use original bytes. Earlier manifests apply only to their named snapshots.",
+  "previous_public_revision": "bd295d7fbdb95ea441c2cc8e2a824545f723ae21",
+  "freeze_manifest_sha256": "aa5eea287da711f2f5931a09a98bbf62b15e6d8ac72f9ea12e6ad6cffc1185e1",
+  "frozen_source_sha256": {
+    "scripts/rgcn_v2_core.py": "4f09223b8627d32cc9129ab867c7c245e0804df213931a9807e8351fff7809c0",
+    "scripts/rgcn_v2_fit.py": "0c28af3318803db171e8adecd74f1e8e965aaa96237bf3c090f4334aeb777a50",
+    "scripts/rgcn_v2_audit.py": "ebe6d7e4b5b467ecffacad7e554af5c17ca394c72f83a384f3d4be6b734ab3a2",
+    "scripts/rgcn_v2_sensitivity.py": "c089cf2752a45bc7f00066efc48da214c424ca294997896529422e5f04d51b4f",
+    "tests/rgcn_v2_cases.py": "bbb3994bbfb4c391e4eb88b2aed87cbbe19fe5f6d2ebb27f50c95f4884fe3ad1",
+    "tests/test_rgcn_v2_isolated.py": "bf80a12b523606903cf2500432764808f1a8a0ef21bf4641e25013eeaa59351e",
+    "tests/test_rgcn_v2_sensitivity.py": "74e7fc364f10833197e2998b0461ae6b7fbbb8a840dc35ed299af4792c7fd1fc"
+  },
   "public_sha256": {
-    "notebooks/09_elliptic_pp_rgcn.ipynb": "7bffacc92cea9bf85e7ec817297ae9bc5f3380c704570c6a5db8c2168f1eaef3",
+    "README.md": "6c7e59359ce27db74555ea232810a0927b5cf5cd8d9bae6ce027e5615ba4cc67",
+    "docs/HETEROGENEOUS_RELEASE.md": "c8d29c5061b7d85faa4afbd71e94758f03af5e44ec80e36dbedfad1854b189a6",
+    "docs/RGCN_CORRECTIVE_V2.md": "be44f2a12ecb471ba0abea620631a31b7978db874df67153ab91355c0628c8d4",
+    "notebooks/09_elliptic_pp_rgcn.ipynb": "49ba6254cda8f9305254f98b654d68919df321d855f78d4e70c7ac9d47f630b5",
+    "notebooks/README.md": "0e7125e96a0973d5b7c13cde3c2b14c4c61d5401a33bdddf7c3e7ce5a37995de",
+    "pyproject.toml": "ac9f4257b10d477d377a5afa25adf37e629d7b083c76c46ae3ae042ac4054114",
+    "reports/heterogeneous/contrasts.csv": "0e375c18fdc4ab852e97fac301708d5f45bb2b2a2b43d107480d0c5b4ee74900",
+    "reports/heterogeneous/rgcn_ap.svg": "c63bb91333f974dfb3d2e299cf95703052ec787275f5c2e5e0cc03aef59f8f89",
+    "reports/heterogeneous/rgcn_metrics.csv": "3ac8594000a4fa3c35d77a14157553650cc0c7db2473cddd8f70cfd4d624ac66",
+    "reports/heterogeneous/rgcn_pairs.csv": "e2b3aee6e9bffa0f867cb1b33deb8159d5c993f4f4bb0e570d9d2a1c1e3e369f",
+    "reports/heterogeneous/validation_ap.csv": "df8a8b1f1f8141654234bfd0c140b72b18836cc9ea879bfdbddb5bf855a977a1",
+    "reports/heterogeneous/validation_ap.svg": "323173672a247b7d037e31cc7f6df2e2d9cb6a2d5eeff4c53707ac742ffa7492",
+    "reports/heterogeneous/validation_runs.csv": "9d48ccc682b63c2eb3fd8debdb68eab02c1b5ddfa5d86e5ddc8500418c8fb529",
+    "scripts/render_heterogeneous.py": "b21540b6283874266543e68187b9e89922f0783b1637ee17a29f330050a4feca",
+    "scripts/rgcn_v2_audit.py": "50cdbfa2c5835b6aff8906651341e7d5a93fac940005590b41d2d5ab50e523fc",
+    "scripts/rgcn_v2_core.py": "4f09223b8627d32cc9129ab867c7c245e0804df213931a9807e8351fff7809c0",
+    "scripts/rgcn_v2_fit.py": "0c28af3318803db171e8adecd74f1e8e965aaa96237bf3c090f4334aeb777a50",
+    "scripts/rgcn_v2_sensitivity.py": "f850e3273c48691903f015ba9b75b7478d575e8c43a3802b502c541575f453e8",
+    "tests/rgcn_v2_cases.py": "bbb3994bbfb4c391e4eb88b2aed87cbbe19fe5f6d2ebb27f50c95f4884fe3ad1",
+    "tests/test_rgcn_v2_isolated.py": "bf80a12b523606903cf2500432764808f1a8a0ef21bf4641e25013eeaa59351e",
+    "tests/test_rgcn_v2_public.py": "3dc5a53407f25f824ddc0f5b00607e37f7a39f9547da7c556acc9c0c0dae5356",
+    "tests/test_rgcn_v2_sensitivity.py": "5b299758c7ce8867927efd43e7ae2f1062165bafe203d1bbad70c79ed1973bfc",
+    "docs/TRACK_B_ROADMAP.md": "2d577a9b95f021ccb77aef7ea44911a1c790de0bdbea3c2b5e9488a0272e59f3",
+    "reports/milestone_3_9_2/feasibility_report.md": "2601dbb342e4212d4731641fcbe2dda21e70781131568cccafa892f7af77e574",
+    "reports/milestone_3_9_4/milestone_summary.md": "960b6068f49b0c07c5cc04b68879c3a703d264ef4235208f617bd528385c8236",
+    "reports/track_a/freeze_decision.md": "51839a7619fef9566841990b991d45aa4df86b635dd794dccc7bc4623caa35ed",
     "notebooks/10_elliptic_pp_hgt.ipynb": "8d583597b6176100e7386f04dc81f783f925efed50c2dc0f97f66358f554c9f9",
-    "reports/heterogeneous/contrasts.csv": "ed6b5871ed92901c7345705fbee727e243277eeed31d994a14425b90aa357cee",
-    "reports/heterogeneous/validation_ap.csv": "3332ea75b13111da92484a980e73d9f662ba321f20bdf1fb755301a4e085f7fe",
-    "reports/heterogeneous/validation_runs.csv": "fdb176468ecf9b0b7b0d01d7ec6c943e7111308cbd4d6fba0b69502858465825"
+    "src/cryptoguard/models/gnn/rgcn.py": "0491707c7317de4314fe16a0dc99c84aba4aa3157f612e675a96c274809a1076",
+    "scripts/rgcn_temporal.py": "e92ef37406eeec9de6c5b44374f3a13a87af2516ebe1928e673fe4ab9439ffd8",
+    "scripts/rgcn_replay.py": "d50129c1b7fd3f82ee38cd2b6783ce92f1000eafb5088d02163971b6fa5b9fc7",
+    "scripts/rgcn_fit.py": "97e5769fa32ccc002544b88eb669a6075f531a6ca435a380b3042e5d81ad2516",
+    "scripts/verify_m441.py": "c38c5842ae96a912481faec0863ecc3fbc7d34c77e1a997b649d615c64009085",
+    "scripts/run_heterogeneous_graphsage.py": "f62a6dd7449e21df116870ea7e0abd9fef9cf68796043d634448387804c00b44",
+    "reports/heterogeneous/dse/validation_ap.csv": "dda8d624e2f8f022676f19d9ab4be19cb5ab48c94a345215a1aeab3803fc919d",
+    "reports/heterogeneous/dse/paired_ap.csv": "8ca15579a791f0b0fb4f0726f9dc64f6813782679fb183f5c53aa94dadab4851"
   },
   "reports": [
-    {
-      "historical_report": "M4.4.2 production_plan.json",
-      "target": "09 sections 2-5",
-      "use": "Twelve configurations, directed relation sets, repeated seeds and training design"
-    },
-    {
-      "historical_report": "M4.4.2 replay_aggregate.json and saved run summaries",
-      "target": "09 sections 5-9",
-      "use": "Thirty-six original validation records and sixteen contrasts. Original scores take precedence over diagnostic replay."
-    },
-    {
-      "historical_report": "M4.4.2 numerical_investigation_v1.md, numerical_verification_v1_0.md and archival_summary_v1.md",
-      "target": "09 sections 10-12",
-      "use": "Aggregate-only historical discrepancies, revised replay tests and blocked verdict"
-    },
     {
       "historical_report": "M4.4.3 production_plan_v1.json",
       "target": "10 sections 2-5",
@@ -43,114 +73,15 @@
       "use": "Validation-only acceptance, cross-precision limits, scientific freeze"
     },
     {
-      "historical_report": "M4.4.1 recovery runs.csv and aggregate.csv",
-      "target": "09 and 10 sections 6-8",
-      "use": "Accepted paired GraphSAGE controls"
+      "target": "09 sections 9-10",
+      "use": "Corrected AP, aggregate metrics and paired comparisons with frozen GraphSAGE controls"
+    },
+    {
+      "target": "10 sections 6-8",
+      "use": "Accepted GraphSAGE controls"
     }
   ],
-  "schema": "public-notebook-provenance-v1",
-  "scope": "New publication derivatives. Historical hashes and private run evidence retained separately. Cell ranges use one-based numbering in the source notebooks. SHA-256 here applies to the public files after LF normalization.",
   "sources": [
-    {
-      "cells": [
-        1,
-        3
-      ],
-      "original": "09_elliptic_pp_rgcn.ipynb",
-      "scope": "Design and plan identity. Local file checks replaced by published summaries.",
-      "sections": "01-03,05",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        4,
-        7
-      ],
-      "original": "09_elliptic_pp_rgcn.ipynb",
-      "scope": "Architecture, condition roster and cost context. Actual run totals replace forecasts.",
-      "sections": "04-05,09",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        1,
-        4
-      ],
-      "original": "09_elliptic_pp_rgcn_results.ipynb",
-      "scope": "Validation metrics and resources from saved runs.",
-      "sections": "05-07,09",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        5,
-        8
-      ],
-      "original": "09_elliptic_pp_rgcn_results.ipynb",
-      "scope": "Prespecified AP contrasts and figures.",
-      "sections": "06-08",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        9,
-        10
-      ],
-      "original": "09_elliptic_pp_rgcn_results.ipynb",
-      "scope": "Cohort protocol only. Cutoff support and class counts withheld.",
-      "sections": "02",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        11,
-        12
-      ],
-      "original": "09_elliptic_pp_rgcn_results.ipynb",
-      "scope": "Aggregate replay outcomes only.",
-      "sections": "10-11",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        13,
-        13
-      ],
-      "original": "09_elliptic_pp_rgcn_results.ipynb",
-      "scope": "Reconciled with final archival decision.",
-      "sections": "12",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        1,
-        4
-      ],
-      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
-      "scope": "Deterministic repetition and original acceptance gates.",
-      "sections": "10-11",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        5,
-        6
-      ],
-      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
-      "scope": "Signed contrasts and replay sensitivity.",
-      "sections": "08,10",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
-    {
-      "cells": [
-        7,
-        8
-      ],
-      "original": "09_elliptic_pp_rgcn_protocol_v1.ipynb",
-      "scope": "Aggregate boundary explanation. Per-run ties, margins and thresholds withheld.",
-      "sections": "10-11",
-      "target": "09_elliptic_pp_rgcn.ipynb"
-    },
     {
       "cells": [
         1,
@@ -220,6 +151,11 @@
       "scope": "Size, elapsed time, memory and update counts.",
       "sections": "04,09",
       "target": "10_elliptic_pp_hgt.ipynb"
+    },
+    {
+      "target": "09_elliptic_pp_rgcn.ipynb",
+      "scope": "Corrective v2 aggregate edition. Published metrics, paired contrasts and SVG replace private outputs.",
+      "sections": "01-13"
     }
   ]
 }

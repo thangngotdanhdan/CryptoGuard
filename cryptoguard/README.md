@@ -2,12 +2,16 @@
 
 ## Elliptic++ heterogeneous models
 
-[Notebook index](notebooks/README.md) | [Roadmap and reproduction guide](docs/HETEROGENEOUS_RELEASE.md) · [M4.4.1–3 validation AP table](reports/heterogeneous/validation_ap.csv) · [M4.4.1–3 comparison figure](reports/heterogeneous/validation_ap.svg)
+**M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
+
+The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded. [Numerical verification and reproduction](docs/RGCN_CORRECTIVE_V2.md)
+
+[Notebook index](notebooks/README.md) | [Roadmap and reproduction guide](docs/HETEROGENEOUS_RELEASE.md) · [M4.4.1–4 validation AP table](reports/heterogeneous/validation_ap.csv) · [M4.4.1–4 comparison figure](reports/heterogeneous/validation_ap.svg)
 
 | Track B milestone | Scientific status |
 | --- | --- |
 | [4.4.1 Heterogeneous GraphSAGE](notebooks/08_graphsage_public.ipynb) | ACCEPTED AND FROZEN |
-| [4.4.2 R-GCN](notebooks/09_elliptic_pp_rgcn.ipynb) | CLOSED WITH LIMITATIONS, ACCEPTANCE BLOCKED |
+| [4.4.2 R-GCN Corrective v2](notebooks/09_elliptic_pp_rgcn.ipynb) | ACCEPTED AND FROZEN |
 | [4.4.3 HGT](notebooks/10_elliptic_pp_hgt.ipynb) | ACCEPTED AND FROZEN |
 | [4.4.4 Directed structural encoding](notebooks/11_elliptic_pp_heterogeneous_dse.ipynb) | ACCEPTED AND FROZEN |
 
