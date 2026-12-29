@@ -1,0 +1,33 @@
+{
+  "files": {
+    ".gitattributes": "fe4b8fb94d74de7edf7661508c48575fdfa9c614955b70213fc740de8da99bf0",
+    "README.md": "435b44c5027802533d01e13bc0006c4635e01e59084116437982dccf23fb51a4",
+    "cryptoguard/README.md": "32c519a410c93660a87d12a7d564c9403c63f88912cf2096478ce678fc753bf9",
+    "cryptoguard/docs/M481_PROPOSAL.md": "7640cd8af1434e46927f9948a1635bd72fbace5538a6508e489668ef9f35db90",
+    "cryptoguard/docs/M48_HYBRID.md": "772a189b289e1b39936ab2da81aa6af97b748ec539ab1a32dc80ec3af87ae1c9",
+    "cryptoguard/docs/TRACK_B_ROADMAP.md": "ecb92e798d90bf2e15d4e1bae652ab50da633238db52c5414dc3062e1a58d760",
+    "cryptoguard/notebooks/13_elliptic_pp_hybrid_models.ipynb": "1a32bfd13c33a54819ce2949675a884cea9102f2f07653adbfa4e51c1eea9bbd",
+    "cryptoguard/notebooks/README.md": "83f06d21b29a7e96c609046bf8cc553d49e9e9c2b1eed7aa4a34b55eb0cc1602",
+    "cryptoguard/reports/hybrid/aggregate.csv": "509f34a23e2a0c67d89b6032459772916a367777e03b8422d9d60f3414867c35",
+    "cryptoguard/reports/hybrid/benchmark.csv": "c6987cfbe1b361cb0ec8bf70df66ef55d833c55589961f12bb0ed3a917a4325a",
+    "cryptoguard/reports/hybrid/decision.md": "0b888c33da3a5b5c476e5e0fc1be6af11ad54faae09b2ef05ed559f76699397f",
+    "cryptoguard/reports/hybrid/group_means.csv": "2aab675dd55be5a731000c6313a4853206c753f3d153b3bed2139723945d0171",
+    "cryptoguard/reports/hybrid/lag_means.csv": "7fc56c46610365641d037ec269ed965b1b34595996c0cfcc6d582cc15ff53ec8",
+    "cryptoguard/reports/hybrid/limitations.md": "e80fb035019c6ad100f1c4945c60c5654088464e0c73cebcbd15a9b86fec749d",
+    "cryptoguard/reports/hybrid/paired.csv": "db71db99d702c06abfdcdaecb19211439f4ec07c9844c7eaff85dabb2f4b4237",
+    "cryptoguard/reports/hybrid/representation.csv": "b9737fb41d6edd70a292da1597afc1501e526d8db4b52a80879b2cf77103fba1",
+    "cryptoguard/scripts/m48_cache.py": "57a58a1da78765a68496a8098241517edbef3d51aaf11e820b2ab01bcbd94872",
+    "cryptoguard/scripts/m48_evaluation.py": "1fba5a05417f879a47a5c37b2df492413a021ceb60839b975baf6e5ed6d0910a",
+    "cryptoguard/scripts/m48_features.py": "c5ea121ab07bdedd19d0f38aa21b02aa64715e425bd206be766eb025d3e0a3ea",
+    "cryptoguard/scripts/m48_graph.py": "d18baf55ab0775d7a7a901da1a4cf40cdb60bf7bf61f155215dfe587f29ceb75",
+    "cryptoguard/scripts/m48_neural.py": "686a39d455aabecf0b6aea361e1ec2374e22da63ea65750215ceda3ca20f928e",
+    "cryptoguard/scripts/m48_stats.py": "858f0949a8bdd506ea2529268af80566c61ce2c3f1749083f3825e722d4293bb",
+    "cryptoguard/scripts/m48_tree.py": "53d4d72e8ccad51fc83a24c54142981bdde2fcd7b7b1dfd9347e6241119e3166",
+    "cryptoguard/tests/test_m48_features.py": "753be0acf382e5b7f80ccadb75491612098731173676bb3ea9bbaf68b1a93c92",
+    "cryptoguard/tests/test_m48_protocol.py": "6a0d171c614cfaecba128e900f92804321140dd4b8c8fe6ee1dba8e498c4e1cf",
+    "cryptoguard/tests/test_m48_release.py": "f2eb6440c4ce0707060298c99c1999a085e3e6c870a2e10cb5d37a5e5fe6156c",
+    "cryptoguard/tests/test_m48_stats.py": "441f4b10f38e6b70e0fce0fc6014a03b2bf9a80a43d7c22020ac7071ba5ddc27",
+    "cryptoguard/tests/test_m48_tree.py": "736ecba0384e93bf3152c5fbc215bc253a79f4256a2ea2e0908da88d05124f54"
+  },
+  "status": "ACCEPTED AND FROZEN"
+}

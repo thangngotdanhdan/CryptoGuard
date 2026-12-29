@@ -1,10 +1,14 @@
 # CryptoGuard++
 
+**M4.8 Hybrid Models · ACCEPTED AND FROZEN** · 165 accepted reported experiments across M4.4 and M4.8. Six auxiliary encoders are counted separately.
+
+[Notebook 13](notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid results and reproduction](docs/M48_HYBRID.md) · [Combined benchmark](reports/hybrid/benchmark.csv) · [Optional M4.8.1 proposal](docs/M481_PROPOSAL.md)
+
 **M4.4 scientifically complete · 43 configurations · 129 accepted runs** · [Synthesis](docs/M44_SYNTHESIS.md) · [Notebook 12](notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](docs/TRACK_B_ROADMAP.md)
 
 ## Elliptic++ heterogeneous models
 
-**M4.4.5 Multi-task learning — ACCEPTED AND FROZEN.** All nine matched joint comparisons improved address AP and reduced transaction AP. M4.8 Hybrid Models is proposed next.
+**M4.4.5 Multi-task learning — ACCEPTED AND FROZEN.** All nine matched joint comparisons improved address AP and reduced transaction AP.
 
 **M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
 

@@ -1,12 +1,16 @@
 # CryptoGuard research notebooks
 
+**M4.8 Hybrid Models · ACCEPTED AND FROZEN** · 165 accepted reported experiments across M4.4 and M4.8. Six auxiliary encoders are counted separately.
+
+[Notebook 13](../notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid results and reproduction](../docs/M48_HYBRID.md) · [Combined benchmark](../reports/hybrid/benchmark.csv) · [Optional M4.8.1 proposal](../docs/M481_PROPOSAL.md)
+
 **M4.4 complete · 129 accepted runs** · [Synthesis](../docs/M44_SYNTHESIS.md) · [Notebook 12](../notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](../reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](../docs/TRACK_B_ROADMAP.md)
 
 **M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
 
 The five studies comprise **129 accepted production runs** across 43 configurations (24 + 36 + 18 + 36 + 15). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded. [Numerical verification and reproduction](../docs/RGCN_CORRECTIVE_V2.md)
 
-Track A concerns the original Elliptic release. Track B concerns Elliptic++ archival validation. The last five entries are sanitized derivatives of the corresponding studies. Only notebooks present in this publication candidate are linked.
+Track A concerns the original Elliptic release. Track B concerns Elliptic++ archival validation. The last six entries are sanitized derivatives of the corresponding studies. Only notebooks present in this publication candidate are linked.
 
 | No. | Title | Objective | Dataset | Approach | Scientific status |
 | --- | --- | --- | --- | --- | --- |
@@ -22,6 +26,7 @@ Track A concerns the original Elliptic release. Track B concerns Elliptic++ arch
 | 10 | [Heterogeneous graph transformer](10_elliptic_pp_hgt.ipynb) | Test attention and graph structure | Elliptic++ | Learned and uniform HGT, matched GraphSAGE | M4.4.3 ACCEPTED AND FROZEN |
 | 11 | [Directed structural encoding](11_elliptic_pp_heterogeneous_dse.ipynb) | Compare walk counts with baseline and matched noise | Elliptic++ | GraphSAGE and HGT | M4.4.4 ACCEPTED AND FROZEN |
 | 12 | [Multi-task learning](12_elliptic_pp_multitask_gnn.ipynb) | Measure transfer | Elliptic++ | Shared GraphSAGE | M4.4.5 ACCEPTED AND FROZEN |
+| 13 | [Hybrid models](13_elliptic_pp_hybrid_models.ipynb) | Test frozen representations | Elliptic++ | GraphSAGE and XGBoost | M4.8 ACCEPTED AND FROZEN |
 
 Notebooks 03, 04 and 05 are historical prerequisites outside this publication tree. No download is implied. The public views for 08, 09, 10 and 11 use only the accompanying aggregate reports. Readers can open them without the restricted dataset. No held-out score is reported.
 
