@@ -1,10 +1,14 @@
 # CryptoGuard++
 
+**M4.4 scientifically complete · 43 configurations · 129 accepted runs** · [Synthesis](cryptoguard/docs/M44_SYNTHESIS.md) · [Notebook 12](cryptoguard/notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](cryptoguard/reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](cryptoguard/docs/TRACK_B_ROADMAP.md)
+
 ## Elliptic++ heterogeneous models
+
+**M4.4.5 Multi-task learning — ACCEPTED AND FROZEN.** All nine matched joint comparisons improved address AP and reduced transaction AP. M4.8 Hybrid Models is proposed next.
 
 **M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
 
-The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded. [Numerical verification and reproduction](cryptoguard/docs/RGCN_CORRECTIVE_V2.md)
+The five studies comprise **129 accepted production runs** across 43 configurations (24 + 36 + 18 + 36 + 15). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded. [Numerical verification and reproduction](cryptoguard/docs/RGCN_CORRECTIVE_V2.md)
 
 [Notebook index](cryptoguard/notebooks/README.md) | [Roadmap and reproduction guide](cryptoguard/docs/HETEROGENEOUS_RELEASE.md) · [M4.4.1–4 validation AP table](cryptoguard/reports/heterogeneous/validation_ap.csv) · [M4.4.1–4 comparison figure](cryptoguard/reports/heterogeneous/validation_ap.svg)
 
@@ -14,6 +18,7 @@ The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). 
 | [4.4.2 R-GCN Corrective v2](cryptoguard/notebooks/09_elliptic_pp_rgcn.ipynb) | ACCEPTED AND FROZEN |
 | [4.4.3 HGT](cryptoguard/notebooks/10_elliptic_pp_hgt.ipynb) | ACCEPTED AND FROZEN |
 | [4.4.4 Directed structural encoding](cryptoguard/notebooks/11_elliptic_pp_heterogeneous_dse.ipynb) | ACCEPTED AND FROZEN |
+| [4.4.5 Multi-task learning](cryptoguard/notebooks/12_elliptic_pp_multitask_gnn.ipynb) | ACCEPTED AND FROZEN |
 
 This release provides research code and rounded validation summaries. It omits private evidence and cannot reproduce the full freeze byte for byte. Steps 35–49 remain sealed. See [Elmougy and Liu, KDD 2023](https://doi.org/10.1145/3580305.3599803) for Elliptic++.
 
@@ -25,7 +30,7 @@ The Python package, documentation, scripts, and test suite reside in [`cryptogua
 
 > **Research scope and historical roadmap (Milestone 4.1):** CryptoGuard++ separates its research into three non-interchangeable tracks ([`ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md)):
 > - **Track A — Original Elliptic Archival Validation Benchmark (FROZEN in Milestone 3.9.4):** Controlled comparison of tabular and GNN architectures on the original Elliptic CSVs (`160` unique validation runs recomputed with `0.000e+00` discrepancy; held-out test `35–49` reserved and unscored) under a release-era retrospective cutoff. See `cryptoguard/reports/track_a/benchmark_summary.md` *(archive only)* and `cryptoguard/reports/track_a/freeze_decision.md` *(archive only)*.
-> - **Track B — Elliptic++ Architecture Development & Archival Evaluation (validation studies through M4.4.4):** Heterogeneous transaction + wallet-address graph learning on the official Elliptic++ release (`203,769` txs, `822,942` addresses, `4` relations; `cryptoguard/reports/milestone_4_1/integration_summary.md` *(archive only)*). **Track B is NOT leakage-free**: it inherits Track A transaction leakage (`F1–F3`), future-dependent `out_txs_degree`, static whole-window wallet features (`0 / 55` change across repeated time steps), and untimestamped `AddrAddr` projections. Directed Structural Encoding (`DSE`) is retained as an optional structural encoding module ([`milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)). Held-out `steps 35–49` have zero experimental participation across all completed milestones (`0` test evaluations).
+> - **Track B — Elliptic++ Architecture Development & Archival Evaluation (validation studies through M4.4.5):** Heterogeneous transaction + wallet-address graph learning on the official Elliptic++ release (`203,769` txs, `822,942` addresses, `4` relations; `cryptoguard/reports/milestone_4_1/integration_summary.md` *(archive only)*). **Track B is NOT leakage-free**: it inherits Track A transaction leakage (`F1–F3`), future-dependent `out_txs_degree`, static whole-window wallet features (`0 / 55` change across repeated time steps), and untimestamped `AddrAddr` projections. Directed Structural Encoding (`DSE`) is retained as an optional structural encoding module ([`milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md)). Held-out `steps 35–49` have zero experimental participation across all completed milestones (`0` test evaluations).
 > - **Track C — Leakage-Controlled Evaluation & Point-in-Time Reconstruction (DEFERRED to Milestone 6, Unimplemented):** Future point-in-time blockchain reconstruction and Liang-feature controlled evaluation (`TRACK_B_ROADMAP.md` *(archive only)* preserved as historical Milestone 3.9.4 record).
 
 ## Milestone Progress
@@ -46,7 +51,7 @@ The Python package, documentation, scripts, and test suite reside in [`cryptogua
 | **Milestone 4.3** | **Elliptic++ Homogeneous GNN Baselines (Track B)** (GCN, GraphSAGE-Mean, Dir-GraphSAGE, Standard GAT, GAT-Root-Linear, Self-Only across `T4`/`A1`/`A2`; `06_elliptic_pp_homogeneous_gnn.ipynb`) | **Complete** — `cryptoguard/reports/milestone_4_3/` |
 | **Milestone 4.3.1** | **Multi-Aggregator GraphSAGE Ablation & Multi-Seed Confirmation (Track B)** (`19` exploratory + `15` multi-seed A2 incoming confirmation runs, `15/15` replayed, Notebook 06 Section 22) | **Complete and Frozen** — [`cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md`](cryptoguard/reports/milestone_4_3_1_confirmation/milestone_4_3_1_freeze_summary.md) |
 | **Milestone 4.3.2** | **Structural & Positional Encoding — Directed Structural Encoding (`DSE`) (Track B)** (`4` T4 pilot + `30` T4 confirmation + `9` A2 confirmation runs, `43/43` replayed, `07_elliptic_pp_structural_positional_encoding.ipynb`; `DSE` retained as an optional structural encoding module) | **Complete and Frozen** — [`cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md`](cryptoguard/reports/milestone_4_3_2_a2/milestone_4_3_2_freeze_summary.md) |
-| **Milestone 4.4** | Heterogeneous graph models (114 accepted runs) | See individual acceptance decisions above |
+| **Milestone 4.4** | Heterogeneous graph models (129 accepted runs) | See individual acceptance decisions above |
 | **Milestones 4.5–6** | Track B relational/heterogeneous/temporal/hyperbolic models (M4.5–M5.5) and Track C leakage-controlled evaluation & point-in-time reconstruction (M6) | **Planned** — [`cryptoguard/docs/ROADMAP_DECISION_M4_1.md`](cryptoguard/docs/ROADMAP_DECISION_M4_1.md) |
 
 ## Tabular Baseline Status & Canonical Benchmark (Track A Archival Scope)

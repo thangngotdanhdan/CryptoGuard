@@ -1,10 +1,12 @@
 # CryptoGuard Track B: Heterogeneous GNN Roadmap and Research Overview
 
+**M4.4 complete · 129 accepted runs** · [Synthesis](../docs/M44_SYNTHESIS.md) · [Notebook 12](../notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](../reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](../docs/TRACK_B_ROADMAP.md)
+
 ## Overview and Milestone Status
 
 **M4.4.2 R-GCN Corrective v2 — ACCEPTED AND FROZEN under the approved empirical numerical protocol.**
 
-The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded.
+The five studies comprise **129 accepted production runs** across 43 configurations (24 + 36 + 18 + 36 + 15). Validation only. The 36 corrected experiments passed 108 CUDA checkpoint reloads with zero native decision discrepancies. CPU FP64 changed 119 decisions. T2 versus T1 and formal numerical certification remain inconclusive. The original failed execution is excluded.
 
 | Milestone | Model | Status | Runs |
 | --- | --- | --- | --- |
@@ -12,8 +14,9 @@ The four studies comprise **114 accepted production runs** (24 + 36 + 18 + 36). 
 | M4.4.2 | [R-GCN Corrective v2](RGCN_CORRECTIVE_V2.md) | ACCEPTED AND FROZEN | 36 runs |
 | M4.4.3 | HGT | ACCEPTED AND FROZEN | 18 runs |
 | M4.4.4 | Directed structural encoding | ACCEPTED AND FROZEN | 36 runs |
+| M4.4.5 | Multi-task learning | ACCEPTED AND FROZEN | 15 runs |
 
-The scope ends at M4.4.4. The findings concern retrospective classification.
+The heterogeneous series ends at M4.4.5. The findings concern retrospective classification.
 
 ## Validation Protocol and Methodological Boundaries
 
@@ -29,7 +32,7 @@ Evaluations use three seeds (42, 123, 2024), with the pilot counted once. Repeat
 
 ## Public Release Scope, Data Access, and Citation
 
-The release includes summary rows for all four studies. Legacy run and contrast files now contain HGT only. The original HGT report excluded the failed historical R-GCN execution. The corrected study uses frozen GraphSAGE controls independently.
+The historical table covers the first four studies. Legacy run and contrast files now contain HGT only. The original HGT report excluded the failed historical R-GCN execution. The corrected study uses frozen GraphSAGE controls independently.
 Individual predictions and fitted thresholds are excluded.
 
 No Elliptic++ data are redistributed here; readers need independent permission for real data.
@@ -100,3 +103,9 @@ All 108 CUDA reloads reproduced the archived logits, probabilities and decisions
 [Notebook 11](../notebooks/11_elliptic_pp_heterogeneous_dse.ipynb) reads the [12 configuration summaries](../reports/heterogeneous/dse/validation_ap.csv) and [14 paired summaries](../reports/heterogeneous/dse/paired_ap.csv). These tables report raw AP units rounded to six decimals, with sample SD across three seeds. Contrasts use unrounded within-seed differences. Positive counts exclude ties. Interactions compare HGT's C1 minus C0 change with GraphSAGE's. The notebook reproduces aggregate views only.
 
 See the [design](../configs/gnn/heterogeneous_dse_v1.json), [walk construction](../scripts/m444_walks.py), [model inputs](../scripts/m444_model.py) and [verification](../scripts/m444_replay.py). The private execution ledger and experiment bundles are excluded. Run `python -m pytest -q tests -k m444` in the cryptoguard directory with the graph dependencies installed to exercise synthetic fixtures.
+
+## M4.4.5 · Multi-task learning
+
+[Notebook 12](../notebooks/12_elliptic_pp_multitask_gnn.ipynb) and the [results guide](../reports/heterogeneous/mtl/README.md) cover five arms at three seeds. The [complete benchmark](../reports/heterogeneous/mtl/benchmark.csv) has 46 task rows. Three joint configurations each contribute two task summaries but only three runs per configuration. Count 43 distinct study and configuration pairs, giving 129 accepted fits.
+
+Each of nine joint comparisons improved address AP and reduced transaction AP against its matched single-task control. MT-EQUAL reached address AP 0.863788. The best transaction mean, 0.938413, belongs to the single-task MT-TX control. The best address mean, 0.882940, belongs to HGT with directed encoding. Conflict occurred in 44.65% of shared gradient pairs. This is descriptive evidence. CPU FP64 changed 25 frozen decisions without reversing a comparison. Formal certification remains inconclusive. See the [scientific synthesis](M44_SYNTHESIS.md) for limitations.

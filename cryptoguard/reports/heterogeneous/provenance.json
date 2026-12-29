@@ -1,14 +1,14 @@
 {
   "production_fit_sha256": "480f228b799d01249ac0313a7921b74734174321e427bd91201052e70545ab04",
-  "schema": "heterogeneous-release-v2",
-  "scope": "Accepted validation summaries, 38 configurations and 114 runs. Historical R-GCN excluded.",
+  "schema": "heterogeneous-release-v3",
+  "scope": "M4.4 complete. 43 configurations, 46 task rows and 129 accepted runs. Historical failed R-GCN excluded.",
   "did_not_export": [
     "Individual scores, decisions, logits, identities and per-cutoff breakdowns",
     "Optimal cutoffs and margins, confusion matrices and profiles of tied scores",
     "Checkpoint files, raw data, local permissions and historical notebook output metadata"
   ],
-  "hash_policy": "Public paths relative to cryptoguard with CRLF normalized to LF. Frozen source hashes use original bytes. Earlier manifests apply only to their named snapshots.",
-  "previous_public_revision": "bd295d7fbdb95ea441c2cc8e2a824545f723ae21",
+  "hash_policy": "Text normalized to LF, PNG exact. public_sha256 paths relative to cryptoguard. release_files paths relative to repository root. Prior production and freeze hashes refer to Corrective v2.",
+  "previous_public_revision": "85266d1853c5d673061217b270492d3b50443b76",
   "freeze_manifest_sha256": "aa5eea287da711f2f5931a09a98bbf62b15e6d8ac72f9ea12e6ad6cffc1185e1",
   "frozen_source_sha256": {
     "scripts/rgcn_v2_core.py": "4f09223b8627d32cc9129ab867c7c245e0804df213931a9807e8351fff7809c0",
@@ -20,11 +20,11 @@
     "tests/test_rgcn_v2_sensitivity.py": "74e7fc364f10833197e2998b0461ae6b7fbbb8a840dc35ed299af4792c7fd1fc"
   },
   "public_sha256": {
-    "README.md": "6c7e59359ce27db74555ea232810a0927b5cf5cd8d9bae6ce027e5615ba4cc67",
-    "docs/HETEROGENEOUS_RELEASE.md": "c8d29c5061b7d85faa4afbd71e94758f03af5e44ec80e36dbedfad1854b189a6",
+    "README.md": "d6a3969b91a8dd1e893a806291364e25c5b9d76508036ad70e671992a134e4dd",
+    "docs/HETEROGENEOUS_RELEASE.md": "ca14dea0051109b0c1b138ec46d8a812cd95b01cffad3d32018c2fe46cabf60f",
     "docs/RGCN_CORRECTIVE_V2.md": "be44f2a12ecb471ba0abea620631a31b7978db874df67153ab91355c0628c8d4",
     "notebooks/09_elliptic_pp_rgcn.ipynb": "49ba6254cda8f9305254f98b654d68919df321d855f78d4e70c7ac9d47f630b5",
-    "notebooks/README.md": "0e7125e96a0973d5b7c13cde3c2b14c4c61d5401a33bdddf7c3e7ce5a37995de",
+    "notebooks/README.md": "60645c463521dd2b6a0b035637e3323ede095c77a12f3dd73b4866040350edcf",
     "pyproject.toml": "ac9f4257b10d477d377a5afa25adf37e629d7b083c76c46ae3ae042ac4054114",
     "reports/heterogeneous/contrasts.csv": "0e375c18fdc4ab852e97fac301708d5f45bb2b2a2b43d107480d0c5b4ee74900",
     "reports/heterogeneous/rgcn_ap.svg": "c63bb91333f974dfb3d2e299cf95703052ec787275f5c2e5e0cc03aef59f8f89",
@@ -42,7 +42,7 @@
     "tests/test_rgcn_v2_isolated.py": "bf80a12b523606903cf2500432764808f1a8a0ef21bf4641e25013eeaa59351e",
     "tests/test_rgcn_v2_public.py": "3dc5a53407f25f824ddc0f5b00607e37f7a39f9547da7c556acc9c0c0dae5356",
     "tests/test_rgcn_v2_sensitivity.py": "5b299758c7ce8867927efd43e7ae2f1062165bafe203d1bbad70c79ed1973bfc",
-    "docs/TRACK_B_ROADMAP.md": "2d577a9b95f021ccb77aef7ea44911a1c790de0bdbea3c2b5e9488a0272e59f3",
+    "docs/TRACK_B_ROADMAP.md": "2f8f35b77d52217682eba0de872635de1bf39e52b6f315bd2b08bf7e1cc9480f",
     "reports/milestone_3_9_2/feasibility_report.md": "2601dbb342e4212d4731641fcbe2dda21e70781131568cccafa892f7af77e574",
     "reports/milestone_3_9_4/milestone_summary.md": "960b6068f49b0c07c5cc04b68879c3a703d264ef4235208f617bd528385c8236",
     "reports/track_a/freeze_decision.md": "51839a7619fef9566841990b991d45aa4df86b635dd794dccc7bc4623caa35ed",
@@ -156,6 +156,44 @@
       "target": "09_elliptic_pp_rgcn.ipynb",
       "scope": "Corrective v2 aggregate edition. Published metrics, paired contrasts and SVG replace private outputs.",
       "sections": "01-13"
+    },
+    {
+      "target": "12_elliptic_pp_multitask_gnn.ipynb",
+      "scope": "Sanitized aggregate edition, no stored outputs, eight reviewed PNG figures.",
+      "sections": "01-20"
     }
-  ]
+  ],
+  "release_files": {
+    "README.md": "52114a988d1c1011b2bfd6d79eba470c50cdcf9fb1ce14f19f6bd183ecc58ad7",
+    "cryptoguard/README.md": "d6a3969b91a8dd1e893a806291364e25c5b9d76508036ad70e671992a134e4dd",
+    "cryptoguard/docs/HETEROGENEOUS_RELEASE.md": "ca14dea0051109b0c1b138ec46d8a812cd95b01cffad3d32018c2fe46cabf60f",
+    "cryptoguard/docs/M44_SYNTHESIS.md": "55c1a56afab5831d90eb509e036cd879d8a973c5ffb21cdd52f8858bb85b17d1",
+    "cryptoguard/docs/M48_PROPOSAL.md": "8f1233faf57e64346d795b0e51ec94d9c94a050cd32bab9bc02852f09386c4c2",
+    "cryptoguard/docs/TRACK_B_ROADMAP.md": "2f8f35b77d52217682eba0de872635de1bf39e52b6f315bd2b08bf7e1cc9480f",
+    "cryptoguard/notebooks/12_elliptic_pp_multitask_gnn.ipynb": "f2a36eccb4a97ef65b1501583c1ce6fc2605826571b6f907088c8971a00a9920",
+    "cryptoguard/notebooks/README.md": "60645c463521dd2b6a0b035637e3323ede095c77a12f3dd73b4866040350edcf",
+    "cryptoguard/reports/heterogeneous/mtl/01.png": "c56a738f305680fae6f43c0015a417de49e12ea64091951ff323dfb5251183f4",
+    "cryptoguard/reports/heterogeneous/mtl/02.png": "9ee27f94bfa6208cdea2fdced1682752ed0f21c523afbec6c9bb58785ee9501a",
+    "cryptoguard/reports/heterogeneous/mtl/03.png": "ada4103a6a4f2c7082adadcef3f613df301a5551ae7db115fe1587cf0214d044",
+    "cryptoguard/reports/heterogeneous/mtl/04.png": "af1599fed1d2fbd92e6902564b2584152788c4e0788b740bdbfeca65f344d50d",
+    "cryptoguard/reports/heterogeneous/mtl/05.png": "234932413a1232d9370e23a4e7018d3a12392abb7a18ffe4a6981913f7e2cb92",
+    "cryptoguard/reports/heterogeneous/mtl/06.png": "1f7382297e6ab0b1d0bbce60d200750cb76f6a382edc7981a6d6bd0e143a30b1",
+    "cryptoguard/reports/heterogeneous/mtl/07.png": "4e7cefabebd914b858f0e8f348ed7481f15b98488707deb8a9724b5e5f70014c",
+    "cryptoguard/reports/heterogeneous/mtl/08.png": "d26500fb48a787497cb2634ee5c0a1e0a4fd04d458f1a43492bf4ce0319e8a8a",
+    "cryptoguard/reports/heterogeneous/mtl/README.md": "37cb046755cec1da835c28306679eb3b02936cdcdc98f8d16353ab2adaac5c8a",
+    "cryptoguard/reports/heterogeneous/mtl/aggregate.csv": "eddbfb152c3054309bb696bdda058627b8e494c1a85a8e79fa20e42a744df475",
+    "cryptoguard/reports/heterogeneous/mtl/benchmark.csv": "dcd37e86db7e6059bcef6d3e1555e300edad7688f272d3da117fbfc12fbb6ca6",
+    "cryptoguard/reports/heterogeneous/mtl/gradients.csv": "848b9bfdd46beb47ca1d2359157b290cf411b934454ba574efabef1e5e31965c",
+    "cryptoguard/reports/heterogeneous/mtl/pairs.csv": "48b4ca14d0b353ac320bbfedb4f7fe4614ba32ba78e33640845dc1a843e0e4a0",
+    "cryptoguard/reports/heterogeneous/mtl/runs.csv": "8ad4561da390e43e9691f461fc1898382d5f601434127a82367c211a06590d53",
+    "cryptoguard/scripts/m445_analysis.py": "ac1922f3c0193d0ae4a32e70b4e64bffe8c575ac29c0576b184a893197acee1e",
+    "cryptoguard/scripts/m445_core.py": "4ec280282d5744e7563f91b3926f73120cb0dadfd46bb2ef17ae1572cfe642e6",
+    "cryptoguard/scripts/m445_fit.py": "6bf416d11fc870eab64ea247533a7f2e105b6e4f4c912308724ce1f5e688ba0d",
+    "cryptoguard/scripts/m445_review.py": "ff67a2bb82ab557be63359a105130da7fac698e82ebcc17b84e0255d4903a472",
+    "cryptoguard/scripts/m445_state.py": "d5ea6963f8faf723294298cac98bff6475660c419c10fed40d51418063076253",
+    "cryptoguard/scripts/m445_supervisor.py": "079466d4b74a2eed60afb7070049bb54257af99301e18b044797c1d7df2ad7c4",
+    "cryptoguard/tests/test_m445.py": "ac336b712e7d2a68a07b6e6758bd3c3c80465a58755e0652e5d71c7c7d71dbc4",
+    "cryptoguard/tests/test_m445_release.py": "b5dabb7b0a632bc29ed413421795c9eb105c447bcf95d096f01da976c105b4d1",
+    "cryptoguard/tests/test_transfer_release.py": "fbdd1b3075cd8779bda42674f01e4aa4e63a244a7b91df537428e10936cd5287"
+  }
 }

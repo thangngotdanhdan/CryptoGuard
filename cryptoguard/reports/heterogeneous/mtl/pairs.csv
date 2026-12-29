@@ -1,0 +1,11 @@
+arm,task,reference,d1,d2,d3,mean,sd,wins,losses,ties,direction,pareto_vs_controls
+MT-EQUAL,transaction,MT-TX,-6.000638,-2.245269,-2.428168,-3.558025,2.117340,0,3,0,negative,trade-off
+MT-EQUAL,address,MT-ADDR,16.309273,4.144029,6.727368,9.060223,6.409364,3,0,0,positive,trade-off
+MT-TX75,transaction,MT-TX,-2.580307,-1.723610,-2.535625,-2.279847,0.482234,0,3,0,negative,trade-off
+MT-TX75,transaction,MT-EQUAL,3.420330,0.521659,-0.107457,1.278177,1.881638,2,1,0,positive,trade-off
+MT-TX75,address,MT-ADDR,17.394287,1.605076,3.580310,7.526558,8.602584,3,0,0,positive,trade-off
+MT-TX75,address,MT-EQUAL,1.085014,-2.538953,-3.147058,-1.533665,2.288135,1,2,0,negative,trade-off
+MT-ADDR75,transaction,MT-TX,-5.182556,-3.570241,-3.881448,-4.211415,0.855306,0,3,0,negative,trade-off
+MT-ADDR75,transaction,MT-EQUAL,0.818081,-1.324972,-1.453281,-0.653390,1.275946,1,2,0,negative,trade-off
+MT-ADDR75,address,MT-ADDR,13.776166,2.199515,3.858170,6.611284,6.260147,3,0,0,positive,trade-off
+MT-ADDR75,address,MT-EQUAL,-2.533107,-1.944514,-2.869197,-2.448939,0.468053,0,3,0,negative,trade-off
