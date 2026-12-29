@@ -16,9 +16,24 @@ def rows(name):
 
 def test_public_manifest():
     files = json.loads((BASE / "integrity.json").read_text("utf8"))["files"]
+    # Check previous bytes of shared documents against the original M4.8 manifest.
+    archive = json.loads(
+        (ROOT / "cryptoguard/reports/temporal_stacking/m48_document_snapshot.json").read_text(
+            "utf8"
+        )
+    )
+    assert set(archive) == {
+        ".gitattributes",
+        "README.md",
+        "cryptoguard/README.md",
+        "cryptoguard/notebooks/README.md",
+        "cryptoguard/docs/TRACK_B_ROADMAP.md",
+        "cryptoguard/tests/test_m48_release.py",
+    }
     for path, digest in files.items():
         assert (ROOT / path).resolve().is_relative_to(ROOT)
-        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+        raw = archive[path].encode("utf8") if path in archive else (ROOT / path).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == digest
 
 
 def test_accepted_counts_and_paired_effects():

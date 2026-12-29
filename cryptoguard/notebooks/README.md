@@ -1,8 +1,8 @@
 # CryptoGuard research notebooks
 
-**M4.8 Hybrid Models · ACCEPTED AND FROZEN** · 165 accepted reported experiments across M4.4 and M4.8. Six auxiliary encoders are counted separately.
+**M4.8.1 Temporal Stacking · ACCEPTED AND FROZEN** · 201 unique accepted validation experiments. M4.10 remains pending.
 
-[Notebook 13](../notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid results and reproduction](../docs/M48_HYBRID.md) · [Combined benchmark](../reports/hybrid/benchmark.csv) · [Optional M4.8.1 proposal](../docs/M481_PROPOSAL.md)
+[Notebook 14](../notebooks/14_elliptic_pp_temporal_stacking.ipynb) · [Temporal stacking study](../docs/M481_STACKING.md) · [Combined benchmark](../reports/temporal_stacking/benchmark.csv) · [Notebook 13](../notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid methods](../docs/M48_HYBRID.md) · [Roadmap](../docs/TRACK_B_ROADMAP.md)
 
 **M4.4 complete · 129 accepted runs** · [Synthesis](../docs/M44_SYNTHESIS.md) · [Notebook 12](../notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](../reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](../docs/TRACK_B_ROADMAP.md)
 
@@ -27,6 +27,7 @@ Track A concerns the original Elliptic release. Track B concerns Elliptic++ arch
 | 11 | [Directed structural encoding](11_elliptic_pp_heterogeneous_dse.ipynb) | Compare walk counts with baseline and matched noise | Elliptic++ | GraphSAGE and HGT | M4.4.4 ACCEPTED AND FROZEN |
 | 12 | [Multi-task learning](12_elliptic_pp_multitask_gnn.ipynb) | Measure transfer | Elliptic++ | Shared GraphSAGE | M4.4.5 ACCEPTED AND FROZEN |
 | 13 | [Hybrid models](13_elliptic_pp_hybrid_models.ipynb) | Test frozen representations | Elliptic++ | GraphSAGE and XGBoost | M4.8 ACCEPTED AND FROZEN |
+| 14 | [Temporal stacking](14_elliptic_pp_temporal_stacking.ipynb) | Compare matched historical supervision | Elliptic++ | GraphSAGE, MLP and XGBoost | M4.8.1 ACCEPTED AND FROZEN |
 
 Notebooks 03, 04 and 05 are historical prerequisites outside this publication tree. No download is implied. The public views for 08, 09, 10 and 11 use only the accompanying aggregate reports. Readers can open them without the restricted dataset. No held-out score is reported.
 

@@ -28,3 +28,22 @@
 /cryptoguard/tests/test_m48_release.py -text
 /cryptoguard/tests/test_m48_stats.py -text
 /cryptoguard/tests/test_m48_tree.py -text
+# Temporal stacking release · preserve reviewed aggregate and code bytes.
+/cryptoguard/docs/M481_STACKING.md -text
+/cryptoguard/notebooks/14_elliptic_pp_temporal_stacking.ipynb -text
+/cryptoguard/reports/temporal_stacking/aggregate.csv -text
+/cryptoguard/reports/temporal_stacking/benchmark.csv -text
+/cryptoguard/reports/temporal_stacking/blocks.csv -text
+/cryptoguard/reports/temporal_stacking/costs.csv -text
+/cryptoguard/reports/temporal_stacking/decision.md -text
+/cryptoguard/reports/temporal_stacking/integrity.json -text
+/cryptoguard/reports/temporal_stacking/limitations.md -text
+/cryptoguard/reports/temporal_stacking/m48_document_snapshot.json -text
+/cryptoguard/reports/temporal_stacking/paired.csv -text
+/cryptoguard/scripts/m481_analysis.py -text
+/cryptoguard/scripts/m481_stack.py -text
+/cryptoguard/scripts/m481_temporal.py -text
+/cryptoguard/tests/test_m481_pairs.py -text
+/cryptoguard/tests/test_m481_release.py -text
+/cryptoguard/tests/test_m481_stack.py -text
+/cryptoguard/tests/test_m481_temporal.py -text
