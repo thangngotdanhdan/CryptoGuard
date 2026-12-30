@@ -47,3 +47,22 @@
 /cryptoguard/tests/test_m481_release.py -text
 /cryptoguard/tests/test_m481_stack.py -text
 /cryptoguard/tests/test_m481_temporal.py -text
+# Preserve the M4.10 release and its aggregate evidence.
+/cryptoguard/docs/M410_TEMPORAL.md -text
+/cryptoguard/notebooks/15_elliptic_pp_temporal_gnn.ipynb -text
+/cryptoguard/reports/temporal_gnn/aggregate.csv -text
+/cryptoguard/reports/temporal_gnn/ambiguity.csv -text
+/cryptoguard/reports/temporal_gnn/ambiguity.md -text
+/cryptoguard/reports/temporal_gnn/benchmark.csv -text
+/cryptoguard/reports/temporal_gnn/coverage.csv -text
+/cryptoguard/reports/temporal_gnn/decision.md -text
+/cryptoguard/reports/temporal_gnn/integrity.json -text
+/cryptoguard/reports/temporal_gnn/limitations.md -text
+/cryptoguard/reports/temporal_gnn/m481_document_snapshot.json -text
+/cryptoguard/reports/temporal_gnn/paired.csv -text
+/cryptoguard/scripts/m410_history.py -text
+/cryptoguard/scripts/m410_math.py -text
+/cryptoguard/scripts/m410_model.py -text
+/cryptoguard/tests/test_m410_math.py -text
+/cryptoguard/tests/test_m410_release.py -text
+/cryptoguard/tests/test_m410_temporal.py -text

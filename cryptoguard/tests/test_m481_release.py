@@ -16,10 +16,20 @@ def rows(name):
 
 def test_snapshot():
     files = json.loads((BASE / "integrity.json").read_bytes())["files"]
+    archive = json.loads((BASE.parent / "temporal_gnn/m481_document_snapshot.json").read_bytes())
+    assert set(archive) == {
+        ".gitattributes",
+        "README.md",
+        "cryptoguard/README.md",
+        "cryptoguard/notebooks/README.md",
+        "cryptoguard/docs/TRACK_B_ROADMAP.md",
+        "cryptoguard/tests/test_m481_release.py",
+    }
     for name, digest in files.items():
         path = ROOT / name
         assert path.resolve().is_relative_to(ROOT)
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        raw = archive[name].encode("utf8") if name in archive else path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == digest
     book = json.loads(
         (ROOT / "cryptoguard/notebooks/14_elliptic_pp_temporal_stacking.ipynb").read_bytes()
     )

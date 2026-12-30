@@ -1,8 +1,10 @@
 # CryptoGuard++
 
-**M4.8.1 Temporal Stacking · ACCEPTED AND FROZEN** · 201 unique accepted validation experiments. M4.10 remains pending.
+**M4.10 Temporal GraphSAGE · ACCEPTED AND FROZEN** · 213 unique accepted validation experiments.
 
-[Notebook 14](cryptoguard/notebooks/14_elliptic_pp_temporal_stacking.ipynb) · [Temporal stacking study](cryptoguard/docs/M481_STACKING.md) · [Combined benchmark](cryptoguard/reports/temporal_stacking/benchmark.csv) · [Notebook 13](cryptoguard/notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid methods](cryptoguard/docs/M48_HYBRID.md) · [Roadmap](cryptoguard/docs/TRACK_B_ROADMAP.md)
+[Notebook 15](cryptoguard/notebooks/15_elliptic_pp_temporal_gnn.ipynb) · [Temporal GNN study](cryptoguard/docs/M410_TEMPORAL.md) · [Combined benchmark](cryptoguard/reports/temporal_gnn/benchmark.csv) · [Notebook 14](cryptoguard/notebooks/14_elliptic_pp_temporal_stacking.ipynb) · [Temporal stacking study](cryptoguard/docs/M481_STACKING.md) · [M4.8.1 benchmark](cryptoguard/reports/temporal_stacking/benchmark.csv) · [Notebook 13](cryptoguard/notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid methods](cryptoguard/docs/M48_HYBRID.md) · [Roadmap](cryptoguard/docs/TRACK_B_ROADMAP.md)
+
+True lag improves transaction AP over static at all three seeds. Shuffled lag has a higher mean, and the address pilot gain does not replicate. The next roadmap item is M4.11, a controlled comparison.
 
 **M4.4 scientifically complete · 43 configurations · 129 accepted runs** · [Synthesis](cryptoguard/docs/M44_SYNTHESIS.md) · [Notebook 12](cryptoguard/notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](cryptoguard/reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](cryptoguard/docs/TRACK_B_ROADMAP.md)
 
