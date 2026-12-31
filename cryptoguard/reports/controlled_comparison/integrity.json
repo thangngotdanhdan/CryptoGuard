@@ -1,0 +1,27 @@
+{
+  "combined": 225,
+  "configurations": 75,
+  "files": {
+    ".gitattributes": "c409c46881c9bb33819c864e3f1fc31a68d59b2a58914578762e628b018960a8",
+    "README.md": "655321cca7f0b6e13765aecc87efdf33014c7fdf1071f6f660e4fb1a76e563b1",
+    "cryptoguard/README.md": "b3b60dc3f2dc857fd2d69c231fc097a00d963996cc1baec08d6fd0055b5ffc13",
+    "cryptoguard/docs/M411_COMPARISON.md": "97e4fd8c71714750239e3e3a27cd22d718ea541b7ab9d73425f8426c9ec2fb73",
+    "cryptoguard/docs/TRACK_B_ROADMAP.md": "c1a63fe4a94db49713daff4669c298c9d3fd9e6687de603e0d195c05585d789f",
+    "cryptoguard/notebooks/16_elliptic_pp_controlled_comparison.ipynb": "d741e667634e15c095e9fd33fe3e6f676dc623a50daf7a521c6924206bf8f799",
+    "cryptoguard/notebooks/README.md": "496f95692b719ee4aea4b2cdfc656d5a3166c656463935da9d887d4a91d39058",
+    "cryptoguard/reports/controlled_comparison/aggregate.csv": "008b1b8ceff38d1611521bfad317362657887d33e474d4d6216074fbeb179d38",
+    "cryptoguard/reports/controlled_comparison/benchmark.csv": "38bf56501a92a6af3b29f220367f8666642f3df8a9c7329c4ca825e4a56e84df",
+    "cryptoguard/reports/controlled_comparison/coverage.csv": "0cd7b61e2bc2ee5deefe0109ec2b0cefb18b21d40e6c7ed9245831726c67c851",
+    "cryptoguard/reports/controlled_comparison/m410_document_snapshot.json": "d7be17013d0931f407f532ac92db1907b8aff09ac34bd0df084d265cbe0552cc",
+    "cryptoguard/reports/controlled_comparison/paired.csv": "d2cb7ec101cfb96ec32167218b328485e94704f6ca7a3b3cc7dd102de5526bab",
+    "cryptoguard/reports/controlled_comparison/snapshot_ap.csv": "9b0897a45e619b04b09d01142a1dee92237bfcae8d169c29e197aafd6c0947c1",
+    "cryptoguard/scripts/m411_controls.py": "6296f111e025de29cd82d811b352826965c15981b8af400b26aefda630e98ff1",
+    "cryptoguard/tests/test_m410_release.py": "827c43678a5bc234c4284d41024fd6bb5f899e92e55788f889d8483da06bd8e8",
+    "cryptoguard/tests/test_m411_controls.py": "65d7b704c24fdac75def8e4f75dffa4b38e1c44a19870ef02f7341e1dc157f0c",
+    "cryptoguard/tests/test_m411_release.py": "2db1927be2bd58620ff39f91a6431d0d1a63bda54f98ef616b85e444025ac917"
+  },
+  "new": 12,
+  "reused": 18,
+  "status": "ACCEPTED AND FROZEN",
+  "task_rows": 80
+}

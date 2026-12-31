@@ -16,10 +16,23 @@ def rows(file):
 
 def test_inventory():
     manifest = json.loads((BASE / "integrity.json").read_bytes())
+    snapshot = BASE.parent / "controlled_comparison/m410_document_snapshot.json"
+    archive = json.loads(snapshot.read_bytes())
+    expected = {
+        "cryptoguard/docs/TRACK_B_ROADMAP.md",
+        "cryptoguard/README.md",
+        ".gitattributes",
+        "cryptoguard/notebooks/README.md",
+        "README.md",
+        "cryptoguard/tests/test_m410_release.py",
+    }
+    assert set(archive) == expected
+    assert expected <= set(manifest["files"])
     for key, h in manifest["files"].items():
         f = ROOT / key
         assert f.resolve().is_relative_to(ROOT)
-        assert hashlib.sha256(f.read_bytes()).hexdigest() == h
+        raw = archive[key].encode("utf8") if key in expected else f.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == h
     book = json.loads(
         (ROOT / "cryptoguard/notebooks/15_elliptic_pp_temporal_gnn.ipynb").read_bytes()
     )

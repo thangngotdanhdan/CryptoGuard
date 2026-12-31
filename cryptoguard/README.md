@@ -1,10 +1,12 @@
 # CryptoGuard++
 
-**M4.10 Temporal GraphSAGE · ACCEPTED AND FROZEN** · 213 unique accepted validation experiments.
+**M4.11 · Controlled static versus temporal comparison · ACCEPTED AND FROZEN** · 225 unique validation experiments across 75 scientific configurations.
 
-[Notebook 15](notebooks/15_elliptic_pp_temporal_gnn.ipynb) · [Temporal GNN study](docs/M410_TEMPORAL.md) · [Combined benchmark](reports/temporal_gnn/benchmark.csv) · [Notebook 14](notebooks/14_elliptic_pp_temporal_stacking.ipynb) · [Temporal stacking study](docs/M481_STACKING.md) · [M4.8.1 benchmark](reports/temporal_stacking/benchmark.csv) · [Notebook 13](notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid methods](docs/M48_HYBRID.md) · [Roadmap](docs/TRACK_B_ROADMAP.md)
+[Notebook 16](notebooks/16_elliptic_pp_controlled_comparison.ipynb) · [Comparison guide](docs/M411_COMPARISON.md) · [Combined benchmark](reports/controlled_comparison/benchmark.csv)
 
-True lag improves transaction AP over static at all three seeds. Shuffled lag has a higher mean, and the address pilot gain does not replicate. The next roadmap item is M4.11, a controlled comparison.
+[Notebook 15](notebooks/15_elliptic_pp_temporal_gnn.ipynb) · [Temporal GNN study](docs/M410_TEMPORAL.md) · [M4.10 benchmark](reports/temporal_gnn/benchmark.csv) · [Notebook 14](notebooks/14_elliptic_pp_temporal_stacking.ipynb) · [Temporal stacking study](docs/M481_STACKING.md) · [M4.8.1 benchmark](reports/temporal_stacking/benchmark.csv) · [Notebook 13](notebooks/13_elliptic_pp_hybrid_models.ipynb) · [Hybrid methods](docs/M48_HYBRID.md) · [Roadmap](docs/TRACK_B_ROADMAP.md)
+
+The primary comparison found no consistent AP advantage for observed gaps over permuted positive gaps. Equivalence remains unproven. The reuse-only control improved transaction AP over static at all three seeds.
 
 **M4.4 scientifically complete · 43 configurations · 129 accepted runs** · [Synthesis](docs/M44_SYNTHESIS.md) · [Notebook 12](notebooks/12_elliptic_pp_multitask_gnn.ipynb) · [Benchmark](reports/heterogeneous/mtl/benchmark.csv) · [Research roadmap](docs/TRACK_B_ROADMAP.md)
 

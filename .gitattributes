@@ -66,3 +66,16 @@
 /cryptoguard/tests/test_m410_math.py -text
 /cryptoguard/tests/test_m410_release.py -text
 /cryptoguard/tests/test_m410_temporal.py -text
+# M4.11 controlled comparison: preserve the reviewed bytes.
+/cryptoguard/docs/M411_COMPARISON.md -text
+/cryptoguard/notebooks/16_elliptic_pp_controlled_comparison.ipynb -text
+/cryptoguard/reports/controlled_comparison/aggregate.csv -text
+/cryptoguard/reports/controlled_comparison/benchmark.csv -text
+/cryptoguard/reports/controlled_comparison/coverage.csv -text
+/cryptoguard/reports/controlled_comparison/integrity.json -text
+/cryptoguard/reports/controlled_comparison/m410_document_snapshot.json -text
+/cryptoguard/reports/controlled_comparison/paired.csv -text
+/cryptoguard/reports/controlled_comparison/snapshot_ap.csv -text
+/cryptoguard/scripts/m411_controls.py -text
+/cryptoguard/tests/test_m411_controls.py -text
+/cryptoguard/tests/test_m411_release.py -text
